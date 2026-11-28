@@ -363,6 +363,38 @@
       </div>
     </div>
 
+
+    <details class="spl-details" id="splAdvanced">
+      <summary>상세 설정 — 과세환율·카드 결제환율·과세운임 <em>실제 청구액에 가깝게</em></summary>
+      <div class="spl-details-body">
+        <div class="spl-grid">
+          <div class="spl-field">
+            <div class="spl-label"><span>관세청 고시 과세환율 (1 USD)</span><span class="spl-val" id="splFxVal">—</span></div>
+            <input type="number" class="spl-num" id="splFx" min="100" max="10000" step="0.01" value="1333.88" inputmode="decimal" aria-label="과세환율(원/USD)">
+            <p class="spl-hint">관세청 주간 고시환율(2026-11-22~28: 1,333.88원). 실제 세액은 수입신고일 환율로 정해집니다.</p>
+          </div>
+          <div class="spl-field">
+            <div class="spl-label"><span>카드 결제환율 (1 USD)</span><span class="spl-val" id="splCardFxVal">—</span></div>
+            <input type="number" class="spl-num" id="splCardFx" min="100" max="10000" step="0.01" value="1400" inputmode="decimal" aria-label="카드 결제환율(원/USD)">
+            <p class="spl-hint">카드사 매매기준율 + 환전 스프레드. 과세환율과 다를 수 있어 따로 계산합니다.</p>
+          </div>
+          <div class="spl-field">
+            <div class="spl-label"><span>과세운임 (배송비·특송)</span><span class="spl-val" id="splFreightVal">—</span></div>
+            <input type="number" class="spl-num" id="splFreight" min="0" max="1000000" step="0.01" value="" inputmode="decimal" aria-label="과세운임">
+            <p class="spl-hint">비우면 국제 배송비 + 보험료로 계산합니다. 특송사가 별도 운임을 고지했다면 그 금액을 넣으세요.</p>
+          </div>
+          <div class="spl-field">
+            <div class="spl-label"><span>배송 방식</span></div>
+            <select class="spl-select" id="splShipType">
+              <option value="express" selected>특송(항공) — 간이수입신고</option>
+              <option value="postal">우편(선편) — 우편물 통관</option>
+            </select>
+            <p class="spl-hint">우편물은 세관 우체국 통관 절차를 따릅니다. 과세 판단 기준 금액은 같습니다.</p>
+          </div>
+        </div>
+      </div>
+    </details>
+
     <div class="spl-result">
       <div class="spl-rec-top">
         <div>
@@ -385,33 +417,39 @@
         <button type="button" class="spl-tool" id="splShareNative">📤 결과 공유하기</button>
       </div>
       <div class="spl-share-row" id="splShareRow" hidden></div>
+      <div class="spl-verify" id="splVerify"></div>
     </div>
     <div class="spl-scope" role="note" aria-label="계산 포함·제외 항목">
       <div class="spl-scope-head">계산에 포함한 항목 · 제외한 항목<span>결과를 읽기 전에 이 범위를 먼저 확인하세요</span></div>
       <div class="spl-scope-grid">
         <div class="spl-scope-col in">
-          <b>포함</b>
-          <ul>
-            <li>물품가격 — 현지 배송비·현지 세금 포함</li>
-            <li>국제운송비·보험료 — 과세로 넘어갈 때 과세가격에 포함</li>
-            <li>관세율(품목별)과 부가가치세 10%</li>
-            <li>목록통관·일반통관 판정($150·$200)</li>
-            <li>카드 해외결제 수수료</li>
+          <b>포함</b> <ul>
+            <li>미국발 목록통관 200달러 · 그 외 150달러 기준</li>
+            <li>목록통관 배제 품목(건강기능식품 등)은 150달러</li>
+            <li>과세가격 = 물품가격 + 국제 배송비·보험료 (수입신고 과세환율)</li>
+            <li>관세(품목별) + 부가세 10%</li>
+            <li>카드 결제환율·해외결제 수수료 별도 계산</li>
           </ul>
         </div>
         <div class="spl-scope-col out">
-          <b>제외</b>
-          <ul>
-            <li>개별소비세·주세 대상(주류·담배·향수·고가 시계 등)</li>
-            <li>의약품·검역 대상 물품</li>
-            <li>통관 수수료·배송대행 수수료</li>
-            <li>통관 시점의 과세환율 변동</li>
-            <li>같은 날 다른 주문과의 합산과세</li>
+          <b>제외</b> <ul>
+            <li>개별소비세·주세·교육세·농어촌특별세</li>
+            <li>FTA 협정세율·간이세율</li>
+            <li>합산과세 판정</li>
+            <li>수입신고일 환율 변동</li>
+            <li>자가사용 수량 기준(6병 등) 자동 판정</li>
           </ul>
         </div>
       </div>
     </div>
 
+
+
+    <details class="spl-details" id="splSourceBox">
+      <summary>공식 출처 · 적용 기준 · 최종 검증일</summary>
+      <div id="splSourceList"></div>
+      <ul class="spl-notes" id="splCalcNotes"></ul>
+    </details>
 
     <div class="spl-chart" id="splChart">
       <div class="spl-chart-head">📊 결제액 vs 관부가세<em>입력값을 바꾸면 바로 반영됩니다</em></div>
@@ -577,504 +615,189 @@
   </div>
 </footer>
 
+<script src="/assets/policy-data.js"></script>
+<script src="/assets/calc-engine.js"></script>
+<script src="/assets/calc-ui.js"></script>
 <script>
+/* ───── 해외직구 관부가세 (V1.2) — 목록통관/일반통관·과세환율·카드환율 분리 ───── */
 (function () {
-  var RATES = {
-    USD: 1400, EUR: 1520, JPY: 9.2, CNY: 195, GBP: 1780,
-    HKD: 180, TWD: 44, AUD: 920, CAD: 1010, SGD: 1030
-  };
-  var SYMBOL = {
-    USD: '$', EUR: '€', JPY: '¥', CNY: '¥', GBP: '£',
-    HKD: 'HK$', TWD: 'NT$', AUD: 'A$', CAD: 'C$', SGD: 'S$'
-  };
-  var VAT_RATE = 0.10;
-  var MIN_COLLECT = 10000;
-
-  var els = {
+  'use strict';
+  var TS = window.TheSilsokEngine, UI = window.TSUI;
+  var el = {
     origin: document.getElementById('splOrigin'),
     goods: document.getElementById('splGoods'),
-    goodsVal: document.getElementById('splGoodsVal'),
-    currency: document.getElementById('splCurrency'),
+    cur: document.getElementById('splCurrency'),
     rate: document.getElementById('splRate'),
-    rateHint: document.getElementById('splRateHint'),
+    cardFx: document.getElementById('splCardFx'),
     localShip: document.getElementById('splLocalShip'),
-    localShipVal: document.getElementById('splLocalShipVal'),
     intlShip: document.getElementById('splIntlShip'),
-    intlShipVal: document.getElementById('splIntlShipVal'),
     insurance: document.getElementById('splInsurance'),
-    insuranceVal: document.getElementById('splInsuranceVal'),
     item: document.getElementById('splItem'),
     dutyRate: document.getElementById('splDutyRate'),
-    dutyRateVal: document.getElementById('splDutyRateVal'),
-    dutyCustomField: document.getElementById('splDutyCustomField'),
     cardFee: document.getElementById('splCardFee'),
     cardFeeNum: document.getElementById('splCardFeeNum'),
-    cardFeeVal: document.getElementById('splCardFeeVal')
+    freight: document.getElementById('splFreight')
   };
+  UI.bindComma([el.goods, el.localShip, el.intlShip, el.insurance, el.freight]);
 
-  function clamp(v, lo, hi) {
-    var n = Number(v);
-    if (!isFinite(n)) { n = lo; }
-    if (n < lo) { n = lo; }
-    if (n > hi) { n = hi; }
-    return n;
-  }
-  function group(n) {
-    var v = Math.round(Math.abs(n));
-    var s = String(v), out = '', c = 0;
-    for (var i = s.length - 1; i >= 0; i--) {
-      out = s.charAt(i) + out;
-      c++;
-      if (c % 3 === 0 && i > 0) { out = ',' + out; }
-    }
-    return (n < 0 ? '-' : '') + out;
-  }
-  function won(n) { return group(n) + '원'; }
-  function money(n, cur) {
-    var fixed = Math.round(n * 100) / 100;
-    return SYMBOL[cur] + group(fixed);
-  }
+  var REF_FX = { USD: 1400, EUR: 1520, JPY: 9.4, CNY: 196, GBP: 1780, HKD: 180, TWD: 44, AUD: 920, CAD: 1020, SGD: 1040 };
 
   function itemInfo() {
-    var v = els.item.value;
-    if (v === 'custom') {
-      return { rate: clamp(els.dutyRate.value, 0, 100), name: '직접 입력', excluded: false, vatFree: false };
-    }
+    var v = el.item.value;
+    if (v === 'custom') { return { key: 'custom', dutyRate: TS.utils.num(el.dutyRate.value) }; }
     var parts = v.split('|');
-    var name = parts[1];
-    var excluded = name.indexOf('건강기능식품') > -1;
-    var vatFree = name.indexOf('도서') > -1;
-    return { rate: Number(parts[0]), name: name, excluded: excluded, vatFree: vatFree };
+    var route = parts[1] || '';
+    var key = route.indexOf('건강') >= 0 ? 'health'
+      : (route.indexOf('화장') >= 0 ? 'cosmetics'
+        : (route.indexOf('의류') >= 0 ? 'clothing'
+          : (parts[0] === '0' ? 'electronics' : 'general')));
+    return { key: key, dutyRate: TS.utils.num(parts[0]) };
+  }
+
+  function read() {
+    var info = itemInfo();
+    var origin = el.origin.value === 'us-listed' ? 'US' : 'other';
+    return {
+      origin: origin,
+      item: info.key,
+      dutyRate: info.dutyRate,
+      goods: el.goods.value === '' ? 0 : TS.utils.num(el.goods.value),
+      localShip: el.localShip.value === '' ? 0 : TS.utils.num(el.localShip.value),
+      intlShip: el.intlShip.value === '' ? 0 : TS.utils.num(el.intlShip.value),
+      insurance: el.insurance.value === '' ? 0 : TS.utils.num(el.insurance.value),
+      customsFx: el.rate.value === '' ? 1400 : TS.utils.num(el.rate.value),
+      cardFx: el.cardFx && el.cardFx.value !== '' ? TS.utils.num(el.cardFx.value) : (el.rate.value === '' ? 1400 : TS.utils.num(el.rate.value)),
+      cardFee: TS.utils.num(el.cardFeeNum.value),
+      taxableFreight: el.freight && el.freight.value !== '' ? TS.utils.num(el.freight.value) : null,
+      forcedGeneral: el.origin.value === 'general'
+    };
   }
 
   function update() {
-    var currency = els.currency.value;
-    var rate = clamp(els.rate.value, 0.01, 10000);
-    els.rate.value = rate;
-    var goods = clamp(els.goods.value, 0, 1000000);
-    els.goods.value = goods;
-    var localShip = clamp(els.localShip.value, 0, 100000);
-    els.localShip.value = localShip;
-    var intlShip = clamp(els.intlShip.value, 0, 100000);
-    els.intlShip.value = intlShip;
-    var insurance = clamp(els.insurance.value, 0, 100000);
-    els.insurance.value = insurance;
-    var cardFee = clamp(els.cardFeeNum.value, 0, 10);
+    var inp = read();
+    var item = TS.policy.overseas.items[inp.item] || TS.policy.overseas.items.general;
+    var engineInp = Object.assign({}, inp);
+    /* 일반통관을 고르면 목록통관 자격을 강제로 없앤다 */
+    if (inp.forcedGeneral) { engineInp.item = 'health'; }
+    var r = TS.overseas(engineInp);
+    var W = UI.formatWon, N = UI.formatNum;
 
-    var info = itemInfo();
-    els.dutyRateVal.textContent = info.rate + '%';
-    els.dutyCustomField.style.display = els.item.value === 'custom' ? '' : 'none';
+    UI.setValue(el.goods, inp.goods);
+    UI.setValue(el.localShip, inp.localShip);
+    UI.setValue(el.intlShip, inp.intlShip);
+    UI.setValue(el.insurance, inp.insurance);
+    if (el.freight) { UI.setValue(el.freight, r.taxableFreight); }
+    UI.setText('splGoodsVal', N(inp.goods) + ' ' + el.cur.value);
+    UI.setText('splLocalShipVal', N(inp.localShip));
+    UI.setText('splIntlShipVal', N(inp.intlShip));
+    UI.setText('splInsuranceVal', N(inp.insurance));
+    UI.setText('splCardFeeVal', inp.cardFee.toFixed(1) + '%');
+    if (el.cardFx) { UI.setText('splCardFxVal', N(inp.cardFx) + '원'); }
+    UI.setText('splDutyRateVal', inp.dutyRate + '%');
+    document.getElementById('splDutyCustomField').style.display = el.item.value === 'custom' ? '' : 'none';
+    UI.setText('splRateHint', '과세환율 ' + N(inp.customsFx) + '원 · 카드 결제환율 ' + N(inp.cardFx) + '원. 관세청 고시환율과 카드 환율은 다를 수 있습니다.');
 
-    var origin = els.origin.value;
-    var general = origin === 'general';
-    var baseLimit = origin === 'us-listed' ? 200 : 150;
-    var limit = baseLimit;
-    var autoAdjusted = false;
-    if (info.excluded && !general) {
-      limit = 150;
-      autoAdjusted = true;
-    }
-
-    els.goodsVal.textContent = money(goods, currency) + ' + 현지배송 ' + money(localShip, currency);
-    els.localShipVal.textContent = money(localShip, currency);
-    els.intlShipVal.textContent = money(intlShip, currency);
-    els.insuranceVal.textContent = money(insurance, currency);
-    els.cardFeeVal.textContent = cardFee.toFixed(1) + '%';
-    els.rateHint.textContent = '환율은 1 ' + currency + '당 원화입니다. 현재 1 ' + currency + ' = ' + group(rate) + '원 적용 중. 통화를 바꾸면 참고 환율로 자동 변경됩니다.';
-
-    var declaredValue = goods + localShip;
-    var declaredKRW = declaredValue * rate;
-    var limitKRW = limit * RATES.USD;
-    var declaredUSD = declaredKRW / RATES.USD;
-    var isExempt = declaredKRW <= limitKRW;
-    var overUSD = declaredUSD - limit;
-    var approx = currency === 'USD' ? '' : ' (약 $' + group(Math.round(declaredUSD)) + ')';
-
-    var taxable = (goods + localShip + intlShip + insurance) * rate;
-    var duty = 0, vat = 0, dutyTotal = 0;
-    if (!isExempt) {
-      duty = Math.floor(taxable * info.rate / 100);
-      vat = info.vatFree ? 0 : Math.floor((taxable + duty) * VAT_RATE);
-      dutyTotal = duty + vat;
-      if (dutyTotal < MIN_COLLECT) { dutyTotal = 0; }
-    }
-
-    var overseas = (goods + localShip + intlShip + insurance) * rate;
-    var fee = Math.round(overseas * cardFee / 100);
-    var total = overseas + fee + dutyTotal;
-
-    var verdict = document.getElementById('splVerdict');
-    var cap = document.getElementById('splVerdictCap');
+    UI.setText('splVerdict', r.listEligible ? '면세 · 목록통관 대상' : ('과세 대상 · 관부가세 ' + W(r.customsTotal)));
+    UI.setText('splVerdictCap', '물품가 $' + N(r.goodsValue) + ' + 국제배송 $' + N(inp.intlShip) + ' · ' + r.clearance + ' 기준 $' + r.limit);
     var badge = document.getElementById('splLimitBadge');
-    if (isExempt) {
-      verdict.textContent = '면세입니다 · 관부가세 0원';
-      cap.textContent = '물품가격 ' + money(declaredValue, currency) + approx + ' ≤ 면세 한도 $' + limit + ' · 현지 배송비 포함, 국제운임 제외';
-      badge.textContent = '한도 $' + limit + ' 이내';
-      badge.className = 'spl-rec-price safe';
-      document.getElementById('splDuty').className = 'spl-metric-v';
-    } else if (info.vatFree) {
-      verdict.textContent = '한도 초과 · 다만 관부가세 0원 (도서)';
-      cap.textContent = '물품가격 ' + money(declaredValue, currency) + approx + ' · 한도 $' + limit + ' 초과이나 도서는 관세 0%·부가세 면제';
-      badge.textContent = '한도 $' + limit + ' 초과';
-      badge.className = 'spl-rec-price';
-      document.getElementById('splDuty').className = 'spl-metric-v';
-    } else {
-      verdict.textContent = '과세 대상 · 관부가세 ' + won(dutyTotal);
-      cap.textContent = '물품가격 ' + money(declaredValue, currency) + approx + ' · 면세 한도 $' + limit + ' 초과 (초과 $' + group(Math.round(overUSD)) + ')';
-      badge.textContent = '한도 $' + limit + ' 초과';
-      badge.className = 'spl-rec-price due';
-      document.getElementById('splDuty').className = 'spl-metric-v bad';
+    if (badge) {
+      badge.textContent = r.listEligible ? '면세 한도 $' + r.limit + ' 이내' : '면세 한도 $' + r.limit + ' 초과';
+      badge.className = 'spl-rec-price ' + (r.listEligible ? 'refund' : 'due');
     }
-
-    document.getElementById('splTaxable').textContent = won(isExempt ? 0 : taxable);
-    document.getElementById('splDuty').textContent = won(duty);
-    document.getElementById('splVat').textContent = (info.vatFree && !isExempt) ? '0원 (면제)' : won(vat);
-    document.getElementById('splTotal').textContent = won(total);
+    UI.setText('splTaxable', W(r.taxableKrw));
+    UI.setText('splDuty', W(r.duty));
+    UI.setText('splVat', W(r.vat));
+    UI.setText('splTotal', W(r.totalCost));
 
     var warn = document.getElementById('splWarn');
-    if (isExempt) {
-      warn.className = 'spl-warn safe';
-      warn.textContent = '물품가격(현지 배송비 포함)이 $' + limit + ' 이하라 관세와 부가세가 붙지 않습니다. 다만 같은 날 같은 발송인·수취인으로 다른 물품이 오면 합산과세될 수 있고, 통관 단계에서 품목분류가 달라지면 세금이 부과될 수 있습니다.';
-    } else if (info.vatFree) {
-      warn.className = 'spl-warn safe';
-      warn.textContent = '도서는 기본 관세율 0%에 부가가치세도 면제되어, 면세 한도를 넘어도 관세·부가세가 붙지 않는 것으로 계산됩니다. 다만 통관 수수료나 배송업체 대행 수수료는 별도로 발생할 수 있습니다.';
-    } else if (dutyTotal === 0) {
-      warn.className = 'spl-warn';
-      warn.textContent = '한도를 넘었지만 예상 세액이 1만 원 미만이라 징수되지 않는 것으로 계산됩니다(관세법 제40조). 다만 실제 통관에서는 세액이 조금 달라질 수 있습니다.';
-    } else {
-      warn.className = 'spl-warn caution';
-      warn.textContent = '면세 한도 $' + limit + '를 약 $' + group(Math.round(overUSD)) + ' 초과해 물품 전체가 과세 대상입니다. 관세 ' + won(duty) + ' + 부가세 ' + won(vat) + ' = ' + won(dutyTotal) + '이 붙고, 카드 수수료 ' + won(fee) + '까지 더하면 해외 결제액 ' + won(overseas) + '보다 ' + won(total - overseas) + ' 더 나갑니다.';
-    }
-    if (autoAdjusted) {
-      warn.textContent += ' 선택한 품목은 목록통관 배제 대상(식품·건강기능식품 등)이라 미국발이어도 $150 기준을 적용했습니다.';
-    }
-    if (general && origin === 'us-listed') {
-      warn.textContent += ' 일반통관(수입신고)으로 통관하면 미국발이라도 $150 기준입니다.';
-    }
-    if (declaredKRW > limitKRW * 0.9 && declaredKRW <= limitKRW) {
-      warn.textContent += ' 한도까지 약 $' + group(Math.round(limit - declaredUSD)) + ' 남았습니다. 배송비나 다른 주문이 합산되면 초과할 수 있습니다.';
-    }
+    warn.className = 'spl-warn ' + (r.listEligible ? 'safe' : 'caution');
+    warn.innerHTML = [
+      r.listEligible
+        ? '물품가격이 면세 기준 $' + r.limit + ' 이내라 관세·부가세가 없습니다(목록통관).'
+        : '과세가격 <strong>' + W(r.taxableKrw) + '</strong>에 관세 ' + W(r.duty) + ' + 부가세 ' + W(r.vat) + '이 붙습니다. 실효 세율은 ' + UI.formatPct(r.effectiveRate) + '입니다.',
+      '카드 결제액 ' + W(r.cardTotal) + '까지 더하면 총 <strong>' + W(r.totalCost) + '</strong>입니다.'
+    ].concat(r.warnings.map(function (w) { return w; })).join(' ');
 
     var rows = [
-      ['물품 가격', goods, goods * rate, false],
-      ['현지 배송비(면세 판정 포함)', localShip, localShip * rate, false],
-      ['국제 배송비(과세가격 포함)', intlShip, intlShip * rate, false],
-      ['보험료', insurance, insurance * rate, false],
-      ['과세가격', null, isExempt ? 0 : taxable, true],
-      ['관세(' + info.rate + '%)', null, duty, false],
-      ['부가세(10%)', null, vat, false],
-      ['관부가세 합계', null, dutyTotal, true],
-      ['카드 해외결제 수수료(' + cardFee.toFixed(1) + '%)', null, fee, false],
-      ['총 원화 결제액', null, total, true]
+      ['물품 가격', r.goodsValue, r.goodsValue * inp.cardFx],
+      ['국제 배송비', inp.intlShip, inp.intlShip * inp.cardFx],
+      ['보험료', inp.insurance, inp.insurance * inp.cardFx],
+      ['과세가격', r.taxableFreight ? r.goodsValue + r.taxableFreight : 0, r.taxableKrw],
+      ['관세 (' + inp.dutyRate + '%)', '', r.duty],
+      ['부가세 (10%)', '', r.vat],
+      ['카드 수수료 (' + inp.cardFee + '%)', '', r.cardFee],
+      ['총 비용', '', r.totalCost]
     ];
-    var html = '';
-    for (var i = 0; i < rows.length; i++) {
-      var cls = rows[i][3] ? ' class="total-row"' : '';
-      var foreign = rows[i][1] === null ? '-' : money(rows[i][1], currency);
-      html += '<tr' + cls + '><td>' + rows[i][0] + '</td><td class="num">' + foreign + '</td><td class="num">' + won(rows[i][2]) + '</td></tr>';
-    }
-    document.querySelector('#splDetail tbody').innerHTML = html;
+    document.querySelector('#splDetail tbody').innerHTML = rows.map(function (row, i) {
+      var cls = i === rows.length - 1 ? ' class="total-row"' : '';
+      var mid = row[1] === '' ? '—' : (el.cur.value === 'USD' ? '$' + N(row[1]) : N(row[1]));
+      return '<tr' + cls + '><td>' + row[0] + '</td><td class="num">' + mid + '</td><td class="num">' + (row[2] ? W(row[2]) : '—') + '</td></tr>';
+    }).join('');
 
-    SHARE.text = '[더실속] ' + PAGE_TITLE + '\n'
-      + info.name + ' · 물품 ' + money(goods, currency) + ' + 배송 ' + money(intlShip, currency) + ' (환율 ' + group(rate) + '원)\n'
-      + (isExempt ? '면세 한도 $' + limit + ' 이내 · 관부가세 0원' : '관부가세 ' + won(dutyTotal) + ' (관세 ' + won(duty) + ' + 부가세 ' + won(vat) + ')') + '\n'
-      + '총 원화 결제액 ' + won(total) + '\n'
-      + buildShareUrl();
-    var st = { goodsKRW: goods * rate, shipKRW: (localShip + intlShip) * rate, insKRW: insurance * rate, overseas: overseas, duty: duty, vat: vat, dutyTotal: dutyTotal, isExempt: isExempt, vatFree: info.vatFree, ratePct: info.rate, limit: limit, declaredUSD: declaredUSD, overUSD: overUSD, itemName: info.name };
-    renderChart(st);
-    renderNext(st);
+    UI.bars('splChartBars', [
+      { label: '물품+배송 (카드 결제)', total: r.cardTotal, segments: [
+        { value: r.goodsKrwCard, cls: 'goods', name: '물품·배송' }, { value: r.cardFee, cls: 'tax', name: '카드 수수료' }] },
+      { label: '관부가세', total: r.customsTotal, cls: r.customsTotal > 0 ? 'bad' : 'good', segments: [
+        { value: r.duty, cls: 'duty', name: '관세' }, { value: r.vat, cls: 'vat', name: '부가세' }] },
+      { label: '총 결제 예상', total: r.totalCost, segments: [
+        { value: r.goodsKrwCard, cls: 'goods', name: '물품' }, { value: r.cardFee, cls: 'tax', name: '카드 수수료' }, { value: r.customsTotal, cls: 'duty', name: '관부가세' }] }
+    ]);
+    UI.setText('splChartNote', r.listEligible
+      ? '면세 구간입니다. 같은 날 같은 공급자에게 나눠 사면 합산과세될 수 있습니다.'
+      : '관부가세가 총 결제액의 ' + UI.formatPct(r.effectiveRate) + '를 차지합니다. 한도 근처라면 주문을 나누는 편이 낫습니다.');
+
+    var links = [['면세 기준표·품목별 관세율', '#spl-limit'], ['합산과세 주의사항', '#spl-caution'], ['개인통관고유부호 실전', '/guides/pccc-customs-clearance-cases']];
+    if (r.listEligible) {
+      UI.next({ slot: 'customs-free', tag: '면세 · $' + r.limit + ' 이내', title: '관부가세 0원 — 다만 합산과세와 수량 기준을 확인하세요',
+        desc: '물품가격 $' + N(r.goodsValue) + '는 ' + r.clearance + ' 기준 $' + r.limit + ' 이내입니다.',
+        tips: ['같은 날 같은 공급자에게 나눠 사면 합산과세됩니다.', '건강기능식품은 6병, 향수 60ml 등 품목별 자가사용 기준이 따로 있습니다.'], links: links });
+    } else {
+      UI.next({ slot: 'customs-duty', tag: '관부가세 ' + W(r.customsTotal) + ' · 실효 ' + UI.formatPct(r.effectiveRate),
+        title: '한도 근처라면 주문을 나누는 편이 낫습니다',
+        desc: '한도를 $' + N(Math.max(0, r.limitGap < 0 ? -r.limitGap : 0)) + ' 넘어 전체 금액에 세금이 붙습니다. 초과분만 과세되지 않습니다.',
+        tips: ['$199와 $201은 차이가 큽니다. 배송비를 조정하거나 다음 주문으로 넘기세요.', '나눠 사도 같은 날 같은 발송인·수취인이면 합산과세됩니다.'], links: links });
+    }
+
+    UI.renderSources('splSourceList', r.sources, TS.policy.meta);
+    UI.renderNotes('splCalcNotes', r.notes);
+    window.__splShareText = '[더실속] 해외직구 관부가세 계산\n'
+      + '물품 $' + N(r.goodsValue) + ' + 배송 $' + N(inp.intlShip) + ' · ' + r.clearance + '\n'
+      + '관세 ' + W(r.duty) + ' + 부가세 ' + W(r.vat) + ' = ' + W(r.customsTotal) + '\n'
+      + '총 결제 예상 ' + W(r.totalCost) + '\n'
+      + location.origin + '/tools/overseas-tax-calculator';
   }
 
-  els.currency.addEventListener('change', function () {
-    var cur = els.currency.value;
-    if (RATES[cur]) { els.rate.value = RATES[cur]; }
+  [['splGoods', 1], ['splLocalShip', 1], ['splIntlShip', 1], ['splInsurance', 1], ['splFreight', 1], ['splRate', 1], ['splCardFx', 1]].forEach(function (row) {
+    var node = document.getElementById(row[0]);
+    if (node) { node.addEventListener('input', update); }
+  });
+  [el.origin, el.item, el.cur].forEach(function (node) { node.addEventListener('change', update); });
+  el.dutyRate.addEventListener('input', update);
+  el.cardFee.addEventListener('input', function () { el.cardFeeNum.value = el.cardFee.value; update(); });
+  el.cardFeeNum.addEventListener('input', update);
+  el.cur.addEventListener('change', function () {
+    var fx = REF_FX[el.cur.value];
+    if (fx) { el.rate.value = fx; if (el.cardFx) { el.cardFx.value = fx; } }
     update();
   });
 
-  var feePair = [els.cardFee, els.cardFeeNum];
-  feePair[0].addEventListener('input', function () { feePair[1].value = feePair[0].value; update(); });
-  feePair[1].addEventListener('input', function () { update(); });
-
-  els.origin.addEventListener('change', update);
-  els.item.addEventListener('change', update);
-  els.goods.addEventListener('input', update);
-  els.rate.addEventListener('input', update);
-  els.localShip.addEventListener('input', update);
-  els.intlShip.addEventListener('input', update);
-  els.insurance.addEventListener('input', update);
-  els.dutyRate.addEventListener('input', update);
-
-  // 상단 원클릭 프리셋: 국가·통화·금액·품목을 채우고 즉시 계산
   var quickBox = document.getElementById('splQuickPresets');
-
-  function clearQuick() {
-    if (!quickBox) { return; }
-    var b = quickBox.getElementsByTagName('button');
-    for (var i = 0; i < b.length; i++) { b[i].className = 'spl-chip'; }
-  }
-
   if (quickBox) {
     quickBox.addEventListener('click', function (e) {
-      var el = e.target;
-      while (el && el !== quickBox && el.tagName !== 'BUTTON') { el = el.parentNode; }
-      if (!el || el.tagName !== 'BUTTON') { return; }
-      var goods = Number(el.getAttribute('data-goods'));
-      if (!isFinite(goods) || goods <= 0) { return; }
-      var currency = el.getAttribute('data-currency');
-      var origin = el.getAttribute('data-origin');
-      var item = el.getAttribute('data-item');
-      clearQuick();
-      el.className = 'spl-chip active';
-      if (origin) { els.origin.value = origin; }
-      if (currency && RATES[currency]) {
-        els.currency.value = currency;
-        els.rate.value = RATES[currency];
-      }
-      els.goods.value = goods;
-      els.localShip.value = 0;
-      var ship = el.getAttribute('data-ship');
-      els.intlShip.value = ship ? Number(ship) : 20;
-      els.insurance.value = 0;
-      if (item) { els.item.value = item; }
+      var node = e.target;
+      while (node && node !== quickBox && node.tagName !== 'BUTTON') { node = node.parentNode; }
+      if (!node || node.tagName !== 'BUTTON') { return; }
+      var o = node.getAttribute('data-origin'); if (o) { el.origin.value = o; }
+      var g = node.getAttribute('data-goods'); if (g) { el.goods.value = g; }
+      var i = node.getAttribute('data-item'); if (i && el.item.querySelector('option[value="' + i + '"]')) { el.item.value = i; }
       update();
     });
-    els.goods.addEventListener('input', clearQuick);
-    els.origin.addEventListener('change', clearQuick);
-    els.currency.addEventListener('change', clearQuick);
-    els.item.addEventListener('change', clearQuick);
   }
-
-
-  /* ───── v2: 결과 복사 · 공유 링크 · 비교 막대 · 다음 행동 가이드 ───── */
-  var SHARE = { text: '' };
-
-  function shareBaseUrl() {
-    return location.origin.replace(/\/$/, '') + location.pathname;
-  }
-
-  function flash(btn, label) {
-    if (!btn) { return; }
-    if (!btn.getAttribute('data-label')) { btn.setAttribute('data-label', btn.textContent); }
-    btn.textContent = label;
-    if (btn.className.indexOf('done') < 0) { btn.className += ' done'; }
-    clearTimeout(btn.__timer);
-    btn.__timer = setTimeout(function () {
-      btn.textContent = btn.getAttribute('data-label');
-      btn.className = btn.className.replace(/\s*done/g, '');
-    }, 2000);
-  }
-
-  function copyText(text, btn, label) {
-    function ok() { flash(btn, label); }
-    function fallback() {
-      try {
-        var ta = document.createElement('textarea');
-        ta.value = text;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.top = '-1000px';
-        ta.style.left = '-1000px';
-        document.body.appendChild(ta);
-        ta.select();
-        ta.setSelectionRange(0, text.length);
-        var done = document.execCommand('copy');
-        document.body.removeChild(ta);
-        if (done) { ok(); } else { window.prompt('아래 내용을 복사하세요', text); }
-      } catch (e) {
-        window.prompt('아래 내용을 복사하세요', text);
-      }
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(ok, fallback);
-    } else {
-      fallback();
-    }
-  }
-
-  function showShareRow(url) {
-    var row = document.getElementById('splShareRow');
-    if (!row) { return; }
-    row.hidden = false;
-    row.innerHTML = '공유 링크: <a href="' + url.replace(/"/g, '&quot;') + '">' + url + '</a>';
-  }
-
-  function barRow(label, total, segs, max, cls) {
-    var html = '<div class="spl-bar"><div class="spl-bar-top"><span>' + label + '</span><b class="' + (cls || '') + '">' + won(total) + '</b></div><div class="spl-bar-track">';
-    for (var i = 0; i < segs.length; i++) {
-      var w = max > 0 ? (segs[i].v / max) * 100 : 0;
-      if (w <= 0) { continue; }
-      html += '<div class="spl-bar-seg ' + segs[i].c + '" style="width:' + w.toFixed(2) + '%" title="' + segs[i].n + ' · ' + won(segs[i].v) + '"></div>';
-    }
-    return html + '</div></div>';
-  }
-
-  function setNext(slot, tag, title, desc, tips, links) {
-    var box = document.getElementById('splNext');
-    box.setAttribute('data-next-action', slot);
-    box.setAttribute('data-affiliate-slot', slot);
-    document.getElementById('splNextTag').textContent = tag;
-    document.getElementById('splNextTitle').textContent = title;
-    document.getElementById('splNextDesc').textContent = desc;
-    var list = document.getElementById('splNextList'), html = '', i;
-    for (i = 0; i < tips.length; i++) { html += '<li>' + tips[i] + '</li>'; }
-    list.innerHTML = html;
-    var linksEl = document.getElementById('splNextLinks'), lh = '';
-    for (i = 0; i < links.length; i++) {
-      lh += '<a class="spl-next-link" href="' + links[i][1] + '">' + links[i][0] + ' →</a>';
-    }
-    linksEl.innerHTML = lh;
-  }
-
-  function bindShare() {
-    var copyBtn = document.getElementById('splCopyResult');
-    var linkBtn = document.getElementById('splCopyLink');
-    if (copyBtn) {
-      copyBtn.addEventListener('click', function () { copyText(SHARE.text, copyBtn, '✓ 복사됨'); });
-    }
-    if (linkBtn) {
-      linkBtn.addEventListener('click', function () {
-        var url = buildShareUrl();
-        showShareRow(url);
-        copyText(url, linkBtn, '✓ 링크 복사됨');
-        var q = shareParams().toString();
-        if (window.history && history.replaceState) {
-          try { history.replaceState(null, '', location.pathname + (q ? '?' + q : '')); } catch (e) {}
-        }
-      });
-    }
-  }
-
-  function bindQueryInputs(els) {
-    var i;
-    for (i = 0; i < els.length; i++) {
-      els[i].addEventListener('change', function () {
-        var q = shareParams().toString();
-        if (window.history && history.replaceState) {
-          try { history.replaceState(null, '', location.pathname + (q ? '?' + q : '')); } catch (e) {}
-        }
-      });
-    }
-  }
-
-  var PAGE_TITLE = '해외직구 관부가세 & 총 결제액 계산기';
-
-  function shareParams() {
-    var p = new URLSearchParams();
-    p.set('org', els.origin.value);
-    p.set('g', els.goods.value);
-    p.set('cur', els.currency.value);
-    p.set('rate', els.rate.value);
-    p.set('ls', els.localShip.value);
-    p.set('is', els.intlShip.value);
-    p.set('ins', els.insurance.value);
-    p.set('item', els.item.value);
-    p.set('duty', els.dutyRate.value);
-    p.set('fee', els.cardFeeNum.value);
-    return p;
-  }
-
-  function buildShareUrl() {
-    var q = shareParams().toString();
-    return shareBaseUrl() + (q ? '?' + q : '');
-  }
-
-  function applyQuery() {
-    var p = new URLSearchParams(location.search);
-    if (!p.toString()) { return false; }
-    function pick(el, key) {
-      if (!p.has(key)) { return; }
-      var v = p.get(key), i;
-      for (i = 0; i < el.options.length; i++) {
-        if (el.options[i].value === v) { el.value = v; return; }
-      }
-    }
-    function num(el, key) {
-      if (!p.has(key)) { return; }
-      var n = Number(p.get(key));
-      if (isFinite(n)) { el.value = n; }
-    }
-    pick(els.currency, 'cur');
-    pick(els.origin, 'org');
-    pick(els.item, 'item');
-    num(els.goods, 'g');
-    num(els.rate, 'rate');
-    num(els.localShip, 'ls');
-    num(els.intlShip, 'is');
-    num(els.insurance, 'ins');
-    num(els.dutyRate, 'duty');
-    num(els.cardFeeNum, 'fee');
-    els.cardFee.value = els.cardFeeNum.value;
-    clearQuick();
-    return true;
-  }
-
-  function renderChart(st) {
-    var max = Math.max(st.overseas, 1);
-    var segs = [
-      { c: 'goods', v: st.goodsKRW, n: '상품' },
-      { c: 'ship', v: st.shipKRW + st.insKRW, n: '배송비·보험' }
-    ];
-    var taxSegs = [];
-    if (st.duty > 0) { taxSegs.push({ c: 'duty', v: st.duty, n: '관세 ' + st.ratePct + '%' }); }
-    if (st.vat > 0) { taxSegs.push({ c: 'vat', v: st.vat, n: '부가세 10%' }); }
-    document.getElementById('splChartBars').innerHTML =
-      barRow('상품+배송비 (해외 결제액)', st.overseas, segs, max) +
-      barRow('관세+부가세', st.dutyTotal, taxSegs, max, st.dutyTotal > 0 ? 'bad' : 'good');
-    var note = document.getElementById('splChartNote');
-    if (st.isExempt) {
-      note.innerHTML = '면세 한도 안이라 <strong>관부가세가 0원</strong>입니다. 두 번째 막대가 비어 있는 것이 정상입니다.';
-    } else if (st.vatFree) {
-      note.innerHTML = '도서는 관세 0%에 부가세도 면제되어 <strong>세금이 없습니다</strong>.';
-    } else {
-      note.innerHTML = '관부가세가 해외 결제액의 <strong>' + Math.round(st.dutyTotal / Math.max(1, st.overseas) * 100) + '%</strong>입니다. 의류·신발 13%는 부가세까지 24.3%, 나머지 8% 품목은 18.8%가 실효 부담률입니다.';
-    }
-  }
-
-  function renderNext(st) {
-    var phone = st.itemName.indexOf('스마트폰') > -1 || st.itemName.indexOf('노트북') > -1;
-    if (st.isExempt) {
-      setNext('customs-exempt', '면세 한도 $' + st.limit + ' 이내',
-        '관부가세 0원 — 합산과세만 확인하세요',
-        '물품가격(현지 배송비 포함)이 한도 안이라 세금이 붙지 않습니다. 한도까지 약 $' + Math.round(Math.max(0, st.limit - st.declaredUSD)) + ' 남았습니다.',
-        ['국제운송비·보험료는 영수증에서 구분되면 면세 판정에서 빠지지만, 과세로 넘어가면 과세가격에는 다시 포함됩니다.',
-         '같은 날 같은 발송인·수취인 물품은 합산과세됩니다. 다른 주문이 같은 날 도착하면 한도를 넘을 수 있습니다.'],
-        [['면세 기준표·품목별 관세율', '#spl-limit'], ['합산과세·개인통관부호 주의사항', '#spl-caution']]);
-      return;
-    }
-    if (st.vatFree) {
-      setNext('customs-book', '도서 · 세금 없음',
-        '한도를 넘어도 도서는 관세 0%·부가세 면제입니다',
-        '관세율 0%에 부가세까지 면제되어 세금이 붙지 않습니다. 배송업체 통관 수수료만 별도로 확인하세요.',
-        ['통관 대행 수수료는 세금과 별개로 청구되는 경우가 있습니다.',
-         '한도 초과 여부와 관계없이 품목분류(HS코드)가 도서로 인정되어야 면제됩니다.'],
-        [['품목별 기본 관세율', '#spl-limit'], ['해외직구 결제액 줄이는 팁', '#spl-caution']]);
-      return;
-    }
-    if (st.dutyTotal === 0) {
-      setNext('customs-small', '세액 1만 원 미만',
-        '한도를 넘었지만 예상 세액이 1만 원 미만이라 징수되지 않습니다',
-        '관세법 제40조에 따라 세액이 1만 원 미만이면 징수하지 않습니다. 다만 통관 단계에서 세액이 달라지면 부과될 수 있습니다.',
-        ['세액이 적어도 합산과세로 다른 물품과 더해지면 1만 원을 넘겨 부과될 수 있습니다.',
-         '한도 초과 금액이 작을수록 세율이 낮은 품목(8%)이 유리합니다.'],
-        [['면세 기준표 보기', '#spl-limit'], ['합산과세 주의사항', '#spl-caution']]);
-      return;
-    }
-    setNext('customs-duty', '한도 $' + st.limit + ' 초과 · 실효 ' + (st.ratePct >= 13 ? '24.3%' : (st.ratePct > 0 ? '18.8%' : '10%')),
-      '관부가세 ' + won(st.dutyTotal) + ' — 한도 근처라면 주문을 나누는 편이 낫습니다',
-      '물품가격이 한도를 $' + Math.round(st.overUSD) + ' 넘어 넘긴 부분이 아니라 전체 금액에 세금이 붙습니다. 관세 ' + won(st.duty) + ' + 부가세 ' + won(st.vat) + '입니다.',
-      ['$199와 $201은 차이가 큽니다. 한도 근처에서는 배송비를 조정하거나 다음 주문으로 넘기세요.',
-       '나눠 사도 같은 날 같은 발송인·수취인이면 합산과세됩니다. 실제로 피하려면 발송일을 분리해야 합니다.' + (phone ? ' 스마트폰·노트북은 한·미 FTA 원산지 요건을 충족하면 관세가 0%입니다.' : '')],
-      phone
-        ? [['자급제폰 24개월 총지출 비교 계산', '/tools/mvno-phone-tco-calculator.html'], ['면세 기준표·관세율', '#spl-limit']]
-        : [['면세 기준표·품목별 관세율', '#spl-limit'], ['합산과세 주의사항', '#spl-caution']]);
-  }
-
-  bindShare();
-  bindQueryInputs([els.origin, els.goods, els.currency, els.rate, els.localShip, els.intlShip, els.insurance, els.item, els.dutyRate, els.cardFeeNum]);
-  applyQuery();
+  UI.bindShare(function () { return window.__splShareText; }, function () {
+    return { o: el.origin.value, i: el.item.value.split('|')[1] || 'custom', cu: el.cur.value };
+  }, '물품 가격은 링크에 담지 않습니다.');
   update();
 })();
-
 </script>
 <script>
 /* ───── 결과 이미지 카드 저장 — 순수 canvas(PNG), 외부 라이브러리·CDN 없음 ───── */

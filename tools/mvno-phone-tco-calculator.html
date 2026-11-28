@@ -297,7 +297,7 @@
     <div class="spl-grid">
       <div class="spl-field spl-wide">
         <div class="spl-label"><span>단말기 출고가</span><span class="spl-val" id="splDeviceVal">1,350,000원</span></div>
-        <input type="number" class="spl-num" id="splDevice" min="0" max="3000000" step="10000" value="1350000" inputmode="numeric" aria-label="단말기 출고가(원)" style="margin-top:0">
+        <input type="text" class="spl-num" id="splDevice" data-comma inputmode="numeric" autocomplete="off" value="1,350,000" aria-label="단말기 출고가(원)">
         <div class="spl-presets" id="splDevicePresets">
           <button type="button" class="spl-chip active" data-price="1350000">플래그십 135만</button>
           <button type="button" class="spl-chip" data-price="1150000">플래그십 115만</button>
@@ -322,7 +322,7 @@
       <div class="spl-field">
         <div class="spl-label"><span>알뜰폰 프로모션 월 요금</span><span class="spl-val" id="splPromoVal">12,000원</span></div>
         <input type="range" id="splPromo" min="0" max="60000" step="1000" value="12000">
-        <input type="number" class="spl-num" id="splPromoNum" min="0" max="200000" step="1000" value="12000" inputmode="numeric" aria-label="알뜰폰 프로모션 월 요금(원)">
+        <input type="text" class="spl-num" id="splPromoNum" data-comma inputmode="numeric" autocomplete="off" value="12,000" aria-label="알뜰폰 프로모션 월 요금(원)">
         <p class="spl-hint">가입 초반 할인 요금입니다. 프로모션이 없으면 이후 요금과 같게 넣으세요.</p>
       </div>
 
@@ -335,14 +335,14 @@
       <div class="spl-field">
         <div class="spl-label"><span>알뜰폰 프로모션 이후 월 요금</span><span class="spl-val" id="splMvnoVal">25,000원</span></div>
         <input type="range" id="splMvno" min="0" max="120000" step="1000" value="25000">
-        <input type="number" class="spl-num" id="splMvnoNum" min="0" max="300000" step="1000" value="25000" inputmode="numeric" aria-label="알뜰폰 프로모션 이후 월 요금(원)">
+        <input type="text" class="spl-num" id="splMvnoNum" data-comma inputmode="numeric" autocomplete="off" value="25,000" aria-label="알뜰폰 프로모션 이후 월 요금(원)">
         <p class="spl-hint">프로모션 종료 후 계속 낼 요금입니다. 같은 데이터량의 정상 요금으로 넣으세요.</p>
       </div>
 
       <div class="spl-field">
         <div class="spl-label"><span>통신사 월 요금제</span><span class="spl-val" id="splCarrierVal">55,000원</span></div>
         <input type="range" id="splCarrier" min="0" max="150000" step="1000" value="55000">
-        <input type="number" class="spl-num" id="splCarrierNum" min="0" max="400000" step="1000" value="55000" inputmode="numeric" aria-label="통신사 월 요금제(원)">
+        <input type="text" class="spl-num" id="splCarrierNum" data-comma inputmode="numeric" autocomplete="off" value="55,000" aria-label="통신사 월 요금제(원)">
         <p class="spl-hint">부가세가 포함된 청구 금액(청구서에 찍히는 월정액)을 그대로 넣으세요. 계산기는 입력한 금액을 24개월 합산할 뿐, 부가세를 따로 더하지 않습니다. 알뜰폰과 같은 데이터량의 요금제로 맞춰야 공정한 비교가 됩니다.</p>
       </div>
 
@@ -358,10 +358,62 @@
       <div class="spl-field spl-wide" id="splSubsidyField">
         <div class="spl-label"><span>공시지원금</span><span class="spl-val" id="splSubsidyVal">300,000원</span></div>
         <input type="range" id="splSubsidy" min="0" max="1000000" step="10000" value="300000">
-        <input type="number" class="spl-num" id="splSubsidyNum" min="0" max="2000000" step="10000" value="300000" inputmode="numeric" aria-label="공시지원금(원)">
+        <input type="text" class="spl-num" id="splSubsidyNum" data-comma inputmode="numeric" autocomplete="off" value="300,000" aria-label="공시지원금(원)">
         <p class="spl-hint">통신사가 단말기 값에서 깎아 주는 금액입니다. 5G 요금제 6개월 유지·24개월 약정 조건이 붙는 경우가 많습니다.</p>
       </div>
     </div>
+
+
+    <details class="spl-details" id="splAdvanced">
+      <summary>상세 설정 — 유심비·결합할인·의무기간·위약금·할부 조건 <em>실제 청구서에 맞춥니다</em></summary>
+      <div class="spl-details-body">
+        <div class="spl-grid">
+          <div class="spl-field">
+            <div class="spl-label"><span>비교 기간</span><span class="spl-val" id="splMonthsVal">24개월</span></div>
+            <select class="spl-select" id="splMonths">
+              <option value="12">12개월</option>
+              <option value="24" selected>24개월</option>
+              <option value="36">36개월</option>
+            </select>
+            <p class="spl-hint">통신사 약정·할부 기간과 맞춰 비교하세요.</p>
+          </div>
+          <div class="spl-field">
+            <div class="spl-label"><span>할부 개월</span><span class="spl-val" id="splInstMonthsVal">24개월</span></div>
+            <select class="spl-select" id="splInstMonths">
+              <option value="12">12개월</option>
+              <option value="24" selected>24개월</option>
+              <option value="36">36개월</option>
+            </select>
+            <p class="spl-hint">할부이자는 원금균등 상환 가정으로 계산합니다.</p>
+          </div>
+          <div class="spl-field">
+            <div class="spl-label"><span>할부 연이율</span><span class="spl-val" id="splInstRateVal">5.9%</span></div>
+            <input type="number" class="spl-num" id="splInstRate" min="0" max="30" step="0.1" value="5.9" inputmode="decimal" aria-label="할부 연이율(%)">
+            <p class="spl-hint">카드 무이자 할부라면 0으로 두세요. 기본값 연 5.9%는 참고 가정값입니다.</p>
+          </div>
+          <div class="spl-field">
+            <div class="spl-label"><span>유심·개통비</span><span class="spl-val" id="splUsimVal">0원</span></div>
+            <input type="text" class="spl-num" id="splUsim" data-comma inputmode="numeric" autocomplete="off" value="" aria-label="유심·개통비(원)">
+            <p class="spl-hint">유심 3,000~8,800원, eSIM 개통 수수료가 별도로 붙습니다.</p>
+          </div>
+          <div class="spl-field">
+            <div class="spl-label"><span>결합할인 (월)</span><span class="spl-val" id="splBundleVal">0원</span></div>
+            <input type="text" class="spl-num" id="splBundle" data-comma inputmode="numeric" autocomplete="off" value="" aria-label="결합할인 월 금액(원)">
+            <p class="spl-hint">인터넷·TV 결합 등으로 매달 빠지는 금액입니다. 알뜰폰 요금에서 차감됩니다.</p>
+          </div>
+          <div class="spl-field">
+            <div class="spl-label"><span>알뜰폰 의무 유지기간</span><span class="spl-val" id="splCommitVal">0개월</span></div>
+            <input type="number" class="spl-num" id="splCommit" min="0" max="36" step="1" value="0" inputmode="numeric" aria-label="알뜰폰 의무 유지기간(개월)">
+            <p class="spl-hint">프로모션 요금제는 6개월 유지 조건이 흔합니다.</p>
+          </div>
+          <div class="spl-field">
+            <div class="spl-label"><span>중도 해지 위약금</span><span class="spl-val" id="splPenaltyVal">0원</span></div>
+            <input type="text" class="spl-num" id="splPenalty" data-comma inputmode="numeric" autocomplete="off" value="" aria-label="중도 해지 위약금(원)">
+            <p class="spl-hint">의무기간을 채우지 못하면 부과됩니다. 비교 기간이 의무기간보다 짧을 때만 반영합니다.</p>
+          </div>
+        </div>
+      </div>
+    </details>
 
     <div class="spl-result">
       <div class="spl-rec-top">
@@ -385,33 +437,39 @@
         <button type="button" class="spl-tool" id="splShareNative">📤 결과 공유하기</button>
       </div>
       <div class="spl-share-row" id="splShareRow" hidden></div>
+      <div class="spl-verify" id="splVerify"></div>
     </div>
     <div class="spl-scope" role="note" aria-label="계산 포함·제외 항목">
       <div class="spl-scope-head">계산에 포함한 항목 · 제외한 항목<span>결과를 읽기 전에 이 범위를 먼저 확인하세요</span></div>
       <div class="spl-scope-grid">
         <div class="spl-scope-col in">
-          <b>포함</b>
-          <ul>
-            <li>단말기 구매액 — 자급제 할인율·공시지원금 반영</li>
-            <li>할부 이자 — 연 5.9% 원리금균등 24개월</li>
-            <li>24개월 요금 합계 — 알뜰폰 프로모션 종료 후 정상 요금 반영</li>
-            <li>선택약정 25% 할인 — 요금제 월정액 기준</li>
-            <li>부가세 — 요금제에 포함된 금액을 그대로 사용</li>
+          <b>포함</b> <ul>
+            <li>단말기 출고가·자급제 할인·할부이자(연 5.9% 가정)</li>
+            <li>알뜰폰 프로모션 요금과 종료 후 요금</li>
+            <li>통신사 공시지원금 또는 선택약정 25%</li>
+            <li>유심·개통비, 결합할인, 의무기간 위약금</li>
+            <li>요금은 부가세 포함 청구액으로 처리(별도 부가세 없음)</li>
           </ul>
         </div>
         <div class="spl-scope-col out">
-          <b>제외</b>
-          <ul>
-            <li>유심·eSIM 구매비(3,000~8,800원)와 개통 수수료</li>
-            <li>위약금·지원금 반환금(24개월 약정을 채우는 조건)</li>
-            <li>카드 제휴 할인·포인트 적립</li>
-            <li>요금제 부가서비스(콘텐츠·보험) 이용료</li>
-            <li>약정 만료 이후의 요금</li>
+          <b>제외</b> <ul>
+            <li>카드 캐시백·제휴 할인</li>
+            <li>보험·부가서비스 요금</li>
+            <li>통신사 멤버십·결합 상품의 추가 혜택</li>
+            <li>단말기 보상·중고 반납 프로그램</li>
+            <li>위약금 산정식(통신사별 상이 — 입력값 사용)</li>
           </ul>
         </div>
       </div>
     </div>
 
+
+
+    <details class="spl-details" id="splSourceBox">
+      <summary>공식 출처 · 적용 기준 · 최종 검증일</summary>
+      <div id="splSourceList"></div>
+      <ul class="spl-notes" id="splCalcNotes"></ul>
+    </details>
 
     <div class="spl-chart" id="splChart">
       <div class="spl-chart-head">📊 24개월 총지출 비교<em>입력값을 바꾸면 바로 반영됩니다</em></div>
@@ -606,525 +664,235 @@
   </div>
 </footer>
 
+<script src="/assets/policy-data.js"></script>
+<script src="/assets/calc-engine.js"></script>
+<script src="/assets/calc-ui.js"></script>
 <script>
+/* ───── 알뜰폰·단말기 총지출 비교 (V1.2) ───── */
 (function () {
-  var INTEREST_ANNUAL = 0.059;
-  var MONTHS = 24;
-
-  var els = {
+  'use strict';
+  var TS = window.TheSilsokEngine, UI = window.TSUI;
+  var el = {
     device: document.getElementById('splDevice'),
-    deviceVal: document.getElementById('splDeviceVal'),
     disc: document.getElementById('splDisc'),
-    discNum: document.getElementById('splDiscNum'),
-    discVal: document.getElementById('splDiscVal'),
     installment: document.getElementById('splInstallment'),
-    promo: document.getElementById('splPromo'),
-    promoNum: document.getElementById('splPromoNum'),
-    promoVal: document.getElementById('splPromoVal'),
+    promo: document.getElementById('splPromoNum'),
+    promoRange: document.getElementById('splPromo'),
     promoMonths: document.getElementById('splPromoMonths'),
-    promoMonthsVal: document.getElementById('splPromoMonthsVal'),
-    mvno: document.getElementById('splMvno'),
-    mvnoNum: document.getElementById('splMvnoNum'),
-    mvnoVal: document.getElementById('splMvnoVal'),
-    carrier: document.getElementById('splCarrier'),
-    carrierNum: document.getElementById('splCarrierNum'),
-    carrierVal: document.getElementById('splCarrierVal'),
-    subsidy: document.getElementById('splSubsidy'),
-    subsidyNum: document.getElementById('splSubsidyNum'),
-    subsidyVal: document.getElementById('splSubsidyVal'),
-    subsidyField: document.getElementById('splSubsidyField'),
-    presets: document.getElementById('splDevicePresets')
+    mvno: document.getElementById('splMvnoNum'),
+    mvnoRange: document.getElementById('splMvno'),
+    carrier: document.getElementById('splCarrierNum'),
+    carrierRange: document.getElementById('splCarrier'),
+    subsidy: document.getElementById('splSubsidyNum'),
+    subsidyRange: document.getElementById('splSubsidy'),
+    months: document.getElementById('splMonths'),
+    instMonths: document.getElementById('splInstMonths'),
+    instRate: document.getElementById('splInstRate'),
+    usim: document.getElementById('splUsim'),
+    bundle: document.getElementById('splBundle'),
+    penalty: document.getElementById('splPenalty'),
+    commit: document.getElementById('splCommit')
   };
+  UI.bindComma([el.device, el.promo, el.mvno, el.carrier, el.subsidy, el.usim, el.bundle, el.penalty]);
 
-  function clamp(v, lo, hi) {
-    var n = Number(v);
-    if (!isFinite(n)) { n = lo; }
-    if (n < lo) { n = lo; }
-    if (n > hi) { n = hi; }
-    return n;
-  }
-  function group(n) {
-    var v = Math.round(Math.abs(n));
-    var s = String(v), out = '', c = 0;
-    for (var i = s.length - 1; i >= 0; i--) {
-      out = s.charAt(i) + out;
-      c++;
-      if (c % 3 === 0 && i > 0) { out = ',' + out; }
-    }
-    return (n < 0 ? '-' : '') + out;
-  }
-  function won(n) { return group(n) + '원'; }
-
-  function annuityInterest(principal) {
-    if (principal <= 0) { return 0; }
-    var r = INTEREST_ANNUAL / 12;
-    var pay = principal * r / (1 - Math.pow(1 + r, -MONTHS));
-    return Math.round(pay * MONTHS - principal);
+  function modeValue() {
+    var checked = document.querySelector('input[name="splSubsidyMode"]:checked');
+    return checked ? checked.value : 'public';
   }
 
-  function mvnoPlan(months, promoFee, promoMonths, baseFee) {
-    var m = Math.max(0, Math.min(months, promoMonths));
-    return promoFee * m + baseFee * (months - m);
-  }
-
-  function selfPath(price, disc, promoFee, promoMonths, baseFee, installment) {
-    var device = Math.round(price * (1 - disc / 100));
-    var interest = installment ? annuityInterest(device) : 0;
-    var plan = mvnoPlan(MONTHS, promoFee, promoMonths, baseFee);
-    return { device: device, interest: interest, plan: plan, total: device + interest + plan };
-  }
-
-  function carrierPath(price, subsidy, mode, planFee, installment) {
-    var device = mode === 'public' ? Math.max(0, price - subsidy) : price;
-    var interest = installment ? annuityInterest(device) : 0;
-    var monthly = mode === 'public' ? planFee : Math.round(planFee * 0.75);
-    var plan = monthly * MONTHS;
-    return { device: device, interest: interest, plan: plan, monthly: monthly, total: device + interest + plan };
-  }
-
-  function cumulative(self, carrier, promoFee, promoMonths, baseFee) {
-    var rows = [];
-    var ms = [6, 12, 18, 24];
-    for (var i = 0; i < ms.length; i++) {
-      var n = ms[i];
-      var s = self.device + self.interest + mvnoPlan(n, promoFee, promoMonths, baseFee);
-      var c = carrier.device + carrier.interest + carrier.monthly * n;
-      rows.push({ months: n, self: s, carrier: c, diff: c - s });
-    }
-    return rows;
-  }
-
-  function firstBreakEven(self, carrier, promoFee, promoMonths, baseFee) {
-    for (var n = 1; n <= MONTHS; n++) {
-      var s = self.device + self.interest + mvnoPlan(n, promoFee, promoMonths, baseFee);
-      var c = carrier.device + carrier.interest + carrier.monthly * n;
-      if (s <= c) { return n; }
-    }
-    return 0;
-  }
-
-  function syncPair(slider, num, lo, hi) {
-    var v = clamp(num.value, lo, hi);
-    if (String(Number(num.value)) !== String(v) || num.value === '') { num.value = v; }
-    if (Number(slider.value) !== v) {
-      slider.value = Math.max(Number(slider.min), Math.min(Number(slider.max), v));
-    }
-    return v;
+  function read() {
+    return {
+      devicePrice: TS.utils.num(el.device.value),
+      discountRate: TS.utils.num(el.disc.value),
+      installment: !!el.installment.checked,
+      installmentMonths: TS.utils.num(el.instMonths ? el.instMonths.value : 24) || 24,
+      installmentRate: el.instRate && el.instRate.value !== '' ? TS.utils.num(el.instRate.value) : 5.9,
+      promoFee: el.promo.value === '' ? 0 : TS.utils.num(el.promo.value),
+      promoMonths: TS.utils.num(el.promoMonths.value),
+      regularFee: el.mvno.value === '' ? 0 : TS.utils.num(el.mvno.value),
+      carrierFee: el.carrier.value === '' ? 0 : TS.utils.num(el.carrier.value),
+      subsidyMode: modeValue(),
+      subsidy: el.subsidy.value === '' ? 0 : TS.utils.num(el.subsidy.value),
+      months: TS.utils.num(el.months ? el.months.value : 24) || 24,
+      usimFee: el.usim && el.usim.value !== '' ? TS.utils.num(el.usim.value) : 0,
+      bundleDiscount: el.bundle && el.bundle.value !== '' ? TS.utils.num(el.bundle.value) : 0,
+      mvnoPenalty: el.penalty && el.penalty.value !== '' ? TS.utils.num(el.penalty.value) : 0,
+      mvnoCommit: el.commit ? TS.utils.num(el.commit.value) : 0
+    };
   }
 
   function update() {
-    var price = clamp(els.device.value, 0, 3000000);
-    els.device.value = price;
+    var inp = read();
+    UI.setValue(el.device, inp.devicePrice);
+    UI.setValue(el.promo, inp.promoFee);
+    UI.setValue(el.mvno, inp.regularFee);
+    UI.setValue(el.carrier, inp.carrierFee);
+    UI.setValue(el.subsidy, inp.subsidy);
+    if (el.promoRange) { el.promoRange.value = inp.promoFee; }
+    if (el.mvnoRange) { el.mvnoRange.value = inp.regularFee; }
+    if (el.carrierRange) { el.carrierRange.value = inp.carrierFee; }
+    if (el.subsidyRange) { el.subsidyRange.value = inp.subsidy; }
+    var r = TS.mvno(inp);
+    var W = UI.formatWon, N = UI.formatNum;
 
-    var disc = syncPair(els.disc, els.discNum, 0, 50);
-    var promoFee = syncPair(els.promo, els.promoNum, 0, 200000);
-    var baseFee = syncPair(els.mvno, els.mvnoNum, 0, 300000);
-    var planFee = syncPair(els.carrier, els.carrierNum, 0, 400000);
-    var promoMonths = clamp(els.promoMonths.value, 0, 24);
-    var modeEl = document.querySelector('input[name="splSubsidyMode"]:checked');
-    var mode = modeEl ? modeEl.value : 'public';
-    var subsidy = clamp(els.subsidyNum.value, 0, 2000000);
-    els.subsidyNum.value = subsidy;
-    if (Number(els.subsidy.value) !== subsidy) {
-      els.subsidy.value = Math.max(0, Math.min(1000000, subsidy));
+    UI.setText('splDeviceVal', W(inp.devicePrice));
+    UI.setText('splDiscVal', inp.discountRate + '%');
+    UI.setText('splPromoVal', W(inp.promoFee));
+    UI.setText('splPromoMonthsVal', inp.promoMonths + '개월');
+    UI.setText('splMvnoVal', W(inp.regularFee));
+    UI.setText('splCarrierVal', W(inp.carrierFee));
+    UI.setText('splSubsidyVal', W(inp.subsidy));
+    if (el.months) {
+      var mEl = document.getElementById('splMonthsVal');
+      if (mEl) { mEl.textContent = inp.months + '개월'; }
     }
-    var installment = els.installment.checked;
+    if (el.usim) { UI.setText('splUsimVal', W(inp.usimFee)); }
+    if (el.bundle) { UI.setText('splBundleVal', W(inp.bundleDiscount)); }
+    if (el.penalty) { UI.setText('splPenaltyVal', W(inp.mvnoPenalty)); }
+    if (el.commit) { UI.setText('splCommitVal', inp.mvnoCommit + '개월'); }
+    if (el.instRate) { UI.setText('splInstRateVal', inp.installmentRate + '%'); }
 
-    els.deviceVal.textContent = won(price);
-    els.discVal.textContent = disc + '%';
-    els.promoVal.textContent = won(promoFee);
-    els.promoMonthsVal.textContent = promoMonths + '개월';
-    els.mvnoVal.textContent = won(baseFee);
-    els.carrierVal.textContent = won(planFee);
-    els.subsidyVal.textContent = won(subsidy);
-    els.subsidyField.style.display = mode === 'public' ? '' : 'none';
+    var subField = document.getElementById('splSubsidyField');
+    if (subField) { subField.style.display = inp.subsidyMode === 'public' ? '' : 'none'; }
 
-    var self = selfPath(price, disc, promoFee, promoMonths, baseFee, installment);
-    var carrier = carrierPath(price, mode === 'public' ? subsidy : 0, mode, planFee, installment);
-    var diff = carrier.total - self.total;
-    var absDiff = Math.abs(diff);
-    var monthlyGap = Math.round(absDiff / MONTHS);
-
-    var name = document.getElementById('splWinner');
+    UI.setText('splWinner', r.saving >= 0
+      ? '자급제 + 알뜰폰이 ' + W(r.saving) + ' 유리'
+      : '통신사 약정이 ' + W(Math.abs(r.saving)) + ' 유리');
     var badge = document.getElementById('splWinnerBadge');
-    var saving = document.getElementById('splSaving');
-    var be = document.getElementById('splBreakeven');
-
-    if (diff > 0) {
-      name.textContent = '자급제 + 알뜰폰이 ' + won(absDiff) + ' 유리';
-      badge.textContent = '자급제+알뜰폰 승';
-      badge.className = 'spl-rec-price win';
-      saving.textContent = won(absDiff);
-      saving.className = 'spl-metric-v good';
-    } else if (diff < 0) {
-      name.textContent = '통신사 약정이 ' + won(absDiff) + ' 유리';
-      badge.textContent = '통신사 약정 승';
-      badge.className = 'spl-rec-price lose';
-      saving.textContent = '-' + won(absDiff);
-      saving.className = 'spl-metric-v bad';
-    } else {
-      name.textContent = '두 방법의 24개월 비용이 같습니다';
-      badge.textContent = '무승부';
-      badge.className = 'spl-rec-price';
-      saving.textContent = '0원';
-      saving.className = 'spl-metric-v';
+    if (badge) {
+      badge.textContent = r.saving >= 0 ? '자급제+알뜰폰 승' : '통신사 약정 승';
+      badge.className = 'spl-rec-price ' + (r.saving >= 0 ? 'win' : 'lose');
     }
-
-    document.getElementById('splSelfTotal').textContent = won(self.total);
-    document.getElementById('splCarrierTotal').textContent = won(carrier.total);
-
-    var beMonth = firstBreakEven(self, carrier, promoFee, promoMonths, baseFee);
-    if (diff === 0) {
-      be.textContent = '동일';
-    } else if (diff > 0) {
-      be.textContent = beMonth > 0 ? beMonth + '개월' : '24개월 내';
-    } else {
-      be.textContent = '회수 불가';
-    }
+    UI.setText('splSelfTotal', W(r.selfTotal));
+    UI.setText('splCarrierTotal', W(r.carrierTotal));
+    UI.setText('splSaving', W(Math.abs(r.saving)));
+    UI.setText('splBreakeven', r.breakeven ? r.breakeven + '개월' : '없음');
 
     var warn = document.getElementById('splWarn');
-    if (diff > 0 && beMonth > 0) {
-      warn.className = 'spl-warn safe';
-      warn.textContent = '자급제로 사면 초기에 기기값을 더 내지만, ' + beMonth + '개월째부터 누적 지출이 통신사 약정보다 작아집니다. 24개월 기준 월평균 ' + won(monthlyGap) + '씩 아끼는 셈이고, 24개월 이후에는 기기값이 끝나 차이가 더 벌어집니다.';
-    } else if (diff > 0) {
-      warn.className = 'spl-warn safe';
-      warn.textContent = '24개월 합계로는 자급제+알뜰폰이 ' + won(absDiff) + ' 유리합니다. 다만 초기 기기값 부담이 크므로, 일시불 여유가 있는지 확인하세요.';
-    } else if (diff < 0) {
-      warn.className = 'spl-warn caution';
-      warn.textContent = '이 조건에서는 통신사 약정이 ' + won(absDiff) + ' 유리합니다. 공시지원금이 크거나 알뜰폰 요금이 높을 때 나오는 결과입니다. 요금제를 낮추거나 자급제 할인율을 높이면 결과가 뒤집힐 수 있으니 값을 바꿔 확인해 보세요.';
-    } else {
-      warn.className = 'spl-warn';
-      warn.textContent = '두 방법의 24개월 총비용이 같습니다. 초기 부담이 적은 쪽을 고르면 됩니다.';
-    }
-    if (promoMonths > 0 && baseFee > promoFee) {
-      warn.textContent += ' 알뜰폰은 ' + promoMonths + '개월 뒤 월 요금이 ' + won(baseFee - promoFee) + ' 오릅니다.';
-    }
-    if (mode === 'public') {
-      warn.textContent += ' 공시지원금을 받으면 선택약정 25% 할인은 적용되지 않고, 요금제 유지·24개월 약정 조건이 붙습니다.';
-    } else {
-      warn.textContent += ' 선택약정 25%는 요금제 월정액의 25%를 24개월간 할인합니다(월 ' + won(Math.round(planFee * 0.25)) + ').';
-    }
+    warn.className = 'spl-warn ' + (r.saving >= 0 ? 'safe' : 'caution');
+    warn.innerHTML = [
+      inp.months + '개월 기준 자급제+알뜰폰 <strong>' + W(r.selfTotal) + '</strong>, 통신사 약정 <strong>' + W(r.carrierTotal) + '</strong>입니다.',
+      r.saving >= 0 ? '월평균 ' + W(r.monthlySaving) + '씩 아끼는 조건입니다.' : '프로모션 종료 후 요금이 오르면 역전될 수 있습니다.'
+    ].concat(r.warnings).join(' ');
 
+    /* 분해 표 */
     var rows = [
-      ['단말기 구매액', self.device, carrier.device],
-      ['할부 이자(연 5.9%)', self.interest, carrier.interest],
-      ['24개월 요금 합계', self.plan, carrier.plan],
-      ['24개월 총지출 비교', self.total, carrier.total],
-      ['월평균 지출', Math.round(self.total / MONTHS), Math.round(carrier.total / MONTHS)]
+      ['단말기', r.selfDevice, r.carrierDevice],
+      ['할부이자 (연 ' + inp.installmentRate + '%)', r.interest, 0],
+      ['유심·개통비', r.usimFee, 0],
+      ['요금 합계 (' + inp.months + '개월)', r.mvnoFees, Math.round(r.carrierMonthly * inp.months)],
+      ['결합할인', -r.bundleDiscount * inp.months, 0],
+      ['위약금', r.penalty, 0],
+      ['총지출', r.selfTotal, r.carrierTotal]
     ];
-    var html = '';
-    for (var i = 0; i < rows.length; i++) {
-      var isTotal = rows[i][0] === '24개월 총지출 비교';
-      var d = rows[i][2] - rows[i][1];
-      var bestSelf = d > 0;
-      html += '<tr' + (isTotal ? ' class="total-row"' : '') + '><td>' + rows[i][0] + '</td>'
-        + '<td class="num' + (bestSelf && isTotal ? ' best' : '') + '">' + won(rows[i][1]) + '</td>'
-        + '<td class="num' + (!bestSelf && isTotal ? ' best' : '') + '">' + won(rows[i][2]) + '</td>'
-        + '<td class="num">' + (d >= 0 ? '+' : '') + won(d) + '</td></tr>';
+    document.querySelector('#splBreakdown tbody').innerHTML = rows.map(function (row, i) {
+      var d = row[2] - row[1];
+      var cls = i === rows.length - 1 ? ' class="total-row"' : '';
+      var dt = Math.abs(d) < 0.5 ? '—' : (d > 0 ? '+' : '−') + W(Math.abs(d));
+      return '<tr' + cls + '><td>' + row[0] + '</td><td class="num">' + W(row[1]) + '</td><td class="num">' + W(row[2]) + '</td><td class="num">' + dt + '</td></tr>';
+    }).join('');
+
+    /* 기간별 표 */
+    var periods = r.periods;
+    document.querySelector('#splCumulative tbody').innerHTML = periods.map(function (p) {
+      var dt = p.diff >= 0 ? '−' + W(p.diff) : '+' + W(Math.abs(p.diff));
+      return '<tr' + (inp.months === p.months ? ' class="total-row"' : '') + '><td>' + p.months + '개월</td><td class="num">' + W(p.self) + '</td><td class="num">' + W(p.carrier) + '</td><td class="num">' + dt + '</td></tr>';
+    }).join('');
+
+    /* 차트 */
+    UI.bars('splChartBars', [
+      { label: '자급제 + 알뜰폰 (' + inp.months + '개월)', total: r.selfTotal, segments: [
+        { value: r.selfDevice, cls: 'goods', name: '단말기' }, { value: r.interest, cls: 'tax', name: '할부이자' },
+        { value: r.mvnoFees + r.usimFee + r.penalty, cls: 'paid', name: '요금·기타' }] },
+      { label: '통신사 약정 (' + inp.months + '개월)', total: r.carrierTotal, segments: [
+        { value: r.carrierDevice, cls: 'ship', name: '단말기(지원금 반영)' }, { value: r.carrierMonthly * inp.months, cls: 'paid', name: '요금' }] }
+    ]);
+    UI.setText('splChartNote', r.saving >= 0
+      ? '자급제+알뜰폰이 ' + W(r.saving) + ' 적습니다. 단말기 값이 커도 요금 차이가 이를 덮는 구조입니다.'
+      : '통신사 약정이 ' + W(Math.abs(r.saving)) + ' 적습니다. 프로모션 종료 후 요금과 할부이자를 다시 확인하세요.');
+
+    /* 다음 행동 */
+    var links = [
+      ['자급제폰 구매 체크리스트', '#spl-self'],
+      ['알뜰폰 셀프 개통·위약금 가이드', '/guides/mvno-self-activation-penalty'],
+      ['통신비 절약 가이드', '/guides/mvno-switching-checklist']
+    ];
+    if (r.saving >= 0) {
+      UI.next({ slot: 'mvno-self-win', tag: '24개월 ' + W(r.saving) + ' 유리',
+        title: r.breakeven ? '누적 지출은 ' + r.breakeven + '개월째부터 자급제+알뜰폰이 작아집니다' : '요금 차이가 단말기 차이를 덮습니다',
+        desc: '월평균 ' + W(r.monthlySaving) + '씩 아끼는 조건입니다. 프로모션 종료일과 위약금 조건을 확인하세요.',
+        tips: ['프로모션이 끝나면 월 요금이 ' + W(inp.regularFee - inp.promoFee) + ' 오릅니다. 종료월 청구서를 확인하세요.', '유심 3,000~8,800원, eSIM 개통 수수료가 별도로 붙습니다. 카드 무이자 할부라면 할부이자를 0으로 두세요.'],
+        links: links });
+    } else {
+      UI.next({ slot: 'mvno-carrier-win', tag: '통신사 약정이 ' + W(Math.abs(r.saving)) + ' 유리',
+        title: '지금 조건에서는 약정이 유리합니다 — 요금 차이를 먼저 확인하세요',
+        desc: '단말기 지원금과 선택약정 할인 중 무엇이 유리한지, 프로모션 종료 후 요금까지 넣어 비교했습니다.',
+        tips: ['공시지원금과 선택약정 25%는 중복 적용되지 않습니다. 24개월 총액으로 비교하세요.', '알뜰폰 요금제를 6개월만 쓰고 갈아타면 위약금·유심비가 손익을 뒤집을 수 있습니다.'],
+        links: links });
     }
-    document.querySelector('#splBreakdown tbody').innerHTML = html;
 
-    var crows = cumulative(self, carrier, promoFee, promoMonths, baseFee);
-    var chtml = '';
-    for (var j = 0; j < crows.length; j++) {
-      chtml += '<tr><td>' + crows[j].months + '개월</td>'
-        + '<td class="num">' + won(crows[j].self) + '</td>'
-        + '<td class="num">' + won(crows[j].carrier) + '</td>'
-        + '<td class="num">' + (crows[j].diff >= 0 ? '+' : '-') + won(Math.abs(crows[j].diff)) + '</td></tr>';
-    }
-    document.querySelector('#splCumulative tbody').innerHTML = chtml;
-
-    SHARE.text = '[더실속] ' + PAGE_TITLE + '\n'
-      + '자급제+알뜰폰 ' + won(self.total) + ' vs 통신사 약정 ' + won(carrier.total) + '\n'
-      + (diff > 0 ? '자급제+알뜰폰이 ' + won(absDiff) + ' 유리' : diff < 0 ? '통신사 약정이 ' + won(absDiff) + ' 유리' : '두 방법 비용 동일') + '\n'
-      + '기기값 ' + won(price) + ' · 알뜰폰 월 ' + won(baseFee) + ' · 통신사 월 ' + won(planFee) + '\n'
-      + buildShareUrl();
-    var st = { self: self, carrier: carrier, diff: diff, absDiff: absDiff, monthlyGap: monthlyGap, beMonth: beMonth, baseFee: baseFee, promoFee: promoFee, promoMonths: promoMonths, planFee: planFee, subsidy: subsidy, mode: mode };
-    renderChart(st);
-    renderNext(st);
+    UI.renderSources('splSourceList', r.sources, TS.policy.meta);
+    UI.renderNotes('splCalcNotes', r.notes);
+    window.__splShareText = '[더실속] 알뜰폰·단말기 총지출 비교\n'
+      + '단말기 ' + W(inp.devicePrice) + ' · 자급제 할인 ' + inp.discountRate + '% · ' + inp.months + '개월\n'
+      + '자급제+알뜰폰 ' + W(r.selfTotal) + ' vs 통신사 약정 ' + W(r.carrierTotal) + '\n'
+      + (r.saving >= 0 ? '자급제+알뜰폰 ' : '통신사 약정 ') + W(Math.abs(r.saving)) + ' 유리 (손익분기 ' + (r.breakeven ? r.breakeven + '개월' : '없음') + ')\n'
+      + location.origin + '/tools/mvno-phone-tco-calculator';
   }
 
-  function bindPair(slider, num) {
-    slider.addEventListener('input', function () { num.value = slider.value; update(); });
-    num.addEventListener('input', function () { update(); });
-  }
-  bindPair(els.disc, els.discNum);
-  bindPair(els.promo, els.promoNum);
-  bindPair(els.mvno, els.mvnoNum);
-  bindPair(els.carrier, els.carrierNum);
-  bindPair(els.subsidy, els.subsidyNum);
-
-  els.device.addEventListener('input', update);
-  els.promoMonths.addEventListener('input', update);
-  els.installment.addEventListener('change', update);
-
-  var radios = document.querySelectorAll('input[name="splSubsidyMode"]');
-  for (var r = 0; r < radios.length; r++) {
-    radios[r].addEventListener('change', update);
-  }
-
-  els.presets.addEventListener('click', function (e) {
-    var el = e.target;
-    if (!el || el.tagName !== 'BUTTON' || !el.getAttribute('data-price')) { return; }
-    var buttons = els.presets.getElementsByTagName('button');
-    for (var i = 0; i < buttons.length; i++) { buttons[i].className = 'spl-chip'; }
-    el.className = 'spl-chip active';
-    els.device.value = el.getAttribute('data-price');
-    update();
+  /* 이벤트 */
+  ['splDevice', 'splPromoNum', 'splMvnoNum', 'splCarrierNum', 'splSubsidyNum', 'splUsim', 'splBundle', 'splPenalty'].forEach(function (id) {
+    var node = document.getElementById(id);
+    if (node) { node.addEventListener('input', update); }
   });
-
-  els.device.addEventListener('input', function () {
-    var buttons = els.presets.getElementsByTagName('button');
-    for (var i = 0; i < buttons.length; i++) {
-      buttons[i].className = buttons[i].getAttribute('data-price') === els.device.value ? 'spl-chip active' : 'spl-chip';
-    }
+  [el.disc, el.promoRange, el.mvnoRange, el.carrierRange, el.subsidyRange, el.promoMonths, el.months, el.instMonths, el.instRate, el.commit].forEach(function (node) {
+    if (node) { node.addEventListener('input', update); node.addEventListener('change', update); }
   });
+  if (el.installment) { el.installment.addEventListener('change', update); }
+  document.querySelectorAll('input[name="splSubsidyMode"]').forEach(function (radio) { radio.addEventListener('change', update); });
 
-  // 상단 원클릭 프리셋: 기기 출고가를 채우고 즉시 계산
-  var quickBox = document.getElementById('splQuickPresets');
-
-  function clearQuick() {
-    if (!quickBox) { return; }
-    var b = quickBox.getElementsByTagName('button');
-    for (var i = 0; i < b.length; i++) { b[i].className = 'spl-chip'; }
-  }
-
-  if (quickBox) {
-    quickBox.addEventListener('click', function (e) {
-      var el = e.target;
-      while (el && el !== quickBox && el.tagName !== 'BUTTON') { el = el.parentNode; }
-      if (!el || el.tagName !== 'BUTTON') { return; }
-      var price = Number(el.getAttribute('data-price'));
-      if (!isFinite(price) || price <= 0) { return; }
-      clearQuick();
-      el.className = 'spl-chip active';
-      els.device.value = price;
-      var buttons = els.presets.getElementsByTagName('button');
-      for (var i = 0; i < buttons.length; i++) {
-        buttons[i].className = Number(buttons[i].getAttribute('data-price')) === price ? 'spl-chip active' : 'spl-chip';
-      }
+  var presetBox = document.getElementById('splDevicePresets');
+  if (presetBox) {
+    presetBox.addEventListener('click', function (e) {
+      var b = e.target;
+      if (!b || b.tagName !== 'BUTTON') { return; }
+      el.device.value = TS.utils.formatNum(b.getAttribute('data-price') || b.getAttribute('data-d') || '');
       update();
     });
-    els.device.addEventListener('input', clearQuick);
   }
-
-
-  /* ───── v2: 결과 복사 · 공유 링크 · 비교 막대 · 다음 행동 가이드 ───── */
-  var SHARE = { text: '' };
-
-  function shareBaseUrl() {
-    return location.origin.replace(/\/$/, '') + location.pathname;
+  var quickBox = document.getElementById('splQuickPresets');
+  var PRESETS = {
+    a: { device: 1350000, disc: 5, promo: 12000, promoMonths: 6, mvno: 25000, carrier: 55000, subsidy: 300000 },
+    b: { device: 800000, disc: 10, promo: 9900, promoMonths: 12, mvno: 18000, carrier: 45000, subsidy: 150000 },
+    c: { device: 1750000, disc: 0, promo: 0, promoMonths: 0, mvno: 33000, carrier: 69000, subsidy: 500000 }
+  };
+  if (quickBox) {
+    Array.prototype.forEach.call(quickBox.getElementsByTagName('button'), function () {});
+    quickBox.addEventListener('click', function (e) {
+      var node = e.target;
+      while (node && node !== quickBox && node.tagName !== 'BUTTON') { node = node.parentNode; }
+      if (!node || node.tagName !== 'BUTTON') { return; }
+      var v = PRESETS[node.getAttribute('data-p')];
+      if (!v) { return; }
+      Array.prototype.forEach.call(quickBox.getElementsByTagName('button'), function (b) { b.className = 'spl-chip'; });
+      node.className = 'spl-chip active';
+      el.device.value = TS.utils.formatNum(v.device);
+      el.disc.value = v.disc;
+      el.promo.value = v.promo ? TS.utils.formatNum(v.promo) : '';
+      el.promoMonths.value = v.promoMonths;
+      el.mvno.value = TS.utils.formatNum(v.mvno);
+      el.carrier.value = TS.utils.formatNum(v.carrier);
+      el.subsidy.value = TS.utils.formatNum(v.subsidy);
+      if (el.carrierRange) { el.carrierRange.value = v.carrier; }
+      if (el.subsidyRange) { el.subsidyRange.value = v.subsidy; }
+      if (el.promoRange) { el.promoRange.value = v.promo; }
+      if (el.mvnoRange) { el.mvnoRange.value = v.mvno; }
+      update();
+    });
   }
-
-  function flash(btn, label) {
-    if (!btn) { return; }
-    if (!btn.getAttribute('data-label')) { btn.setAttribute('data-label', btn.textContent); }
-    btn.textContent = label;
-    if (btn.className.indexOf('done') < 0) { btn.className += ' done'; }
-    clearTimeout(btn.__timer);
-    btn.__timer = setTimeout(function () {
-      btn.textContent = btn.getAttribute('data-label');
-      btn.className = btn.className.replace(/\s*done/g, '');
-    }, 2000);
-  }
-
-  function copyText(text, btn, label) {
-    function ok() { flash(btn, label); }
-    function fallback() {
-      try {
-        var ta = document.createElement('textarea');
-        ta.value = text;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.top = '-1000px';
-        ta.style.left = '-1000px';
-        document.body.appendChild(ta);
-        ta.select();
-        ta.setSelectionRange(0, text.length);
-        var done = document.execCommand('copy');
-        document.body.removeChild(ta);
-        if (done) { ok(); } else { window.prompt('아래 내용을 복사하세요', text); }
-      } catch (e) {
-        window.prompt('아래 내용을 복사하세요', text);
-      }
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(ok, fallback);
-    } else {
-      fallback();
-    }
-  }
-
-  function showShareRow(url) {
-    var row = document.getElementById('splShareRow');
-    if (!row) { return; }
-    row.hidden = false;
-    row.innerHTML = '공유 링크: <a href="' + url.replace(/"/g, '&quot;') + '">' + url + '</a>';
-  }
-
-  function barRow(label, total, segs, max, cls) {
-    var html = '<div class="spl-bar"><div class="spl-bar-top"><span>' + label + '</span><b class="' + (cls || '') + '">' + won(total) + '</b></div><div class="spl-bar-track">';
-    for (var i = 0; i < segs.length; i++) {
-      var w = max > 0 ? (segs[i].v / max) * 100 : 0;
-      if (w <= 0) { continue; }
-      html += '<div class="spl-bar-seg ' + segs[i].c + '" style="width:' + w.toFixed(2) + '%" title="' + segs[i].n + ' · ' + won(segs[i].v) + '"></div>';
-    }
-    return html + '</div></div>';
-  }
-
-  function setNext(slot, tag, title, desc, tips, links) {
-    var box = document.getElementById('splNext');
-    box.setAttribute('data-next-action', slot);
-    box.setAttribute('data-affiliate-slot', slot);
-    document.getElementById('splNextTag').textContent = tag;
-    document.getElementById('splNextTitle').textContent = title;
-    document.getElementById('splNextDesc').textContent = desc;
-    var list = document.getElementById('splNextList'), html = '', i;
-    for (i = 0; i < tips.length; i++) { html += '<li>' + tips[i] + '</li>'; }
-    list.innerHTML = html;
-    var linksEl = document.getElementById('splNextLinks'), lh = '';
-    for (i = 0; i < links.length; i++) {
-      lh += '<a class="spl-next-link" href="' + links[i][1] + '">' + links[i][0] + ' →</a>';
-    }
-    linksEl.innerHTML = lh;
-  }
-
-  function bindShare() {
-    var copyBtn = document.getElementById('splCopyResult');
-    var linkBtn = document.getElementById('splCopyLink');
-    if (copyBtn) {
-      copyBtn.addEventListener('click', function () { copyText(SHARE.text, copyBtn, '✓ 복사됨'); });
-    }
-    if (linkBtn) {
-      linkBtn.addEventListener('click', function () {
-        var url = buildShareUrl();
-        showShareRow(url);
-        copyText(url, linkBtn, '✓ 링크 복사됨');
-        var q = shareParams().toString();
-        if (window.history && history.replaceState) {
-          try { history.replaceState(null, '', location.pathname + (q ? '?' + q : '')); } catch (e) {}
-        }
-      });
-    }
-  }
-
-  function bindQueryInputs(els) {
-    var i;
-    for (i = 0; i < els.length; i++) {
-      els[i].addEventListener('change', function () {
-        var q = shareParams().toString();
-        if (window.history && history.replaceState) {
-          try { history.replaceState(null, '', location.pathname + (q ? '?' + q : '')); } catch (e) {}
-        }
-      });
-    }
-  }
-
-  var PAGE_TITLE = '자급제폰 + 알뜰폰 vs 통신사 약정 24개월 총지출 비교';
-
-  function shareParams() {
-    var p = new URLSearchParams();
-    p.set('dev', els.device.value);
-    p.set('disc', els.discNum.value);
-    p.set('inst', els.installment.checked ? '1' : '0');
-    p.set('pf', els.promoNum.value);
-    p.set('pm', els.promoMonths.value);
-    p.set('mf', els.mvnoNum.value);
-    p.set('cf', els.carrierNum.value);
-    p.set('mode', (document.querySelector('input[name="splSubsidyMode"]:checked') || {}).value || 'public');
-    p.set('sub', els.subsidyNum.value);
-    return p;
-  }
-
-  function buildShareUrl() {
-    var q = shareParams().toString();
-    return shareBaseUrl() + (q ? '?' + q : '');
-  }
-
-  function applyQuery() {
-    var p = new URLSearchParams(location.search);
-    if (!p.toString()) { return false; }
-    function num(el, key) {
-      if (!p.has(key)) { return; }
-      var n = Number(p.get(key));
-      if (isFinite(n)) { el.value = n; }
-    }
-    num(els.device, 'dev');
-    num(els.discNum, 'disc');
-    num(els.promoNum, 'pf');
-    num(els.promoMonths, 'pm');
-    num(els.mvnoNum, 'mf');
-    num(els.carrierNum, 'cf');
-    num(els.subsidyNum, 'sub');
-    if (p.has('inst')) { els.installment.checked = p.get('inst') === '1'; }
-    if (p.has('mode')) {
-      var m = p.get('mode') === 'select' ? 'select' : 'public';
-      var radio = document.querySelector('input[name="splSubsidyMode"][value="' + m + '"]');
-      if (radio) { radio.checked = true; }
-    }
-    var btns = els.presets.getElementsByTagName('button');
-    for (var i = 0; i < btns.length; i++) {
-      btns[i].className = Number(btns[i].getAttribute('data-price')) === Number(els.device.value) ? 'spl-chip active' : 'spl-chip';
-    }
-    clearQuick();
-    return true;
-  }
-
-  function renderChart(st) {
-    var max = Math.max(st.self.total, st.carrier.total, 1);
-    var selfWin = st.diff > 0, carrierWin = st.diff < 0;
-    document.getElementById('splChartBars').innerHTML =
-      barRow('자급제 + 알뜰폰 (24개월)', st.self.total, [{ c: selfWin ? 'win' : 'lose', v: st.self.total, n: '자급제+알뜰폰 총지출' }], max, selfWin ? 'good' : '') +
-      barRow('통신사 약정 (24개월)', st.carrier.total, [{ c: carrierWin ? 'win' : 'lose', v: st.carrier.total, n: '통신사 약정 총지출' }], max, carrierWin ? 'good' : '');
-    var note = document.getElementById('splChartNote');
-    if (st.diff === 0) {
-      note.textContent = '두 방법의 24개월 총비용이 같습니다. 초기 부담이 적은 쪽을 고르면 됩니다.';
-      return;
-    }
-    note.innerHTML = '24개월 차액 <strong>' + won(st.absDiff) + '</strong> · 월평균 ' + won(st.monthlyGap) + ' 차이입니다. 기기값 차이는 한 번이지만 요금 차이는 24개월 내내 쌓입니다.';
-  }
-
-  function renderNext(st) {
-    if (st.diff === 0) {
-      setNext('mvno-tie', '무승부',
-        '두 방법의 24개월 비용이 같습니다 — 초기 부담이 적은 쪽을 고르세요',
-        '자급제는 기기값을 먼저 내고 요금이 싸며, 통신사 약정은 기기값을 나눠 내고 요금이 높습니다.',
-        ['해지 가능성이 있다면 자급제 쪽이 안전합니다. 공시지원금을 받고 24개월 안에 해지하면 반환금이 붙습니다.',
-         '유심 3,000~8,800원과 eSIM 개통 수수료는 어느 쪽이든 별도입니다.'],
-        [['공시지원금 vs 선택약정 공식', '#spl-choice'], ['알뜰폰 개통 가이드', '#spl-open']]);
-      return;
-    }
-    if (st.diff > 0) {
-      setNext('mvno-self-win', '자급제+알뜰폰 ' + won(st.absDiff) + ' 유리',
-        '24개월 ' + won(st.absDiff) + ' 절감 — 유심비와 프로모션 종료일을 확인하세요',
-        '월평균 ' + won(st.monthlyGap) + '씩 아끼는 조건이고, ' + (st.beMonth > 0 ? st.beMonth + '개월째부터 누적 지출이 통신사 약정보다 작아집니다.' : '24개월 안에 누적 지출이 역전됩니다.'),
-        [(st.promoMonths > 0 && st.baseFee > st.promoFee)
-          ? '알뜰폰 프로모션이 끝나면 월 요금이 <b>' + won(st.baseFee - st.promoFee) + '</b> 오릅니다. ' + st.promoMonths + '개월째 청구서를 꼭 확인하세요.'
-          : '알뜰폰 요금은 프로모션 없이도 통신사 요금제보다 낮게 유지됩니다. 같은 데이터량으로 비교했는지 확인하세요.',
-         '유심 3,000~8,800원, eSIM 개통 수수료가 별도로 붙습니다. 카드 무이자 할부라면 계산기의 할부 이자를 해제해야 실제와 맞습니다.'],
-        [['자급제폰 구매 체크리스트', '#spl-self'], ['자급제폰을 해외직구한다면 관부가세 계산', '/tools/overseas-tax-calculator.html']]);
-      return;
-    }
-    var opt = st.planFee * 0.25 * 24;
-    var ratio = opt > 0 ? (st.subsidy / opt) : 0;
-    setNext('mvno-carrier-win', '통신사 약정 ' + won(st.absDiff) + ' 유리',
-      st.mode === 'public' ? '공시지원금이 선택약정 25%보다 큰 조건입니다' : '선택약정 25%가 유리한 조건입니다',
-      st.mode === 'public'
-        ? '지원금 ' + won(st.subsidy) + ' ÷ 선택약정 할인 총액 ' + won(opt) + ' = ' + ratio.toFixed(2) + '배입니다. 1배를 넘으면 공시지원금이 유리합니다.'
-        : '요금제를 낮추면 할인액도 함께 줄어듭니다. 지금 조건은 월 ' + won(st.planFee * 0.25) + '씩 24개월 할인입니다.',
-      [st.mode === 'public'
-        ? '공시지원금은 5G 요금제 6개월 유지 같은 조건이 붙고, 24개월 안에 해지하면 지원금을 반환해야 합니다.'
-        : '선택약정은 기기값 할인이 아니라 요금 할인입니다. 요금제를 바꾸면 할인액이 달라지니 24개월 유지 가능한 요금제로 계산하세요.',
-       '알뜰폰 요금이 월 ' + won(st.baseFee) + '까지 오르면 자급제 우위가 사라집니다. 같은 데이터량 기준으로 다시 넣어 보세요.'],
-      [['공시지원금 vs 선택약정 공식', '#spl-choice'], ['알뜰폰 개통 가이드', '#spl-open']]);
-  }
-
-  bindShare();
-  bindQueryInputs([els.device, els.discNum, els.promoNum, els.promoMonths, els.mvnoNum, els.carrierNum, els.subsidyNum, els.installment]);
-  applyQuery();
+  UI.bindShare(function () { return window.__splShareText; }, function () { return {}; }, '단말기 가격·요금 정보는 링크에 담지 않습니다.');
   update();
 })();
-
 </script>
 <script>
 /* ───── 결과 이미지 카드 저장 — 순수 canvas(PNG), 외부 라이브러리·CDN 없음 ───── */

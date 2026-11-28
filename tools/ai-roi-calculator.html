@@ -289,10 +289,43 @@
       </div>
       <div class="spl-field">
         <div class="spl-label"><span>월 구독료(비교할 플랜)</span><span class="spl-val" id="splSubVal">28,000원</span></div>
-        <input type="number" id="splSub" min="0" max="500000" step="1000" value="28000" inputmode="numeric" aria-label="월 구독료(원)">
-        <p class="spl-hint">위 프리셋을 누르면 그 플랜의 월 요금으로 채워집니다. 환율 1,400원 기준 $20 ≒ 28,000원, Gemini AI Pro는 29,000원입니다.</p>
+        <input type="text" class="spl-num" id="splSub" data-comma inputmode="numeric" autocomplete="off" value="20" aria-label="구독료(통화 단위)">
+        <select class="spl-select" id="splSubCur" aria-label="구독료 통화">
+          <option value="USD" selected>USD ($) · 해외 결제</option>
+          <option value="KRW">KRW (원) · 국내 결제</option>
+        </select>
+        <p class="spl-hint">위 프리셋을 누르면 통화와 요금이 함께 채워집니다. $20은 환율·부가세·해외결제 수수료를 더해 원화 비용으로 바꿉니다.</p>
       </div>
     </div>
+
+
+    <details class="spl-details" id="splAdvanced">
+      <summary>상세 설정 — 환율·부가세·해외결제 수수료·실제 현금 절감 <em>본전 판단을 정확하게</em></summary>
+      <div class="spl-details-body">
+        <div class="spl-grid">
+          <div class="spl-field">
+            <div class="spl-label"><span>적용 환율</span><span class="spl-val" id="splFxVal">1,400원/USD</span></div>
+            <input type="text" class="spl-num" id="splFx" data-comma inputmode="numeric" autocomplete="off" value="1,400" aria-label="적용 환율(원/USD)">
+            <p class="spl-hint">카드 매매기준율과 다를 수 있습니다. 결제 예정일 기준으로 넣으세요.</p>
+          </div>
+          <div class="spl-field">
+            <div class="spl-label"><span>해외결제 수수료</span><span class="spl-val" id="splFeeVal">2%</span></div>
+            <input type="text" class="spl-num" id="splFee" data-comma inputmode="decimal" autocomplete="off" value="2" aria-label="해외결제 수수료(%)">
+            <p class="spl-hint">카드사 국제브랜드 수수료 + 환전 스프레드. 국내 결제(원화)라면 0으로 두세요.</p>
+          </div>
+          <div class="spl-field">
+            <div class="spl-label"><span>월 실제 현금 절감</span><span class="spl-val" id="splCashVal">0원</span></div>
+            <input type="text" class="spl-num" id="splCash" data-comma inputmode="numeric" autocomplete="off" value="" aria-label="월 실제 현금 절감(원)">
+            <p class="spl-hint">해지·대체로 <strong>실제 줄어든 지출</strong>입니다. 생산성 가치와 구분해서 본전을 판단합니다.</p>
+          </div>
+          <div class="spl-field">
+            <div class="spl-label"><span>부가세 10% 포함</span></div>
+            <label class="spl-check"><input type="checkbox" id="splVat" checked> 국내 결제 기준 부가세를 더한다</label>
+            <p class="spl-hint">해외 사업자가 국내에 부가세를 신고·징수하는 경우 10%가 붙습니다.</p>
+          </div>
+        </div>
+      </div>
+    </details>
 
     <div class="spl-result">
       <div class="spl-rec-top">
@@ -303,8 +336,12 @@
         <div class="spl-metric-box"><div class="spl-metric-k">월 절약 시간 가치</div><div class="spl-metric-v" id="splSavedValue">322,500원</div></div>
         <div class="spl-metric-box"><div class="spl-metric-k">월 순수익(본전 기준)</div><div class="spl-metric-v good" id="splNetRoi">+294,500원</div></div>
         <div class="spl-metric-box"><div class="spl-metric-k">본전 회수 기간</div><div class="spl-metric-v" id="splPayback">약 2.6일</div></div>
+        <div class="spl-metric-box"><div class="spl-metric-k">실제 현금 순이익</div><div class="spl-metric-v" id="splCashNet">−31,416원</div></div>
+        <div class="spl-metric-box"><div class="spl-metric-k">본전에 필요한 절약 시간</div><div class="spl-metric-v" id="splBepHours">0.3시간/주</div></div>
       </div>
+      <div class="spl-tax-grid" id="splTaxGrid"></div>
       <p class="spl-reason" id="splReasonText"></p>
+      <div class="spl-warn" id="splWarn">계산 중입니다.</div>
       <div class="spl-tools">
         <button type="button" class="spl-tool" id="splCopyResult">📋 결과 복사</button>
         <button type="button" class="spl-tool" id="splCopyLink">🔗 공유 링크 복사</button>
@@ -312,32 +349,39 @@
         <button type="button" class="spl-tool" id="splShareNative">📤 결과 공유하기</button>
       </div>
       <div class="spl-share-row" id="splShareRow" hidden></div>
+      <div class="spl-verify" id="splVerify"></div>
     </div>
     <div class="spl-scope" role="note" aria-label="계산 포함·제외 항목">
       <div class="spl-scope-head">계산에 포함한 항목 · 제외한 항목<span>결과를 읽기 전에 이 범위를 먼저 확인하세요</span></div>
       <div class="spl-scope-grid">
         <div class="spl-scope-col in">
-          <b>포함</b>
-          <ul>
-            <li>월 구독료 — 부가세·해외결제 수수료를 포함해 원화로 환산</li>
-            <li>시간 가치 — 주당 절약 시간 × 내 시급</li>
-            <li>월 순수익과 본전 회수 기간</li>
-            <li>사용 횟수 기준 작업당 단가</li>
+          <b>포함</b> <ul>
+            <li>구독료 환율·부가세 10%·해외결제 수수료</li>
+            <li>추정 생산성 가치(주당 절약 시간 × 시급 × 4.345)</li>
+            <li>실제 현금 절감(해지·대체)</li>
+            <li>본전에 필요한 주당 절약 시간</li>
+            <li>월·연간 비용과 ROI</li>
           </ul>
         </div>
         <div class="spl-scope-col out">
-          <b>제외</b>
-          <ul>
-            <li>API 종량제 추가 과금</li>
+          <b>제외</b> <ul>
             <li>연간 결제 할인·프로모션 가격</li>
-            <li>팀·기업 플랜(좌석 단위 과금)</li>
-            <li>환율·세금 변동</li>
-            <li>학습 시간 등 초기 적응 비용</li>
+            <li>팀·기업 플랜(좌석 단위)</li>
+            <li>API 종량제 추가 과금</li>
+            <li>학습·적응 기간</li>
+            <li>환율 변동에 따른 결제액 차이</li>
           </ul>
         </div>
       </div>
     </div>
 
+
+
+    <details class="spl-details" id="splSourceBox">
+      <summary>공식 출처 · 적용 기준 · 최종 검증일</summary>
+      <div id="splSourceList"></div>
+      <ul class="spl-notes" id="splCalcNotes"></ul>
+    </details>
 
     <div class="spl-chart" id="splChart">
       <div class="spl-chart-head">📊 월 구독료 vs 월 절약 가치<em>입력값을 바꾸면 바로 반영됩니다</em></div>
@@ -472,280 +516,169 @@
   </div>
 </footer>
 
+<script src="/assets/policy-data.js"></script>
+<script src="/assets/calc-engine.js"></script>
+<script src="/assets/calc-ui.js"></script>
 <script>
-(function() {
-  const rate = 1400;
-  const taskEl = document.getElementById('splTask'), wageEl = document.getElementById('splWage'), freqEl = document.getElementById('splFreq'), hoursEl = document.getElementById('splHours'), subEl = document.getElementById('splSub');
-  const plans = {
-    writing: { id: 'claude', name: '추천: Claude Pro', price: '월 $20 (약 28,000원)', reason: '긴 보고서나 블로그 초안, 자연스러운 한국어 문장 구성에서는 Claude Pro의 체감 품질이 가장 안정적입니다.' },
-    coding: { id: 'claude', name: '추천: Claude Pro (또는 ChatGPT Plus)', price: '월 $20 (약 28,000원)', reason: '엑셀 수식, 파이썬, 코드 디버깅처럼 긴 문맥을 유지해야 하는 작업은 Claude Pro가 특히 강점을 보입니다.' },
-    research: { id: 'gemini', name: '추천: Gemini Advanced', price: '월 29,000원 (2TB 포함)', reason: '구글 검색·문서·메일과 바로 연동되고 Google One 2TB 클라우드까지 포함되어 자료조사 비중이 높다면 가장 실속 있습니다.' },
-    all: { id: 'chatgpt', name: '추천: ChatGPT Plus', price: '월 $20 (약 28,000원)', reason: '텍스트·이미지·음성 대화·데이터 분석을 한 앱에서 고르게 써야 한다면 범용성이 가장 높은 ChatGPT Plus가 유리합니다.' }
+/* ───── AI 구독 본전 계산 (V1.2) — 추정 생산성 가치와 실제 현금 절감 분리 ───── */
+(function () {
+  'use strict';
+  var TS = window.TheSilsokEngine, UI = window.TSUI;
+  var el = {
+    task: document.getElementById('splTask'),
+    wage: document.getElementById('splWage'),
+    freq: document.getElementById('splFreq'),
+    hours: document.getElementById('splHours'),
+    sub: document.getElementById('splSub'),
+    cur: document.getElementById('splSubCur'),
+    fx: document.getElementById('splFx'),
+    vat: document.getElementById('splVat'),
+    fee: document.getElementById('splFee'),
+    cash: document.getElementById('splCash')
   };
-  const fmt = n => Math.round(n).toLocaleString('ko-KR') + '원';
+  UI.bindComma([el.sub, el.fx, el.fee, el.cash]);
+
+  var PLANS = {
+    writing: { id: 'claude', name: '추천: Claude Pro', price: 20, cur: 'USD', reason: '긴 보고서·블로그 초안, 자연스러운 한국어 문장에서는 Claude Pro의 체감 품질이 가장 안정적입니다.' },
+    coding: { id: 'claude', name: '추천: Claude Pro (또는 ChatGPT Plus)', price: 20, cur: 'USD', reason: '엑셀 수식·파이썬·코드 디버깅처럼 긴 문맥을 유지해야 하는 작업에 강합니다.' },
+    research: { id: 'gemini', name: '추천: Gemini Advanced', price: 29000, cur: 'KRW', reason: '구글 검색·문서·메일과 연동되고 Google One 2TB가 포함됩니다.' },
+    all: { id: 'chatgpt', name: '추천: ChatGPT Plus', price: 20, cur: 'USD', reason: '텍스트·이미지·음성·데이터 분석을 한 앱에서 고르게 써야 한다면 범용성이 가장 높습니다.' }
+  };
+
+  function read() {
+    return {
+      task: el.task.value,
+      currency: el.cur.value,
+      price: el.sub.value === '' ? 0 : TS.utils.num(el.sub.value),
+      exchangeRate: el.fx.value === '' ? 1400 : TS.utils.num(el.fx.value),
+      includeVat: el.vat.checked,
+      overseasFee: el.fee.value === '' ? 0 : TS.utils.num(el.fee.value),
+      weeklyHours: TS.utils.num(el.hours.value),
+      hourlyWage: TS.utils.num(el.wage.value),
+      cashSaving: el.cash.value === '' ? 0 : TS.utils.num(el.cash.value),
+      freq: TS.utils.num(el.freq.value)
+    };
+  }
+
   function update() {
-    const task = taskEl.value, wage = Number(wageEl.value), freq = Number(freqEl.value), weeklyHours = Number(hoursEl.value);
-    const subCost = Math.max(0, Math.min(500000, Number(subEl.value) || 0));
-    if (String(Number(subEl.value)) !== String(subCost) || subEl.value === '') { subEl.value = subCost; }
-    document.getElementById('splSubVal').textContent = fmt(subCost);
-    document.getElementById('splWageVal').textContent = fmt(wage);
-    document.getElementById('splFreqVal').textContent = freq + '회';
-    document.getElementById('splHoursVal').textContent = weeklyHours + '시간';
-    const monthlySaved = weeklyHours * 4.3 * wage, netRoi = monthlySaved - subCost, dailySaved = monthlySaved / 30;
-    const paybackDays = dailySaved > 0 ? Math.max(0.5, subCost / dailySaved) : 30;
-    let plan = plans[task];
-    if (freq <= 4 && weeklyHours <= 1) {
-      plan = { id: 'none', name: '추천: 무료 플랜 유지', price: '월 0원 (유료 전환 보류)', reason: '하루 사용 횟수와 절약 시간이 아직 적어 무료 플랜 병행만으로도 충분한 구간입니다.' };
+    var inp = read();
+    var r = TS.aiRoi(inp);
+    var W = UI.formatWon, N = UI.formatNum, P = UI.formatPct;
+
+    UI.setText('splWageVal', W(inp.hourlyWage));
+    UI.setText('splFreqVal', inp.freq + '회');
+    UI.setText('splHoursVal', inp.weeklyHours + '시간');
+    UI.setText('splSubVal', W(r.monthlyCost));
+    UI.setText('splFxVal', inp.exchangeRate + '원/USD');
+    UI.setText('splFeeVal', inp.overseasFee + '%');
+    UI.setText('splCashVal', W(inp.cashSaving));
+
+    var plan = PLANS[inp.task] || PLANS.all;
+    if (inp.freq <= 4 && inp.weeklyHours <= 1) {
+      plan = { id: 'none', name: '추천: 무료 플랜 유지', price: 0, reason: '하루 사용 횟수와 절약 시간이 아직 적어 무료 플랜 병행만으로도 충분한 구간입니다.' };
     }
-    document.getElementById('splBestName').textContent = plan.name;
-    document.getElementById('splBestPrice').textContent = plan.price;
-    document.getElementById('splSavedValue').textContent = fmt(monthlySaved);
-    const roiEl = document.getElementById('splNetRoi');
-    roiEl.textContent = (netRoi >= 0 ? '+' : '') + fmt(netRoi);
-    roiEl.className = 'spl-metric-v ' + (netRoi >= 0 ? 'good' : '');
-    document.getElementById('splPayback').textContent = netRoi >= 0 ? '약 ' + paybackDays.toFixed(1) + '일' : '본전 미달';
-    document.getElementById('splReasonText').textContent = plan.reason;
-    ['chatgpt', 'claude', 'gemini'].forEach(k => { document.getElementById('row-' + k).className = (plan.id === k) ? 'active-row' : ''; });
+    UI.setText('splBestName', plan.name);
+    UI.setText('splBestPrice', plan.price ? '권장 요금 ' + (plan.price === 29000 ? '월 29,000원' : '월 $' + plan.price) : '월 0원 (유료 전환 보류)');
+    UI.setText('splSavedValue', W(r.productivityValue));
+    var roiEl = document.getElementById('splNetRoi');
+    roiEl.textContent = (r.netTotal >= 0 ? '+' : '−') + W(Math.abs(r.netTotal));
+    roiEl.className = 'spl-metric-v ' + (r.netTotal >= 0 ? 'good' : 'bad');
+    UI.setText('splPayback', r.paybackDays == null ? '계산 불가' : '약 ' + r.paybackDays.toFixed(1) + '일');
+    UI.setText('splReasonText', plan.reason);
 
-    SHARE.text = '[더실속] ' + PAGE_TITLE + '\n'
-      + plan.name.replace('추천: ', '추천 플랜: ') + ' · 월 구독료 ' + fmt(subCost) + '\n'
-      + '월 절약 시간 가치 ' + fmt(monthlySaved) + ' · 월 순수익 ' + (netRoi >= 0 ? '+' : '-') + fmt(Math.abs(netRoi)) + '\n'
-      + '본전 회수 ' + (netRoi >= 0 ? '약 ' + paybackDays.toFixed(1) + '일' : '미달') + '\n'
-      + buildShareUrl();
-    var st = { netRoi: netRoi, monthlySaved: monthlySaved, subCost: subCost, paybackDays: paybackDays, plan: plan, freq: freq, weeklyHours: weeklyHours };
-    renderChart(st);
-    renderNext(st);
+    UI.setText('splCashNet', (r.netCash >= 0 ? '+' : '−') + W(Math.abs(r.netCash)));
+    UI.setText('splBepHours', r.bepHours == null ? '—' : r.bepHours.toFixed(1) + '시간/주');
+    UI.setText('splRoiPct', P(r.roi));
+
+    UI.stats('splTaxGrid', [
+      { label: '월 구독료 (원화)', value: W(r.monthlyCost) },
+      { label: '연간 비용', value: W(r.annualCost) },
+      { label: 'ROI (생산성 기준)', value: P(r.roi) },
+      { label: '본전 조건', value: r.bepHours == null ? '—' : '주 ' + r.bepHours.toFixed(1) + '시간', note: '시급 ' + W(inp.hourlyWage) + ' 기준' }
+    ]);
+
+    /* 차트 */
+    UI.bars('splChartBars', [
+      { label: '월 구독료 (부가세·수수료 포함)', total: r.monthlyCost, segments: [{ value: r.baseKrw, cls: 'cost', name: '구독료' }, { value: r.vat, cls: 'vat', name: '부가세' }, { value: r.fee, cls: 'tax', name: '해외결제 수수료' }] },
+      { label: '추정 생산성 가치 (시간×시급)', total: r.productivityValue, cls: r.productivityValue >= r.monthlyCost ? 'good' : 'bad', segments: [{ value: r.productivityValue, cls: 'value', name: '생산성 가치' }] },
+      { label: '실제 현금 절감 (해지·대체)', total: r.cashSaving, cls: r.cashSaving >= r.monthlyCost ? 'good' : 'bad', segments: [{ value: r.cashSaving, cls: 'paid', name: '현금 절감' }] }
+    ]);
+    UI.setText('splChartNote', '초록 막대가 회색(구독료)보다 길면 그 기준으로는 본전을 넘은 것입니다. '
+      + '생산성 가치는 통장에 들어오지 않는 기회비용이고, 현금 절감만 실제 지출 변화입니다.');
+
+    /* 경고/안내 */
+    var warn = document.getElementById('splWarn');
+    var msgs = [];
+    if (r.netCash < 0) {
+      msgs.push('현금 기준으로는 월 <strong>' + W(Math.abs(r.netCash)) + '</strong> 손해입니다. 해지·대체로 줄어드는 지출이 없다면 구독료는 그대로 나갑니다.');
+    } else if (r.cashSaving > 0) {
+      msgs.push('현금 절감 ' + W(r.cashSaving) + '이 구독료 ' + W(r.monthlyCost) + '을 넘어, 실제 지출 기준으로도 본전입니다.');
+    }
+    if (r.bepHours != null) {
+      msgs.push('생산성 기준 본전 조건은 주 <strong>' + r.bepHours.toFixed(1) + '시간</strong> 이상 절약입니다(시급 ' + W(inp.hourlyWage) + ').');
+    }
+    if (warn) { warn.className = 'spl-warn ' + (r.netCash >= 0 ? 'safe' : 'caution'); warn.innerHTML = msgs.join(' '); }
+
+    /* 다음 행동 */
+    var links = [['무료 티어 조합 실전 팁', '#spl-free'], ['API 종량제와 손익분기', '#spl-api'], ['AI 구독 중복 정리 가이드', '/guides/ai-subscription-audit']];
+    if (inp.freq <= 4 && inp.weeklyHours <= 1) {
+      UI.next({ slot: 'ai-free', tag: '무료 유지 구간', title: '지금 사용량이면 무료 티어 조합으로 충분합니다',
+        desc: '하루 ' + inp.freq + '회, 주 ' + inp.weeklyHours + '시간이면 무료 한도 안에서 대부분 처리됩니다.',
+        tips: ['간단한 질문은 무료, 긴 글은 다른 무료 모델로 역할을 나누세요.', '한 달만 결제하는 방식이 연간 구독보다 유리한 경우가 많습니다.'], links: links });
+    } else if (r.netCash >= 0) {
+      UI.next({ slot: 'ai-cash-plus', tag: '현금 기준 +' + W(r.netCash), title: '해지·대체만으로 구독료를 회수합니다',
+        desc: '실제 현금 절감 ' + W(r.cashSaving) + ' − 구독료 ' + W(r.monthlyCost) + ' = ' + W(r.netCash) + '. 생산성 가치는 따로 계산하지 않아도 됩니다.',
+        tips: ['연간 결제는 보통 15~17% 싸지만 중간 해지 환불이 어렵습니다.', '중복 구독(Copilot·Canva Pro·Notion AI)을 먼저 정리하면 현금 절감이 커집니다.'], links: links });
+    } else if (r.netTotal >= 0) {
+      UI.next({ slot: 'ai-productivity-only', tag: '생산성 기준 본전', title: '주 ' + r.bepHours.toFixed(1) + '시간을 아껴야 본전입니다',
+        desc: '아낀 시간을 시급 ' + W(inp.hourlyWage) + '로 환산한 가치 ' + W(r.productivityValue) + ' 기준입니다. 실제 통장 변화는 아닙니다.',
+        tips: ['2주간 실제로 아낀 시간을 기록해 보세요. 기록이 없으면 체감만 남습니다.', '하루 30회 이하로 짧게 묻는다면 API 종량제가 3~10배 쌀 수 있습니다.'], links: links });
+    } else {
+      UI.next({ slot: 'ai-minus', tag: '본전 미달', title: '지금 조건에서는 월 ' + W(Math.abs(r.netTotal)) + ' 손실 — 결제를 미루는 편이 낫습니다',
+        desc: '생산성 가치 ' + W(r.productivityValue) + ' + 현금 절감 ' + W(r.cashSaving) + '이 구독료 ' + W(r.monthlyCost) + '보다 작습니다.',
+        tips: ['주당 절약 시간을 2배로 늘리면 본전을 넘길 수 있습니다.', '이미 다른 AI 구독을 쓰고 있다면 역할이 겹칩니다.'], links: links });
+    }
+
+    UI.renderSources('splSourceList', r.sources, TS.policy.meta);
+    UI.renderNotes('splCalcNotes', r.notes);
+    window.__splShareText = '[더실속] AI 구독 본전 계산(ROI)\n'
+      + plan.name.replace('추천: ', '추천 플랜: ') + ' · 월 비용 ' + W(r.monthlyCost) + '\n'
+      + '추정 생산성 가치 ' + W(r.productivityValue) + ' · 실제 현금 절감 ' + W(r.cashSaving) + '\n'
+      + '월 순이익 ' + (r.netTotal >= 0 ? '+' : '−') + W(Math.abs(r.netTotal)) + ' · 본전 주 ' + (r.bepHours == null ? '—' : r.bepHours.toFixed(1)) + '시간\n'
+      + location.origin + '/tools/ai-roi-calculator';
   }
-  [taskEl, wageEl, freqEl, hoursEl].forEach(el => { el.addEventListener('input', update); el.addEventListener('change', update); });
-  subEl.addEventListener('input', update);
 
-  // 상단 원클릭 프리셋: 플랜 요금과 주력 작업을 함께 채우고 즉시 계산
-  const quickBox = document.getElementById('splQuickPresets');
-  const planPresets = {
-    chatgpt: { task: 'all', fee: 28000 },
-    claude: { task: 'writing', fee: 28000 },
-    gemini: { task: 'research', fee: 29000 },
-    cursor: { task: 'coding', fee: 28000 }
+  [el.hours, el.wage, el.freq, el.cash].forEach(function (node) {
+    node.addEventListener('input', update); node.addEventListener('change', update);
+  });
+  [el.sub, el.fx, el.fee].forEach(function (node) { node.addEventListener('input', update); });
+  [el.cur, el.vat, el.task].forEach(function (node) { node.addEventListener('change', update); });
+
+  var quickBox = document.getElementById('splQuickPresets');
+  var PLAN_PRESETS = {
+    chatgpt: { task: 'all', price: 20, cur: 'USD' },
+    claude: { task: 'writing', price: 20, cur: 'USD' },
+    gemini: { task: 'research', price: 29000, cur: 'KRW' },
+    cursor: { task: 'coding', price: 20, cur: 'USD' }
   };
-  function clearQuick() {
-    if (!quickBox) { return; }
-    quickBox.querySelectorAll('button').forEach(b => { b.className = 'spl-chip'; });
-  }
   if (quickBox) {
-    quickBox.addEventListener('click', e => {
-      let el = e.target;
-      while (el && el !== quickBox && el.tagName !== 'BUTTON') { el = el.parentNode; }
-      if (!el || el.tagName !== 'BUTTON') { return; }
-      const p = planPresets[el.getAttribute('data-plan')];
+    quickBox.addEventListener('click', function (e) {
+      var node = e.target;
+      while (node && node !== quickBox && node.tagName !== 'BUTTON') { node = node.parentNode; }
+      if (!node || node.tagName !== 'BUTTON') { return; }
+      var p = PLAN_PRESETS[node.getAttribute('data-plan')];
       if (!p) { return; }
-      clearQuick();
-      el.className = 'spl-chip active';
-      taskEl.value = p.task;
-      subEl.value = p.fee;
+      Array.prototype.forEach.call(quickBox.getElementsByTagName('button'), function (b) { b.className = 'spl-chip'; });
+      node.className = 'spl-chip active';
+      el.task.value = p.task;
+      el.sub.value = String(p.price);
+      el.cur.value = p.cur;
       update();
     });
-    subEl.addEventListener('input', clearQuick);
-    taskEl.addEventListener('change', clearQuick);
   }
-
-  function won(n) { return fmt(n); }
-
-
-  /* ───── v2: 결과 복사 · 공유 링크 · 비교 막대 · 다음 행동 가이드 ───── */
-  var SHARE = { text: '' };
-
-  function shareBaseUrl() {
-    return location.origin.replace(/\/$/, '') + location.pathname;
-  }
-
-  function flash(btn, label) {
-    if (!btn) { return; }
-    if (!btn.getAttribute('data-label')) { btn.setAttribute('data-label', btn.textContent); }
-    btn.textContent = label;
-    if (btn.className.indexOf('done') < 0) { btn.className += ' done'; }
-    clearTimeout(btn.__timer);
-    btn.__timer = setTimeout(function () {
-      btn.textContent = btn.getAttribute('data-label');
-      btn.className = btn.className.replace(/\s*done/g, '');
-    }, 2000);
-  }
-
-  function copyText(text, btn, label) {
-    function ok() { flash(btn, label); }
-    function fallback() {
-      try {
-        var ta = document.createElement('textarea');
-        ta.value = text;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.top = '-1000px';
-        ta.style.left = '-1000px';
-        document.body.appendChild(ta);
-        ta.select();
-        ta.setSelectionRange(0, text.length);
-        var done = document.execCommand('copy');
-        document.body.removeChild(ta);
-        if (done) { ok(); } else { window.prompt('아래 내용을 복사하세요', text); }
-      } catch (e) {
-        window.prompt('아래 내용을 복사하세요', text);
-      }
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(ok, fallback);
-    } else {
-      fallback();
-    }
-  }
-
-  function showShareRow(url) {
-    var row = document.getElementById('splShareRow');
-    if (!row) { return; }
-    row.hidden = false;
-    row.innerHTML = '공유 링크: <a href="' + url.replace(/"/g, '&quot;') + '">' + url + '</a>';
-  }
-
-  function barRow(label, total, segs, max, cls) {
-    var html = '<div class="spl-bar"><div class="spl-bar-top"><span>' + label + '</span><b class="' + (cls || '') + '">' + won(total) + '</b></div><div class="spl-bar-track">';
-    for (var i = 0; i < segs.length; i++) {
-      var w = max > 0 ? (segs[i].v / max) * 100 : 0;
-      if (w <= 0) { continue; }
-      html += '<div class="spl-bar-seg ' + segs[i].c + '" style="width:' + w.toFixed(2) + '%" title="' + segs[i].n + ' · ' + won(segs[i].v) + '"></div>';
-    }
-    return html + '</div></div>';
-  }
-
-  function setNext(slot, tag, title, desc, tips, links) {
-    var box = document.getElementById('splNext');
-    box.setAttribute('data-next-action', slot);
-    box.setAttribute('data-affiliate-slot', slot);
-    document.getElementById('splNextTag').textContent = tag;
-    document.getElementById('splNextTitle').textContent = title;
-    document.getElementById('splNextDesc').textContent = desc;
-    var list = document.getElementById('splNextList'), html = '', i;
-    for (i = 0; i < tips.length; i++) { html += '<li>' + tips[i] + '</li>'; }
-    list.innerHTML = html;
-    var linksEl = document.getElementById('splNextLinks'), lh = '';
-    for (i = 0; i < links.length; i++) {
-      lh += '<a class="spl-next-link" href="' + links[i][1] + '">' + links[i][0] + ' →</a>';
-    }
-    linksEl.innerHTML = lh;
-  }
-
-  function bindShare() {
-    var copyBtn = document.getElementById('splCopyResult');
-    var linkBtn = document.getElementById('splCopyLink');
-    if (copyBtn) {
-      copyBtn.addEventListener('click', function () { copyText(SHARE.text, copyBtn, '✓ 복사됨'); });
-    }
-    if (linkBtn) {
-      linkBtn.addEventListener('click', function () {
-        var url = buildShareUrl();
-        showShareRow(url);
-        copyText(url, linkBtn, '✓ 링크 복사됨');
-        var q = shareParams().toString();
-        if (window.history && history.replaceState) {
-          try { history.replaceState(null, '', location.pathname + (q ? '?' + q : '')); } catch (e) {}
-        }
-      });
-    }
-  }
-
-  function bindQueryInputs(els) {
-    var i;
-    for (i = 0; i < els.length; i++) {
-      els[i].addEventListener('change', function () {
-        var q = shareParams().toString();
-        if (window.history && history.replaceState) {
-          try { history.replaceState(null, '', location.pathname + (q ? '?' + q : '')); } catch (e) {}
-        }
-      });
-    }
-  }
-
-  var PAGE_TITLE = 'AI 구독 본전 계산(ROI)';
-
-  function shareParams() {
-    var p = new URLSearchParams();
-    p.set('t', taskEl.value);
-    p.set('w', wageEl.value);
-    p.set('f', freqEl.value);
-    p.set('h', hoursEl.value);
-    p.set('s', subEl.value);
-    return p;
-  }
-
-  function buildShareUrl() {
-    var q = shareParams().toString();
-    return shareBaseUrl() + (q ? '?' + q : '');
-  }
-
-  function applyQuery() {
-    var p = new URLSearchParams(location.search);
-    if (!p.toString()) { return false; }
-    if (p.has('t')) {
-      var v = p.get('t'), found = false;
-      for (var i = 0; i < taskEl.options.length; i++) {
-        if (taskEl.options[i].value === v) { taskEl.value = v; found = true; }
-      }
-      if (!found) { taskEl.value = 'writing'; }
-    }
-    var pairs = [['w', wageEl], ['f', freqEl], ['h', hoursEl], ['s', subEl]];
-    for (var j = 0; j < pairs.length; j++) {
-      if (!p.has(pairs[j][0])) { continue; }
-      var n = Number(p.get(pairs[j][0]));
-      if (isFinite(n)) { pairs[j][1].value = n; }
-    }
-    if (quickBox) { clearQuick(); }
-    return true;
-  }
-
-  function renderChart(st) {
-    var max = Math.max(st.monthlySaved, st.subCost, 1);
-    document.getElementById('splChartBars').innerHTML =
-      barRow('월 구독료', st.subCost, [{ c: 'cost', v: st.subCost, n: '월 구독료' }], max) +
-      barRow('월 절약 시간 가치', st.monthlySaved, [{ c: 'value', v: st.monthlySaved, n: '절약 시간 가치' }], max, st.monthlySaved >= st.subCost ? 'good' : 'bad');
-    var note = document.getElementById('splChartNote');
-    if (st.netRoi >= 0) {
-      note.innerHTML = '절약 가치가 구독료보다 <strong>' + fmt(st.netRoi) + ' 많습니다</strong>. 초록 막대가 회색 막대보다 길면 본전을 뽑은 구간입니다.';
-    } else {
-      note.innerHTML = '절약 가치가 구독료보다 <strong>' + fmt(Math.abs(st.netRoi)) + ' 적습니다</strong>. 사용 시간을 늘리거나 요금제를 낮추면 두 막대가 뒤집힙니다.';
-    }
-  }
-
-  function renderNext(st) {
-    var saved = fmt(st.monthlySaved), sub = fmt(st.subCost);
-    if (st.plan.id === 'none') {
-      setNext('ai-free', '무료 유지 구간',
-        '지금 사용량이면 무료 티어 조합으로 충분합니다',
-        '하루 ' + st.freq + '회, 주 ' + st.weeklyHours + '시간이면 무료 한도 안에서 대부분 처리됩니다. 결제 전에 2주만 써 보세요.',
-        ['간단한 질문은 ChatGPT 무료, 긴 글·코드는 Claude 무료, 구글 문서 작업은 Gemini 무료로 역할을 나누면 한도가 덜 막힙니다.',
-         '한 달만 결제하는 방식이 연간 구독보다 유리한 경우가 많습니다. 마감이 몰린 달에만 결제하고 해지해도 같은 기능을 씁니다.'],
-        [['무료 티어 조합 실전 팁', '#spl-free'], ['업무용 구독료를 필요경비로 — 프리랜서 세금 계산', '/tools/freelancer-tax-calculator.html']]);
-      return;
-    }
-    if (st.netRoi >= 0) {
-      setNext('ai-plus', '월 순수익 +' + fmt(st.netRoi),
-        '본전 회수 ' + st.paybackDays.toFixed(1) + '일 — 연간 결제하면 15~17% 더 아낍니다',
-        '월 절약 가치 ' + saved + '에서 구독료 ' + sub + '을 빼고도 ' + fmt(st.netRoi) + '이 남습니다.',
-        ['연간 결제는 월 $20 → 월 $17 수준(연 5만 원 안팎)이지만, 중간에 해지하면 환불이 어렵습니다. 3개월 이상 쓸 자신이 있을 때만 고르세요.',
-         '하루 30회 이하로 짧게 묻는다면 API 종량제가 3~10배 쌉니다. 반복 업무는 API, 대화형 작업은 정액제로 나누는 조합이 실제 지출을 가장 줄입니다.'],
-        [['API 종량제와 손익분기 비교', '#spl-api'], ['업무용 구독료를 필요경비로 — 프리랜서 세금 계산', '/tools/freelancer-tax-calculator.html']]);
-      return;
-    }
-    setNext('ai-minus', '본전 미달',
-      '지금 조건에선 월 ' + fmt(Math.abs(st.netRoi)) + ' 손해 — 결제를 미루는 편이 낫습니다',
-      '절약 가치 ' + saved + '보다 구독료 ' + sub + '이 큽니다. 이 상태로 1년을 결제하면 ' + fmt(Math.abs(st.netRoi) * 12) + '이 그대로 나갑니다.',
-      ['주당 절약 시간을 2배로 늘리면 본전을 넘길 수 있습니다. 실제로 아낀 시간을 2주간 기록해 보세요.',
-       '이미 Copilot·Canva Pro·Notion AI를 쓰고 있다면 역할이 겹칩니다. 카드 명세서에서 최근 3개월 구독 항목을 먼저 확인하세요.'],
-      [['무료 티어 조합 실전 팁', '#spl-free'], ['유료 전환 전 체크리스트', '#spl-api']]);
-  }
-
-  bindShare();
-  bindQueryInputs([taskEl, wageEl, freqEl, hoursEl, subEl]);
-  applyQuery();
+  UI.bindShare(function () { return window.__splShareText; }, function () { return { t: el.task.value }; }, '시급·구독료 정보는 링크에 담지 않습니다.');
   update();
 })();
-
 </script>
 <script>
 /* ───── 결과 이미지 카드 저장 — 순수 canvas(PNG), 외부 라이브러리·CDN 없음 ───── */

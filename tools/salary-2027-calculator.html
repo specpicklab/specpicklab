@@ -308,7 +308,7 @@
     <div class="spl-grid">
       <div class="spl-field">
         <div class="spl-label"><span>연봉 (세전)</span><span class="spl-val" id="splAnnualVal">4,000만 원</span></div>
-        <input type="number" class="spl-num" id="splAnnual" min="0" max="300000000" step="1000000" value="40000000" inputmode="numeric" aria-label="연봉(원)" style="margin-top:0">
+        <input type="text" class="spl-num" id="splAnnual" data-comma inputmode="numeric" autocomplete="off" value="60,000,000" aria-label="연봉(원)">
         <div class="spl-presets" id="splAnnualPresets">
           <button type="button" class="spl-chip" data-a="26835600">최저임금</button>
           <button type="button" class="spl-chip" data-a="30000000">3,000만</button>
@@ -321,7 +321,7 @@
 
       <div class="spl-field">
         <div class="spl-label"><span>비과세 식대 (월)</span><span class="spl-val" id="splMealVal">20만 원</span></div>
-        <input type="number" class="spl-num" id="splMeal" min="0" max="400000" step="10000" value="200000" inputmode="numeric" aria-label="월 비과세 식대(원)" style="margin-top:0">
+        <input type="text" class="spl-num" id="splMeal" data-comma inputmode="numeric" autocomplete="off" value="200,000" aria-label="비과세 식대(원)">
         <div class="spl-presets" id="splMealPresets">
           <button type="button" class="spl-chip" data-m="0">0원</button>
           <button type="button" class="spl-chip active" data-m="100000">10만</button>
@@ -352,6 +352,26 @@
       </div>
     </div>
 
+
+    <details class="spl-details" id="splAdvanced">
+      <summary>상세 설정 — 자가운전보조금·자녀 수·고용보험 정부안 <em>급여명세서에 맞춥니다</em></summary>
+      <div class="spl-details-body">
+        <div class="spl-grid">
+          <div class="spl-field">
+            <div class="spl-label"><span>자가운전보조금 (월)</span><span class="spl-val" id="splCarVal">0원</span></div>
+            <input type="text" class="spl-num" id="splCar" data-comma inputmode="numeric" autocomplete="off" value="" aria-label="자가운전보조금(원)">
+            <p class="spl-hint">월 20만 원까지 비과세입니다. 차량을 실제 업무에 쓰는 경우만 인정됩니다.</p>
+          </div>
+          <div class="spl-field">
+            <div class="spl-label"><span>자녀 수 (8세 이상)</span><span class="spl-val" id="splKidsVal">0명</span></div>
+            <input type="number" class="spl-num" id="splKids" min="0" max="6" step="1" value="0" inputmode="numeric" aria-label="자녀 수">
+            <p class="spl-hint">자녀세액공제: 1명 25만 · 2명 55만 · 3명부터 1명당 40만 원.</p>
+          </div>
+        </div>
+        <p class="spl-hint">2027년 고용보험 1.0%는 고용노동부 <strong>정부안</strong>입니다. 시행령 개정 전이므로 위 입력에서 ‘확정 0.9%’를 고르면 확정 요율만 반영합니다.</p>
+      </div>
+    </details>
+
     <div class="spl-result">
       <div class="spl-rec-top">
         <div>
@@ -368,6 +388,7 @@
       </div>
       <div class="spl-warn" id="splWarn">계산 중입니다.</div>
       <div class="spl-tax-grid" id="splTaxGrid"></div>
+      <div class="spl-statuses" id="splStatuses"></div>
       <div class="spl-tools">
         <button type="button" class="spl-tool" id="splCopyResult">📋 결과 복사</button>
         <button type="button" class="spl-tool" id="splCopyLink">🔗 공유 링크 복사</button>
@@ -375,33 +396,39 @@
         <button type="button" class="spl-tool" id="splShareNative">📤 결과 공유하기</button>
       </div>
       <div class="spl-share-row" id="splShareRow" hidden></div>
+      <div class="spl-verify" id="splVerify"></div>
     </div>
     <div class="spl-scope" role="note" aria-label="계산 포함·제외 항목">
       <div class="spl-scope-head">계산에 포함한 항목 · 제외한 항목<span>결과를 읽기 전에 이 범위를 먼저 확인하세요</span></div>
       <div class="spl-scope-grid">
         <div class="spl-scope-col in">
-          <b>포함</b>
-          <ul>
-            <li>국민연금 5.0%(2027년, 근로자 부담)</li>
-            <li>건강보험 3.595% · 장기요양 13.90%</li>
-            <li>고용보험 0.9%(정부안 토글 시 1.0%)</li>
-            <li>소득세 간이세액 근사 + 지방소득세 10%</li>
-            <li>비과세 식대(월 20만 원 한도)</li>
+          <b>포함</b> <ul>
+            <li>2026·2027년 4대보험 요율과 국민연금 기준소득월액 상·하한</li>
+            <li>건강보험 보수월액 상·하한</li>
+            <li>비과세 식대 20만 원·자가운전보조금 20만 원</li>
+            <li>근로소득공제·기본공제·근로소득세액공제·자녀세액공제·표준세액공제</li>
+            <li>연간 결정세액 ÷ 12 근사 소득세</li>
           </ul>
         </div>
         <div class="spl-scope-col out">
-          <b>제외</b>
-          <ul>
-            <li>회사별 실제 부양가족·비과세 적용</li>
-            <li>연말정산 공제·감면 결과</li>
-            <li>성과급·상여·수당 변동</li>
-            <li>퇴직금·주식보상(RSU)</li>
-            <li>건강보험 정산 보험료</li>
+          <b>제외</b> <ul>
+            <li>부양가족 세부 요건(나이·소득 기준)</li>
+            <li>건강보험 연말 정산·보수총액 신고</li>
+            <li>사내 규정·단체협약의 더 유리한 기준</li>
+            <li>산재보험(사업주 전액)</li>
+            <li>2027년 7월 이후 기준소득월액 상·하한(미고시)</li>
           </ul>
         </div>
       </div>
     </div>
 
+
+
+    <details class="spl-details" id="splSourceBox">
+      <summary>공식 출처 · 적용 기준 · 최종 검증일</summary>
+      <div id="splSourceList"></div>
+      <ul class="spl-notes" id="splCalcNotes"></ul>
+    </details>
 
     <div class="spl-chart" id="splChart">
       <div class="spl-chart-head">📊 월급에서 빠지는 돈, 2026년 vs 2027년<em>입력값을 바꾸면 바로 반영됩니다</em></div>
@@ -542,440 +569,217 @@
   </div>
 </footer>
 
+<script src="/assets/policy-data.js"></script>
+<script src="/assets/calc-engine.js"></script>
+<script src="/assets/calc-ui.js"></script>
 <script>
+/* ───── 연봉 실수령액 (V1.2) — 2026/2027 요율 비교 ───── */
 (function () {
-  var PEN_LOW_2026 = 410000, PEN_HIGH = 6590000;
-  var BRACKETS = [
-    [14000000, 0.06, 0], [50000000, 0.15, 1260000], [88000000, 0.24, 5760000],
-    [150000000, 0.35, 15440000], [300000000, 0.38, 19940000], [500000000, 0.40, 25940000],
-    [1000000000, 0.42, 35940000], [Infinity, 0.45, 65940000]
-  ];
-
-  var els = {
+  'use strict';
+  var TS = window.TheSilsokEngine, UI = window.TSUI;
+  var el = {
     annual: document.getElementById('splAnnual'),
     meal: document.getElementById('splMeal'),
     deps: document.getElementById('splDeps'),
-    ui: document.getElementById('splUi')
+    ui: document.getElementById('splUi'),
+    car: document.getElementById('splCar'),
+    kids: document.getElementById('splKids')
   };
+  UI.bindComma([el.annual, el.meal, el.car]);
 
-  function clamp(v, lo, hi) {
-    var n = Number(v);
-    if (!isFinite(n)) { n = lo; }
-    if (n < lo) { n = lo; }
-    if (n > hi) { n = hi; }
-    return n;
-  }
-  function group(n) {
-    var v = Math.round(Math.abs(n));
-    var s = String(v), out = '', c = 0;
-    for (var i = s.length - 1; i >= 0; i--) {
-      out = s.charAt(i) + out;
-      c++;
-      if (c % 3 === 0 && i > 0) { out = ',' + out; }
-    }
-    return (n < 0 ? '-' : '') + out;
-  }
-  function won(n) { return group(n) + '원'; }
-  function wonSign(n) { return (n > 0 ? '+' : '') + group(n) + '원'; }
-  function man(n) { return (n / 10000).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
-  function manUnit(n) { return n > 0 ? man(n) + '만 원' : '0원'; }
-
-  function wageDeduction(g) {
-    if (g <= 5000000) { return g * 0.7; }
-    if (g <= 15000000) { return 3500000 + (g - 5000000) * 0.4; }
-    if (g <= 45000000) { return 7500000 + (g - 15000000) * 0.15; }
-    if (g <= 100000000) { return 12000000 + (g - 45000000) * 0.05; }
-    return 14750000 + (g - 100000000) * 0.02;
-  }
-
-  function bracketTax(base) {
-    for (var i = 0; i < BRACKETS.length; i++) {
-      if (base <= BRACKETS[i][0]) {
-        var t = base * BRACKETS[i][1] - BRACKETS[i][2];
-        return Math.max(0, t);
-      }
-    }
-    return 0;
-  }
-
-  function laborCredit(tax, annual) {
-    if (tax <= 0) { return 0; }
-    var raw = tax <= 1300000 ? tax * 0.55 : 715000 + (tax - 1300000) * 0.3;
-    var cap = annual <= 33000000 ? 740000 : (annual <= 70000000 ? 660000 : (annual <= 120000000 ? 500000 : 200000));
-    return Math.min(raw, cap);
-  }
-
-  /* 한 해(2026 또는 2027) 기준 보험료·세금 */
-  function yearCalc(annual, meal, deps, uiRate, penRate, ltRate) {
-    var monthlyGross = annual / 12;
-    var mealFree = Math.min(meal, 200000);
-    var taxableMonthly = Math.max(0, monthlyGross - mealFree);
-    var penBase = Math.min(Math.max(taxableMonthly, PEN_LOW_2026), PEN_HIGH);
-    var pen = penBase * penRate;
-    var hi = taxableMonthly * 0.03595;
-    var lt = hi * ltRate;
-    var ui = taxableMonthly * uiRate;
-    var ins = pen + hi + lt + ui;
-
-    var base = Math.max(0, annual - wageDeduction(annual) - 1500000 * deps - pen * 12);
-    var tax = bracketTax(base);
-    var credit = laborCredit(tax, annual);
-    var decided = Math.max(0, tax - credit - 130000);
-    var local = decided * 0.10;
-    var taxMonthly = (decided + local) / 12;
-
+  function read() {
     return {
-      monthlyGross: monthlyGross, mealFree: mealFree, taxableMonthly: taxableMonthly,
-      penBase: penBase, pen: pen, hi: hi, lt: lt, ui: ui, ins: ins,
-      taxBase: base, tax: tax, credit: credit, decided: decided, local: local,
-      taxMonthly: taxMonthly, net: monthlyGross - ins - taxMonthly
-    };
-  }
-
-  function readInputs() {
-    return {
-      annual: clamp(els.annual.value, 0, 300000000),
-      meal: clamp(els.meal.value, 0, 400000),
-      deps: Number(els.deps.value) || 1,
-      uiOn: els.ui.value === '1'
+      annual: TS.utils.num(el.annual.value),
+      meal: el.meal.value === '' ? 0 : TS.utils.num(el.meal.value),
+      car: el.car && el.car.value !== '' ? TS.utils.num(el.car.value) : 0,
+      dependents: TS.utils.num(el.deps.value || 1),
+      kids: el.kids ? TS.utils.num(el.kids.value) : 0,
+      employmentPlan: el.ui.value === '1'
     };
   }
 
   function update() {
-    var inp = readInputs();
-    els.annual.value = inp.annual;
-    els.meal.value = inp.meal;
+    var inp = read();
+    UI.setValue(el.annual, inp.annual);
+    UI.setValue(el.meal, inp.meal);
+    if (el.car) { UI.setValue(el.car, inp.car); }
 
-    var a26 = yearCalc(inp.annual, inp.meal, inp.deps, 0.009, 0.0475, 0.1314);
-    var a27 = yearCalc(inp.annual, inp.meal, inp.deps, inp.uiOn ? 0.010 : 0.009, 0.05, 0.139);
+    var a26 = TS.salary(Object.assign({}, inp, { year: 2026 }));
+    var a27 = TS.salary(Object.assign({}, inp, { year: 2027 }));
     var diff = a27.net - a26.net;
+    var W = UI.formatWon, N = UI.formatNum, P = UI.formatPct;
 
-    document.getElementById('splAnnualVal').textContent = inp.annual > 0 ? man(inp.annual) + '만 원' : '0원';
-    document.getElementById('splMealVal').textContent = inp.meal > 0 ? man(inp.meal) + '만 원' : '0원';
-    document.getElementById('splDepsVal').textContent = inp.deps + '명';
-    document.getElementById('splUiVal').textContent = inp.uiOn ? '반영 (1.0%)' : '미반영 (0.9%)';
+    UI.setText('splAnnualVal', inp.annual > 0 ? N(inp.annual / 10000) + '만 원' : '0원');
+    UI.setText('splMealVal', inp.meal > 0 ? N(inp.meal / 10000) + '만 원' : '0원');
+    if (el.car) { UI.setText('splCarVal', inp.car > 0 ? N(inp.car / 10000) + '만 원' : '0원'); }
+    UI.setText('splDepsVal', inp.dependents + '명');
+    UI.setText('splUiVal', inp.employmentPlan ? '반영 (1.0% 정부안)' : '미반영 (0.9% 확정)');
+    if (el.kids) { UI.setText('splKidsVal', inp.kids + '명'); }
 
-    document.getElementById('splNet2026').textContent = won(a26.net);
-    document.getElementById('splNet2027').textContent = won(a27.net);
-    document.getElementById('splDiffMonth').textContent = wonSign(diff);
-    document.getElementById('splDiffYear').textContent = wonSign(diff * 12);
-    document.getElementById('splDiffMonth').className = 'spl-metric-v ' + (diff < 0 ? 'bad' : (diff > 0 ? 'good' : ''));
+    UI.setText('splNet2026', W(a26.net));
+    UI.setText('splNet2027', W(a27.net));
+    UI.setText('splDiffMonth', (diff >= 0 ? '+' : '−') + W(Math.abs(diff)));
+    UI.setText('splDiffYear', (diff >= 0 ? '+' : '−') + W(Math.abs(diff) * 12));
+    var dm = document.getElementById('splDiffMonth');
+    if (dm) { dm.className = 'spl-metric-v ' + (diff < 0 ? 'bad' : (diff > 0 ? 'good' : '')); }
 
-    var name = document.getElementById('splWinner');
-    name.textContent = inp.annual > 0 ? '2027년 월 실수령액 ' + won(a27.net) : '연봉을 입력하면 실수령액이 계산됩니다';
-
+    UI.setText('splWinner', inp.annual > 0 ? '2027년 월 실수령 ' + W(a27.net) : '연봉을 입력하면 실수령액이 계산됩니다');
     var badge = document.getElementById('splDiffBadge');
-    if (diff < 0) {
-      badge.textContent = '월 ' + won(Math.abs(diff)) + ' 감소';
-      badge.className = 'spl-rec-price due';
-    } else if (diff > 0) {
-      badge.textContent = '월 ' + won(diff) + ' 증가';
-      badge.className = 'spl-rec-price refund';
-    } else {
-      badge.textContent = '변동 없음';
-      badge.className = 'spl-rec-price';
+    if (badge) {
+      if (!inp.annual) { badge.textContent = '연봉 입력 대기'; badge.className = 'spl-rec-price'; }
+      else if (diff < 0) { badge.textContent = '월 ' + W(Math.abs(diff)) + ' 감소'; badge.className = 'spl-rec-price due'; }
+      else if (diff > 0) { badge.textContent = '월 ' + W(diff) + ' 증가'; badge.className = 'spl-rec-price refund'; }
+      else { badge.textContent = '변동 없음'; badge.className = 'spl-rec-price'; }
     }
+    UI.setText('splRecCap', '연봉 ' + W(inp.annual) + ' · 식대 ' + W(inp.meal) + ' · 부양 ' + inp.dependents + '명 · 고용보험 '
+      + (inp.employmentPlan ? '1.0% 정부안 반영' : '0.9% 확정만 반영'));
 
-    document.getElementById('splRecCap').textContent =
-      '연봉 ' + manUnit(inp.annual) + ' · 식대 ' + manUnit(inp.meal) + ' · 부양 ' + inp.deps + '명 · 고용보험 '
-      + (inp.uiOn ? '1.0% 정부안 반영' : '0.9% 확정만 반영');
-
-    /* 진단 문구 */
+    /* 진단 */
     var msg = [];
-    var penDiff = a27.pen - a26.pen;
-    var ltDiff = a27.lt - a26.lt;
-    var uiDiff = a27.ui - a26.ui;
-    var taxDiff = a27.taxMonthly - a26.taxMonthly;
-    msg.push('4대보험 합계가 월 <strong>' + won(a26.ins) + '</strong>에서 <strong>' + won(a27.ins) + '</strong>으로 '
-      + won(a27.ins - a26.ins) + ' 늘어납니다. 국민연금 ' + wonSign(penDiff) + ' · 장기요양 ' + wonSign(ltDiff)
-      + (inp.uiOn ? ' · 고용보험 ' + wonSign(uiDiff) : '') + '입니다.');
-    if (taxDiff < -1) {
-      msg.push('국민연금 부담이 커진 만큼 소득공제도 늘어 소득세는 월 ' + won(Math.abs(taxDiff)) + ' 줄어듭니다.');
+    msg.push('4대보험 합계가 월 <strong>' + W(a26.insurance) + '</strong>에서 <strong>' + W(a27.insurance) + '</strong>으로 '
+      + W(a27.insurance - a26.insurance) + ' 늘어납니다. 국민연금 ' + (a27.pension - a26.pension >= 0 ? '+' : '−') + W(Math.abs(a27.pension - a26.pension))
+      + ' · 장기요양 ' + (a27.ltc - a26.ltc >= 0 ? '+' : '−') + W(Math.abs(a27.ltc - a26.ltc))
+      + (inp.employmentPlan ? ' · 고용보험 ' + (a27.employment - a26.employment >= 0 ? '+' : '−') + W(Math.abs(a27.employment - a26.employment)) : '') + '입니다.');
+    if (a27.net < a26.net && a27.pension <= a26.pension) {
+      msg.push('연금 부담이 늘어 소득공제가 커지지만, 보험료 인상분이 더 커서 실수령은 줄어듭니다.');
     }
-    if (inp.annual < 30000000) {
+    if (inp.annual > 0 && inp.annual < 30000000) {
       msg.push('연봉 3,000만 원 이하 구간은 과세표준이 낮아 소득세 변동보다 <strong>4대보험료 인상분</strong>이 실수령액을 더 크게 흔듭니다.');
-    }
-    if (a27.penBase >= PEN_HIGH) {
-      msg.push('월 보수가 국민연금 기준소득월액 상한(659만 원)을 넘어, 연금 보험료는 659만 원까지만 부과됩니다.');
     }
     var warn = document.getElementById('splWarn');
     warn.className = 'spl-warn ' + (diff < 0 ? 'caution' : 'safe');
-    warn.innerHTML = msg.join(' ');
+    warn.innerHTML = msg.concat(a27.warnings).join(' ');
 
-    /* 요약 박스 */
-    document.getElementById('splTaxGrid').innerHTML =
-      '<div class="spl-tax-box"><b>2027년 4대보험 (월)</b><span>' + won(a27.ins) + '</span></div>' +
-      '<div class="spl-tax-box"><b>2027년 소득세+지방세 (월)</b><span>' + won(a27.taxMonthly) + '</span></div>' +
-      '<div class="spl-tax-box"><b>2027년 실효 공제율</b><span>' + ((a27.ins + a27.taxMonthly) / Math.max(a27.monthlyGross, 1) * 100).toFixed(1) + '%</span></div>' +
-      '<div class="spl-tax-box"><b>국민연금 기준소득월액</b><span>' + won(a27.penBase) + '</span></div>';
+    /* 요약 */
+    UI.stats('splTaxGrid', [
+      { label: '2027년 4대보험 (월)', value: W(a27.insurance) },
+      { label: '2027년 소득세+지방세 (월)', value: W(a27.monthlyTax) },
+      { label: '2027년 실효 공제율', value: P(a27.monthlyGross > 0 ? (a27.insurance + a27.monthlyTax) / a27.monthlyGross : 0) },
+      { label: '국민연금 기준소득월액', value: W(a27.pensionBase) }
+    ]);
+    UI.renderStatuses('splStatuses', [
+      { label: '국민연금', value: '5.0%', status: 'confirmed' },
+      { label: '건강보험', value: '7.19% 동결', status: 'confirmed' },
+      { label: '장기요양', value: '건보료의 13.90%', status: 'confirmed' },
+      { label: '고용보험', value: inp.employmentPlan ? '1.0%(정부안)' : '0.9%(현행)', status: inp.employmentPlan ? 'proposed' : 'effective' }
+    ]);
 
     /* 표 */
     var rows = [
       ['월 세전급여', a26.monthlyGross, a27.monthlyGross],
-      ['비과세 식대 (월 20만 원 한도)', -a26.mealFree, -a27.mealFree],
-      ['국민연금 (4.75% → 5.0%)', -a26.pen, -a27.pen],
-      ['건강보험 (3.595% 동결)', -a26.hi, -a27.hi],
-      ['장기요양 (13.14% → 13.90%)', -a26.lt, -a27.lt],
-      ['고용보험 (' + (inp.uiOn ? '0.9% → 1.0% 정부안' : '0.9%') + ')', -a26.ui, -a27.ui],
-      ['소득세 (부양 ' + inp.deps + '명 공제 반영)', -a26.decided / 12, -a27.decided / 12],
-      ['지방소득세 (소득세의 10%)', -a26.local / 12, -a27.local / 12],
+      ['비과세 소득(월)', -a26.nonTaxable, -a27.nonTaxable],
+      ['국민연금', -a26.pension, -a27.pension],
+      ['건강보험', -a26.health, -a27.health],
+      ['장기요양', -a26.ltc, -a27.ltc],
+      ['고용보험', -a26.employment, -a27.employment],
+      ['소득세(월할)', -a26.monthlyTax, -a27.monthlyTax],
       ['월 실수령액', a26.net, a27.net]
     ];
-    var html = '';
-    for (var i = 0; i < rows.length; i++) {
-      var d = rows[i][2] - rows[i][1];
-      var cls = (i === rows.length - 1) ? ' class="total-row"' : (i === 1 ? ' class="sub"' : '');
-      var dTxt = Math.abs(d) < 0.5 ? '—' : wonSign(d);
-      html += '<tr' + cls + '><td>' + rows[i][0] + '</td><td class="num">' + won(rows[i][1]) + '</td><td class="num">' + won(rows[i][2]) + '</td><td class="num">' + dTxt + '</td></tr>';
-    }
-    document.querySelector('#splFlowTable tbody').innerHTML = html;
+    document.querySelector('#splFlowTable tbody').innerHTML = rows.map(function (row, i) {
+      var d = row[2] - row[1];
+      var cls = i === rows.length - 1 ? ' class="total-row"' : (i === 1 ? ' class="sub"' : '');
+      var dt = Math.abs(d) < 0.5 ? '—' : (d > 0 ? '+' : '−') + W(Math.abs(d));
+      return '<tr' + cls + '><td>' + row[0] + '</td><td class="num">' + W(row[1]) + '</td><td class="num">' + W(row[2]) + '</td><td class="num">' + dt + '</td></tr>';
+    }).join('');
 
-    SHARE.text = '[더실속] 2027년 연봉 실수령액 비교기\n'
-      + '연봉 ' + won(inp.annual) + ' · 식대 ' + won(inp.meal) + ' · 부양 ' + inp.deps + '명\n'
-      + '2026년 월 ' + won(a26.net) + ' → 2027년 월 ' + won(a27.net) + ' (' + wonSign(diff) + ')\n'
-      + '4대보험 월 ' + won(a27.ins) + ' · 소득세 월 ' + won(a27.taxMonthly) + '\n'
-      + buildShareUrl();
+    /* 차트 */
+    UI.bars('splChartBars', [
+      { label: '2026년 월급 구성', total: a26.monthlyGross, segments: [
+        { value: a26.net, cls: 'net', name: '실수령' }, { value: a26.insurance, cls: 'ins', name: '4대보험' }, { value: a26.monthlyTax, cls: 'tax', name: '소득세' }] },
+      { label: '2027년 월급 구성', total: a27.monthlyGross, segments: [
+        { value: a27.net, cls: 'net', name: '실수령' }, { value: a27.insurance, cls: 'ins', name: '4대보험' }, { value: a27.monthlyTax, cls: 'tax', name: '소득세' }] },
+      { label: '4대보험 부담 비교', total: a27.insurance, cls: 'bad', segments: [
+        { value: a26.insurance, cls: 'ins2', name: '2026년' }, { value: Math.max(0, a27.insurance - a26.insurance), cls: 'tax', name: '인상분' }] }
+    ]);
+    UI.setText('splChartNote', '막대 전체가 월 세전급여입니다. 초록색이 실수령액, 회색이 4대보험, 주황색이 소득세입니다. 마지막 줄은 4대보험 부담만 견준 것입니다.');
 
-    renderChart(a26, a27);
-    renderNext(a26, a27, inp);
-  }
-
-  /* ───── 결과 복사 · 공유 링크 ───── */
-  var SHARE = { text: '' };
-
-  function shareBaseUrl() { return location.origin.replace(/\/$/, '') + location.pathname; }
-
-  function flash(btn, label) {
-    if (!btn) { return; }
-    if (!btn.getAttribute('data-label')) { btn.setAttribute('data-label', btn.textContent); }
-    btn.textContent = label;
-    if (btn.className.indexOf('done') < 0) { btn.className += ' done'; }
-    clearTimeout(btn.__timer);
-    btn.__timer = setTimeout(function () {
-      btn.textContent = btn.getAttribute('data-label');
-      btn.className = btn.className.replace(/\s*done/g, '');
-    }, 2000);
-  }
-
-  function copyText(text, btn, label) {
-    function ok() { flash(btn, label); }
-    function fallback() {
-      try {
-        var ta = document.createElement('textarea');
-        ta.value = text;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.top = '-1000px';
-        ta.style.left = '-1000px';
-        document.body.appendChild(ta);
-        ta.select();
-        ta.setSelectionRange(0, text.length);
-        var done = document.execCommand('copy');
-        document.body.removeChild(ta);
-        if (done) { ok(); } else { window.prompt('아래 내용을 복사하세요', text); }
-      } catch (e) {
-        window.prompt('아래 내용을 복사하세요', text);
-      }
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(ok, fallback);
-    } else {
-      fallback();
-    }
-  }
-
-  function showShareRow(url) {
-    var row = document.getElementById('splShareRow');
-    if (!row) { return; }
-    row.hidden = false;
-    row.innerHTML = '공유 링크: <a href="' + url.replace(/"/g, '&quot;') + '">' + url + '</a>';
-  }
-
-  function shareParams() {
-    var p = new URLSearchParams();
-    p.set('a', els.annual.value);
-    p.set('m', els.meal.value);
-    p.set('d', els.deps.value);
-    p.set('u', els.ui.value);
-    return p;
-  }
-
-  function buildShareUrl() {
-    var q = shareParams().toString();
-    return shareBaseUrl() + (q ? '?' + q : '');
-  }
-
-  function bindShare() {
-    var copyBtn = document.getElementById('splCopyResult');
-    var linkBtn = document.getElementById('splCopyLink');
-    if (copyBtn) { copyBtn.addEventListener('click', function () { copyText(SHARE.text, copyBtn, '✓ 복사됨'); }); }
-    if (linkBtn) {
-      linkBtn.addEventListener('click', function () {
-        var url = buildShareUrl();
-        showShareRow(url);
-        copyText(url, linkBtn, '✓ 링크 복사됨');
-        var q = shareParams().toString();
-        if (window.history && history.replaceState) {
-          try { history.replaceState(null, '', location.pathname + (q ? '?' + q : '')); } catch (e) {}
-        }
-      });
-    }
-  }
-
-  function applyQuery() {
-    var p = new URLSearchParams(location.search);
-    if (!p.toString()) { return; }
-    var map = [['a', els.annual], ['m', els.meal]];
-    for (var i = 0; i < map.length; i++) {
-      if (!p.has(map[i][0])) { continue; }
-      var n = Number(p.get(map[i][0]));
-      if (isFinite(n)) { map[i][1].value = n; }
-    }
-    if (p.has('d')) {
-      var d = Number(p.get('d'));
-      if (d >= 1 && d <= 5) { els.deps.value = String(d); }
-    }
-    if (p.has('u')) { els.ui.value = p.get('u') === '1' ? '1' : '0'; }
-  }
-
-  function barRow(label, total, segs, max, cls) {
-    var html = '<div class="spl-bar"><div class="spl-bar-top"><span>' + label + '</span><b class="' + (cls || '') + '">' + won(total) + '</b></div><div class="spl-bar-track">';
-    for (var i = 0; i < segs.length; i++) {
-      var w = max > 0 ? (segs[i].v / max) * 100 : 0;
-      if (w <= 0) { continue; }
-      html += '<div class="spl-bar-seg ' + segs[i].c + '" style="width:' + w.toFixed(2) + '%" title="' + segs[i].n + ' · ' + won(segs[i].v) + '"></div>';
-    }
-    return html + '</div></div>';
-  }
-
-  function renderChart(a26, a27) {
-    var max = Math.max(a26.monthlyGross, a27.monthlyGross, 1);
-    document.getElementById('splChartBars').innerHTML =
-      barRow('2026년 월급 구성', a26.monthlyGross, [
-        { c: 'net', v: a26.net, n: '실수령' },
-        { c: 'ins', v: a26.ins, n: '4대보험' },
-        { c: 'tax', v: a26.taxMonthly, n: '소득세' }
-      ], max) +
-      barRow('2027년 월급 구성', a27.monthlyGross, [
-        { c: 'net', v: a27.net, n: '실수령' },
-        { c: 'ins', v: a27.ins, n: '4대보험' },
-        { c: 'tax', v: a27.taxMonthly, n: '소득세' }
-      ], max) +
-      barRow('4대보험 부담만 비교 (2026년 → 2027년)', a27.ins, [
-        { c: 'ins2', v: a26.ins, n: '2026년 4대보험' },
-        { c: 'tax', v: Math.max(0, a27.ins - a26.ins), n: '인상분' }
-      ], Math.max(a27.ins, a26.ins), 'bad');
-
-    var note = document.getElementById('splChartNote');
-    note.innerHTML = '막대 전체가 월 세전급여입니다. 초록색이 손에 들어오는 실수령액, 회색이 4대보험, 주황색이 소득세·지방소득세입니다. '
-      + '마지막 줄에서 4대보험 부담만 따로 견주면 늘어난 폭이 보입니다.';
-  }
-
-  function setNext(tag, title, desc, tips, links) {
-    document.getElementById('splNextTag').textContent = tag;
-    document.getElementById('splNextTitle').textContent = title;
-    document.getElementById('splNextDesc').textContent = desc;
-    var html = '', i;
-    for (i = 0; i < tips.length; i++) { html += '<li>' + tips[i] + '</li>'; }
-    document.getElementById('splNextList').innerHTML = html;
-    var lh = '';
-    for (i = 0; i < links.length; i++) {
-      lh += '<a class="spl-next-link" href="' + links[i][1] + '">' + links[i][0] + ' →</a>';
-    }
-    document.getElementById('splNextLinks').innerHTML = lh;
-  }
-
-  function renderNext(a26, a27, inp) {
+    /* 다음 행동 */
     var links = [
       ['2027 월급명세서 변경 총정리', '/guides/2027-salary-insurance-changes'],
       ['교통비 환급 계산기', '/tools/kpass-transit-calculator'],
       ['연말정산 환급 계산기', '/tools/year-end-tax-calculator']
     ];
-    var insDiff = a27.ins - a26.ins;
     if (inp.annual > 0 && inp.annual < 26835600) {
-      setNext('최저임금 미달 가능', '2027년 최저임금 월 2,236,300원보다 낮습니다',
-        '주 40시간 근무 기준 월 환산액은 2,236,300원입니다. 주휴수당을 포함해도 이보다 낮다면 최저임금법 위반에 해당할 수 있습니다.',
-        ['급여명세서의 기본급·주휴수당·수당 항목을 합산해 월 2,236,300원과 비교하세요.',
-         '최저임금에는 식대·교통비 같은 복리후생 중 일부가 포함될 수 있어, 항목별로 확인해야 정확합니다.'],
-        links);
-      return;
+      UI.next({ slot: 'minimum-wage', tag: '최저임금 미달 가능', title: '2027년 최저임금 월 2,236,300원보다 낮습니다',
+        desc: '주 40시간 기준 월 환산액입니다. 주휴수당을 포함해도 이보다 낮다면 최저임금법 위반일 수 있습니다.',
+        tips: ['급여명세서의 기본급·주휴수당·수당을 합산해 월 2,236,300원과 비교하세요.', '최저임금 산입 범위에 식대·교통비가 일부 포함될 수 있어 항목별 확인이 필요합니다.'], links: links });
+    } else if (inp.annual > 0) {
+      UI.next({ slot: 'salary-2027', tag: '4대보험 월 ' + (a27.insurance - a26.insurance >= 0 ? '+' : '−') + W(Math.abs(a27.insurance - a26.insurance)),
+        title: '2027년에는 4대보험만 월 ' + W(Math.abs(a27.insurance - a26.insurance)) + ' 늘어납니다',
+        desc: '세전 인상분에서 가장 먼저 빠지는 항목입니다. 연봉 협상에서는 이 금액을 뺀 실수령 증가액으로 판단하세요.',
+        tips: ['2027년 1월 급여명세서에서 국민연금액이 늘었는지 먼저 확인하세요.', '건강보험은 동결이지만 장기요양은 건강보험료에 비례해 함께 늘어납니다.'], links: links });
+    } else {
+      UI.next({ slot: 'salary-input', tag: '입력 대기', title: '연봉을 입력하면 2026·2027년 실수령액을 나란히 보여줍니다',
+        desc: '비과세 식대와 부양가족 수를 함께 넣으면 실제 급여명세서에 가까워집니다.',
+        tips: ['식대 비과세 한도는 월 20만 원입니다.', '부양가족 수에는 본인을 포함합니다.'], links: links });
     }
-    setNext('4대보험 월 ' + wonSign(insDiff),
-      '2027년에는 4대보험만 월 ' + won(Math.abs(insDiff)) + ' 늘어납니다 — 세전 인상분에서 먼저 빠집니다',
-      '국민연금 ' + wonSign(a27.pen - a26.pen) + ', 장기요양 ' + wonSign(a27.lt - a26.lt) + (inp.uiOn ? ', 고용보험 ' + wonSign(a27.ui - a26.ui) : '') + '입니다. 연봉 협상에서는 이 금액을 뺀 실수령 증가액으로 판단하세요.',
-      ['2027년 1월 급여명세서에서 국민연금액이 늘었는지 먼저 확인하세요.',
-       '건강보험은 동결이지만 장기요양은 건강보험료에 비례해 함께 늘어납니다.'],
-      links);
+
+    UI.renderSources('splSourceList', a27.sources, TS.policy.meta);
+    UI.renderNotes('splCalcNotes', a27.notes);
+    window.__splShareText = '[더실속] 2027년 연봉 실수령액 비교\n'
+      + '연봉 ' + W(inp.annual) + ' · 식대 ' + W(inp.meal) + ' · 부양 ' + inp.dependents + '명\n'
+      + '2026년 월 ' + W(a26.net) + ' → 2027년 월 ' + W(a27.net) + ' (' + (diff >= 0 ? '+' : '−') + W(Math.abs(diff)) + ')\n'
+      + '4대보험 월 ' + W(a27.insurance) + ' · 소득세 월 ' + W(a27.monthlyTax) + '\n'
+      + location.origin + '/tools/salary-2027-calculator';
   }
 
-  /* 프리셋 */
   var PRESETS = {
-    a: { a: 26835600, m: 0, d: 1, u: 0 },
-    b: { a: 40000000, m: 200000, d: 1, u: 0 },
-    c: { a: 60000000, m: 200000, d: 2, u: 0 }
+    a: { a: 26835600, m: 0, d: 1, u: '0', car: 0, k: 0 },
+    b: { a: 40000000, m: 200000, d: 1, u: '0', car: 0, k: 0 },
+    c: { a: 60000000, m: 200000, d: 2, u: '1', car: 200000, k: 1 }
   };
-
   var quickBox = document.getElementById('splQuickPresets');
   function clearQuick() {
     if (!quickBox) { return; }
-    var b = quickBox.getElementsByTagName('button');
-    for (var i = 0; i < b.length; i++) { b[i].className = 'spl-chip'; }
+    Array.prototype.forEach.call(quickBox.getElementsByTagName('button'), function (b) { b.className = 'spl-chip'; });
   }
   if (quickBox) {
     quickBox.addEventListener('click', function (e) {
-      var el = e.target;
-      while (el && el !== quickBox && el.tagName !== 'BUTTON') { el = el.parentNode; }
-      if (!el || el.tagName !== 'BUTTON') { return; }
-      var v = PRESETS[el.getAttribute('data-p')];
+      var node = e.target;
+      while (node && node !== quickBox && node.tagName !== 'BUTTON') { node = node.parentNode; }
+      if (!node || node.tagName !== 'BUTTON') { return; }
+      var v = PRESETS[node.getAttribute('data-p')];
       if (!v) { return; }
-      clearQuick();
-      el.className = 'spl-chip active';
-      els.annual.value = v.a;
-      els.meal.value = v.m;
-      els.deps.value = String(v.d);
-      els.ui.value = String(v.u);
-      syncChips();
+      clearQuick(); node.className = 'spl-chip active';
+      el.annual.value = TS.utils.formatNum(v.a);
+      el.meal.value = v.m ? TS.utils.formatNum(v.m) : '';
+      el.deps.value = String(v.d);
+      el.ui.value = v.u;
+      if (el.car) { el.car.value = v.car ? TS.utils.formatNum(v.car) : ''; }
+      if (el.kids) { el.kids.value = String(v.k); }
       update();
     });
   }
-
   function syncChips() {
-    function mark(boxId, attr, value) {
-      var box = document.getElementById(boxId);
+    [['splAnnualPresets', 'data-a', el.annual], ['splMealPresets', 'data-m', el.meal]].forEach(function (row) {
+      var box = document.getElementById(row[0]);
       if (!box) { return; }
-      var b = box.getElementsByTagName('button');
-      for (var i = 0; i < b.length; i++) {
-        b[i].className = Number(b[i].getAttribute(attr)) === Number(value) ? 'spl-chip active' : 'spl-chip';
-      }
-    }
-    mark('splAnnualPresets', 'data-a', els.annual.value);
-    mark('splMealPresets', 'data-m', els.meal.value);
+      Array.prototype.forEach.call(box.getElementsByTagName('button'), function (b) {
+        b.className = TS.utils.num(b.getAttribute(row[1])) === TS.utils.num(row[2].value) ? 'spl-chip active' : 'spl-chip';
+      });
+    });
   }
-
-  document.getElementById('splAnnualPresets').addEventListener('click', function (ev) {
-    var el = ev.target;
-    if (!el || el.tagName !== 'BUTTON') { return; }
-    els.annual.value = el.getAttribute('data-a');
-    clearQuick(); syncChips(); update();
+  ['splAnnualPresets', 'splMealPresets'].forEach(function (id) {
+    var box = document.getElementById(id);
+    if (!box) { return; }
+    box.addEventListener('click', function (ev) {
+      var b = ev.target;
+      if (!b || b.tagName !== 'BUTTON') { return; }
+      var attr = b.getAttribute('data-a') != null ? 'data-a' : 'data-m';
+      (attr === 'data-a' ? el.annual : el.meal).value = TS.utils.formatNum(b.getAttribute(attr));
+      clearQuick(); syncChips(); update();
+    });
   });
-  document.getElementById('splMealPresets').addEventListener('click', function (ev) {
-    var el = ev.target;
-    if (!el || el.tagName !== 'BUTTON') { return; }
-    els.meal.value = el.getAttribute('data-m');
-    clearQuick(); syncChips(); update();
+  [el.annual, el.meal, el.car].forEach(function (node) {
+    if (!node) { return; }
+    node.addEventListener('input', function () { clearQuick(); syncChips(); update(); });
   });
+  el.deps.addEventListener('change', function () { clearQuick(); update(); });
+  el.ui.addEventListener('change', function () { clearQuick(); update(); });
+  if (el.kids) { el.kids.addEventListener('change', function () { clearQuick(); update(); }); }
 
-  var inputs = [els.annual, els.meal];
-  for (var i = 0; i < inputs.length; i++) {
-    inputs[i].addEventListener('input', function () { clearQuick(); syncChips(); update(); });
-  }
-  els.deps.addEventListener('change', function () { clearQuick(); update(); });
-  els.ui.addEventListener('change', function () { clearQuick(); update(); });
-
-  bindShare();
-  applyQuery();
-  syncChips();
-  update();
+  UI.bindShare(function () { return window.__splShareText; }, function () { return { y: '2027' }; }, '연봉·급여 정보는 링크에 담지 않습니다.');
+  syncChips(); update();
 })();
 </script>
 
