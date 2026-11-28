@@ -4,7 +4,7 @@
 
 ## V1.2.1 — 2026-11-29 (V1.2 최종 정합성 마무리 · Preview 배포 / 운영 미배포)
 
-브랜치: `v1.2-dev`(`e6b5938`) · Preview: `v1-2-preview.thesilsok.pages.dev`(`noindex, nofollow` 주입, 최종 배포 `968ae7ef` · 검증용 선행 배포 `821748aa`) · 운영 `thesilsok.com` 무변경
+브랜치: `v1.2-dev`(`e6b5938`) · Preview: `v1-2-preview.thesilsok.pages.dev`(`noindex, nofollow` 주입, 최종 배포 `96a00717` · 선행 배포 `821748aa`·`968ae7ef`) · 운영 `thesilsok.com` 무변경
 Preview 빌드: `node tests/build-preview.mjs` → 새 HTML 29경로 전부 noindex + `robots.txt` 전체 차단(저장소 원본에는 noindex 없음)
 테스트: Golden 224/224 · jsdom 시나리오 47/47 · UI 정합성 157/157
 
@@ -39,8 +39,8 @@ Preview 빌드: `node tests/build-preview.mjs` → 새 HTML 29경로 전부 noin
 - 실행: `node tests/golden.test.mjs` · `node tests/dom.test.mjs` · `node tests/ui-consistency.test.mjs`
 
 ### 변경 파일
-- 수정: `tools/*.html` 8종, `assets/calc-ui.js`·`calc-ui.css`·`calc-engine.js`(출처 항목에 시행일 전달), `guides/*.html` 5편(연봉·프리랜서 2편·홈택스·알뜰폰 2편·연말정산 체크리스트), `index.html`·`about.html`·`404.html`, `CALCULATION_SPEC.md`
-- 신규: `tests/ui-consistency.test.mjs`, `tests/dom.test.mjs`
+- 수정: `tools/*.html` 8종, `assets/calc-ui.js`·`calc-ui.css`·`calc-engine.js`(출처 항목에 시행일 전달), `guides/*.html` 6편(2027 연봉·프리랜서 5월 환급·홈택스 단순경비율·알뜰폰 2편·연말정산 체크리스트), `index.html`·`about.html`·`404.html`, `CALCULATION_SPEC.md`
+- 신규: `tests/ui-consistency.test.mjs`, `tests/dom.test.mjs`, `tests/build-preview.mjs`(noindex 주입 Preview 빌드)
 
 ## V1.2 — 2026-11-28 (Preview만 배포 / 운영 미배포)
 
