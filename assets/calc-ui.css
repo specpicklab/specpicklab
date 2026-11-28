@@ -162,3 +162,12 @@ button:focus-visible {
   #splSticky .spl-sticky-go:active { background: #087F60; }
   #splSticky .spl-sticky-k { color: #B7E8D4; }
 }
+
+/* ── 결과 지표 숫자 줄바꿈 방지 (좁은 4열에서 '원'이 떨어지지 않게) ── */
+@media (min-width: 1024px) {
+  .spl-metrics .spl-metric-v { white-space: nowrap; font-size: 15.5px; letter-spacing: -0.02em; }
+  .spl-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) and (max-width: 1180px) {
+  .spl-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
