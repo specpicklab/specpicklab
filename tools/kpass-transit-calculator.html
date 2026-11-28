@@ -833,9 +833,10 @@
         links);
       return;
     }
+    var be = r.type.rate < 1 ? r.base[0] / (1 - r.type.rate) : 0;
     setNext('정률형 우세',
       '지금 교통비에서는 정률형이 ' + won(r.rateRefund - r.flatRefund) + ' 더 유리합니다',
-      '정액형 기준금액(' + won(r.base[0]) + ')까지 ' + won(Math.max(0, r.base[0] - inp.spend)) + ' 남았습니다. 이 선을 넘으면 정액형으로 역전됩니다.',
+      '손익분기 교통비는 월 ' + won(be) + '입니다. 여기까지 ' + won(Math.max(0, be - inp.spend)) + ' 남았고, 이 선을 넘으면 정액형으로 역전됩니다.',
       ['교통비가 적을수록 정률형이 유리합니다. 억지로 채우기보다 실제 이용 패턴대로 두는 편이 낫습니다.',
        '2027년 소득공제가 폐지되면 연 ' + won(r.taxLoss) + '만큼 세금 부담이 늘어납니다.'],
       links);
