@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://thesilsok.pages.dev/sitemap.xml
+Sitemap: https://thesilsok.com/sitemap.xml
