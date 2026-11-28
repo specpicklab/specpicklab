@@ -414,7 +414,7 @@
 
 
     <div class="spl-chart" id="splChart">
-      <div class="spl-chart-head">📊 24개월 총유지비 비교<em>입력값을 바꾸면 바로 반영됩니다</em></div>
+      <div class="spl-chart-head">📊 24개월 총지출 비교<em>입력값을 바꾸면 바로 반영됩니다</em></div>
       <div class="spl-legend">
         <span><i style="background:#0A6B51"></i>더 유리한 쪽</span>
         <span><i style="background:#CBD8D2"></i>더 비싼 쪽</span></div>
@@ -433,16 +433,16 @@
     </div>
 
     <div class="spl-sub-title">24개월 지출 구성</div>
-    <table class="spl-table" id="splBreakdown">
+    <div class="spl-tscroll"><table class="spl-table" id="splBreakdown">
       <thead><tr><th>항목</th><th class="num">자급제 + 알뜰폰</th><th class="num">통신사 약정</th><th class="num">차액</th></tr></thead>
       <tbody></tbody>
-    </table>
+    </table></div>
 
     <div class="spl-sub-title">누적 지출 비교 — 언제 뒤집히나</div>
-    <table class="spl-table" id="splCumulative">
+    <div class="spl-tscroll"><table class="spl-table" id="splCumulative">
       <thead><tr><th>사용 기간</th><th class="num">자급제 + 알뜰폰</th><th class="num">통신사 약정</th><th class="num">누적 차액</th></tr></thead>
       <tbody></tbody>
-    </table>
+    </table></div>
     <p class="spl-foot">2026년 11월 기준 통신 3사·알뜰폰 일반 요금 구조로 계산한 참고용 추정액입니다. 요금제는 부가세가 포함된 청구 금액을 그대로 반영해 별도 부가세를 더하지 않았습니다. 요금제 프로모션, 카드 제휴 할인, 위약금, 유심비(알뜰폰 3,000~8,800원), 개통비는 넣지 않았습니다. 단말기 할부는 연 5.9% 원리금균등 24개월로 가정했고, 실제 금리는 카드사·판매처마다 다릅니다. 정확한 조건은 판매처와 통신사 약정서에서 확인하세요.</p>
   </section>
 
@@ -809,12 +809,12 @@
       ['단말기 구매액', self.device, carrier.device],
       ['할부 이자(연 5.9%)', self.interest, carrier.interest],
       ['24개월 요금 합계', self.plan, carrier.plan],
-      ['24개월 총유지비', self.total, carrier.total],
+      ['24개월 총지출 비교', self.total, carrier.total],
       ['월평균 지출', Math.round(self.total / MONTHS), Math.round(carrier.total / MONTHS)]
     ];
     var html = '';
     for (var i = 0; i < rows.length; i++) {
-      var isTotal = rows[i][0] === '24개월 총유지비';
+      var isTotal = rows[i][0] === '24개월 총지출 비교';
       var d = rows[i][2] - rows[i][1];
       var bestSelf = d > 0;
       html += '<tr' + (isTotal ? ' class="total-row"' : '') + '><td>' + rows[i][0] + '</td>'
@@ -1020,7 +1020,7 @@
     }
   }
 
-  var PAGE_TITLE = '자급제폰 + 알뜰폰 vs 통신사 약정 24개월 총유지비 비교기';
+  var PAGE_TITLE = '자급제폰 + 알뜰폰 vs 통신사 약정 24개월 총지출 비교';
 
   function shareParams() {
     var p = new URLSearchParams();
@@ -1074,8 +1074,8 @@
     var max = Math.max(st.self.total, st.carrier.total, 1);
     var selfWin = st.diff > 0, carrierWin = st.diff < 0;
     document.getElementById('splChartBars').innerHTML =
-      barRow('자급제 + 알뜰폰 (24개월)', st.self.total, [{ c: selfWin ? 'win' : 'lose', v: st.self.total, n: '자급제+알뜰폰 총유지비' }], max, selfWin ? 'good' : '') +
-      barRow('통신사 약정 (24개월)', st.carrier.total, [{ c: carrierWin ? 'win' : 'lose', v: st.carrier.total, n: '통신사 약정 총유지비' }], max, carrierWin ? 'good' : '');
+      barRow('자급제 + 알뜰폰 (24개월)', st.self.total, [{ c: selfWin ? 'win' : 'lose', v: st.self.total, n: '자급제+알뜰폰 총지출' }], max, selfWin ? 'good' : '') +
+      barRow('통신사 약정 (24개월)', st.carrier.total, [{ c: carrierWin ? 'win' : 'lose', v: st.carrier.total, n: '통신사 약정 총지출' }], max, carrierWin ? 'good' : '');
     var note = document.getElementById('splChartNote');
     if (st.diff === 0) {
       note.textContent = '두 방법의 24개월 총비용이 같습니다. 초기 부담이 적은 쪽을 고르면 됩니다.';
@@ -1130,7 +1130,7 @@
 /* ───── 결과 이미지 카드 저장 — 순수 canvas(PNG), 외부 라이브러리·CDN 없음 ───── */
 (function () {
   var SLUG = "mvno-phone-tco";
-  var TOOL = "알뜰폰 24개월 총유지비";
+  var TOOL = "알뜰폰 24개월 총지출 비교";
   var FONT = '"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Nanum Gothic",sans-serif';
   var NAVY = "#142E28", NAVY2 = "#1F3B33", EMERALD = "#087F60", EMERALD_DEEP = "#0A6B51";
   var EMERALD_DARK = "#0A5B45", MINT = "#F1FAF6", MINT_LINE = "#CBE9DC";

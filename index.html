@@ -112,6 +112,11 @@
 
   @media (min-width: 720px) {
     .benefit-list { grid-template-columns: 1fr 1fr; }
+    .hero-card { padding: 44px 42px 32px; }
+    .hero-card h1 { font-size: 44px; }
+    .hero-sub { font-size: 16.5px; }
+    .hero-cta { max-width: 460px; min-height: 58px; font-size: 17px; }
+    .hero-note { max-width: 460px; }
   }
   @media (max-width: 860px) {
     .calc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -297,7 +302,7 @@
     <h2 class="sec-title">실속 가이드 13편</h2>
     <p class="sec-desc">계산기와 함께 보면 좋은 실전 가이드입니다. 주제를 누르면 글 목록이 열립니다.</p>
     <div class="guide-acc">
-      <details>
+      <details open>
         <summary>통신 · 고정비 <span class="cnt">2편</span><span class="caret" aria-hidden="true">⌄</span></summary>
         <div class="guide-items">
           <a class="guide-item" href="/guides/mvno-switching-checklist">

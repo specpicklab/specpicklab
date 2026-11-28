@@ -79,6 +79,7 @@ header.site-header {
   align-items: center;
   gap: 8px;
   min-width: 0;
+  flex: 0 0 auto;
   text-decoration: none;
   color: var(--dark) !important;
   font-size: 19px;
@@ -102,10 +103,13 @@ header.site-header {
   flex-direction: row !important;
   flex-wrap: nowrap !important;
   align-items: center;
+  justify-content: flex-end;
   gap: 2px;
   min-width: 0;
-  margin: 0;
-  padding: 0;
+  width: auto !important;
+  flex: 0 0 auto !important;
+  margin: 0 0 0 auto;
+  padding: 0 !important;
   overflow: visible !important;
   background: transparent;
 }
@@ -198,8 +202,16 @@ footer.site-foot {
 .cta p { color: var(--ink-2) !important; }
 
 /* ==========================================================================
-   계산기 결과 아래 '포함·제외 항목' 박스
+   계산기 결과 표 · 포함·제외 항목 박스
    ========================================================================== */
+/* ── 계산기 결과 표: 좁은 화면에서 가로 스크롤 ── */
+.spl-tscroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 4px 0 10px; }
+@media (max-width: 640px) {
+  .spl-tscroll > table { min-width: 500px; }
+  .spl-tscroll::-webkit-scrollbar { height: 6px; }
+  .spl-tscroll::-webkit-scrollbar-thumb { background: var(--mint-line); border-radius: 6px; }
+}
+
 .spl-scope {
   margin: 14px 0 4px;
   border: 1px solid var(--line);
@@ -229,6 +241,8 @@ footer.site-foot {
 .spl-scope-col ul { margin: 0; padding-left: 16px; }
 .spl-scope-col li { font-size: 12.4px; line-height: 1.65; color: #374151; }
 
+#splSticky .spl-sticky-go { background: #0FBF8F !important; color: #062A22 !important; }
+
 /* ==========================================================================
    모바일 — 헤더 1줄 유지 · 44px 터치 타겟
    ========================================================================== */
@@ -240,7 +254,7 @@ footer.site-foot {
     align-items: center !important;
     gap: 8px;
   }
-  .site-header .nav-links { gap: 0; overflow: visible !important; padding: 0 !important; }
+  .site-header .nav-links { gap: 0; overflow: visible !important; padding: 0 !important; width: auto !important; flex: 0 0 auto !important; margin-left: auto; }
   .site-header .nav-links a {
     min-height: 44px;
     height: 44px;
