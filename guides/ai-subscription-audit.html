@@ -6,8 +6,8 @@
 <title>AI 유료 구독 정리 기준 — ChatGPT·Claude·Gemini·Cursor 중복 없이 남기는 법 | 더실속 (TheSilsok)</title>
 <meta name="description" content="월 20달러대 AI 구독 4종의 요금과 역할을 비교하고, 겹치는 기능 찾기부터 해지·유지 판단, 무료 티어 조합까지 3단계 감사 절차로 정리했습니다.">
 <link rel="canonical" href="https://thesilsok.com/guides/ai-subscription-audit">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F172A'/%3E%3Cpath d='M8 17l5 5 11-12' fill='none' stroke='%2310B981' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<meta name="theme-color" content="#0F172A">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="theme-color" content="#087F60">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="더실속 (TheSilsok)">
 <meta property="og:locale" content="ko_KR">
@@ -25,7 +25,7 @@
 <meta name="twitter:image" content="https://thesilsok.com/og-image.png">
 <meta name="twitter:image:alt" content="더실속 TheSilsok — 결제 전 10초, 손익 따져보는 생활 계산기">
 <style>
-  :root { --navy: #0F172A; --navy-2: #1E293B; --emerald: #10B981; --emerald-deep: #059669; --emerald-dark: #065F46; --mint-50: #ECFDF5; --mint-100: #D1FAE5; --mint-200: #A7F3D0; --bg: #F8FAFC; --card: #FFFFFF; --text: #0F172A; --muted: #475569; --border: #E2E8F0; }
+  :root { --navy: #142E28; --navy-2: #1F3B33; --emerald: #087F60; --emerald-deep: #0A6B51; --emerald-dark: #0A5B45; --mint-50: #F1FAF6; --mint-100: #E7F5EE; --mint-200: #CBE9DC; --bg: #F7F8FA; --card: #FFFFFF; --text: #142E28; --muted: #4B5563; --border: #E5EAE7; }
   * { box-sizing: border-box; }
   body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; -webkit-text-size-adjust: 100%; }
   header { background: var(--navy); border-bottom: 1px solid var(--navy-2); position: sticky; top: 0; z-index: 20; }
@@ -35,23 +35,23 @@
   .brand-mark::after { content: "\20A9"; position: absolute; right: -5px; bottom: -6px; width: 15px; height: 15px; border-radius: 50%; background: var(--navy); color: var(--emerald); border: 1px solid var(--emerald); font-size: 8.5px; line-height: 13px; text-align: center; font-weight: 800; }
   .brand-en { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: var(--emerald); margin-left: 4px; vertical-align: 3px; }
   .nav-links { display: flex; flex-wrap: wrap; gap: 4px 16px; }
-  .nav-links a { color: #CBD5E1; text-decoration: none; font-size: 14px; font-weight: 600; }
+  .nav-links a { color: #CBD8D2; text-decoration: none; font-size: 14px; font-weight: 600; }
   .nav-links a:hover { color: var(--emerald); }
   .wrap { max-width: 820px; margin: 0 auto; padding: 26px 20px 64px; }
-  .crumbs { font-size: 12.5px; color: #64748B; margin: 0 0 14px; }
+  .crumbs { font-size: 12.5px; color: #6B7280; margin: 0 0 14px; }
   .crumbs a { color: var(--emerald-deep); text-decoration: none; font-weight: 700; }
-  .crumbs span { margin: 0 6px; color: #CBD5E1; }
+  .crumbs span { margin: 0 6px; color: #CBD8D2; }
   .meta { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--muted); margin: 0 0 12px; }
   .tag { display: inline-block; font-size: 12px; font-weight: 700; color: var(--emerald-dark); background: var(--mint-100); padding: 3px 9px; border-radius: 999px; }
   h1 { font-size: 29px; line-height: 1.36; letter-spacing: -0.02em; margin: 4px 0 14px; }
-  .lead { font-size: 16px; line-height: 1.72; color: #334155; margin: 0 0 22px; padding: 2px 0 2px 14px; border-left: 3px solid var(--emerald); }
+  .lead { font-size: 16px; line-height: 1.72; color: #374151; margin: 0 0 22px; padding: 2px 0 2px 14px; border-left: 3px solid var(--emerald); }
   .toc { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin: 0 0 24px; }
   .toc strong { display: block; font-size: 13px; color: var(--emerald-dark); margin-bottom: 8px; letter-spacing: 0.01em; }
   .toc ol { margin: 0; padding-left: 20px; font-size: 14px; }
   .toc li { margin-bottom: 4px; }
   .toc a { color: var(--navy-2); text-decoration: none; font-weight: 600; }
   .toc a:hover { color: var(--emerald-deep); text-decoration: underline; }
-  article.guide { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 28px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04); }
+  article.guide { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 28px; box-shadow: 0 8px 24px rgba(20, 46, 40, 0.04); }
   article.guide h2 { font-size: 20px; line-height: 1.4; margin: 32px 0 10px; padding-top: 4px; }
   article.guide h2:first-of-type { margin-top: 4px; }
   article.guide h3 { font-size: 16px; line-height: 1.45; margin: 20px 0 8px; color: var(--navy); }
@@ -67,16 +67,16 @@
   .g-table th, .g-table td { border: 1px solid #E5E7EB; padding: 8px 10px; text-align: left; line-height: 1.55; vertical-align: top; }
   .g-table th { background: #F9FAFB; color: #4B5563; font-weight: 700; white-space: nowrap; }
   .g-table td.num, .g-table th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .g-table tr.hl td { background: #F0FDF4; font-weight: 700; }
+  .g-table tr.hl td { background: #F2FAF6; font-weight: 700; }
   .tip { background: var(--mint-50); border: 1px solid var(--mint-200); border-left: 4px solid var(--emerald); border-radius: 10px; padding: 13px 16px; margin: 16px 0; font-size: 13.8px; line-height: 1.65; }
   .tip strong { color: var(--emerald-dark); }
   .warn { background: #FFFBEB; border: 1px solid #FDE68A; border-left: 4px solid #F59E0B; border-radius: 10px; padding: 13px 16px; margin: 16px 0; font-size: 13.8px; line-height: 1.65; color: #78350F; }
   .cta { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); color: #FFFFFF; border-radius: 16px; padding: 22px 24px; margin: 26px 0; }
   .cta h2, .cta h3 { color: #FFFFFF; margin: 0 0 8px; font-size: 18px; }
-  .cta p { color: #CBD5E1; margin: 0 0 14px; font-size: 13.8px; }
+  .cta p { color: #CBD8D2; margin: 0 0 14px; font-size: 13.8px; }
   .btn { display: inline-block; padding: 11px 16px; border-radius: 10px; background: var(--emerald-deep); color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 14px; border: 1px solid transparent; transition: background .15s; }
   .btn:hover { background: var(--emerald); }
-  .note { font-size: 12.5px; color: #6B7280; background: #F8FAFC; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-top: 22px; line-height: 1.65; }
+  .note { font-size: 12.5px; color: #6B7280; background: #F7F8FA; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-top: 22px; line-height: 1.65; }
   .faq p { margin: 0 0 12px; }
   .faq p strong { display: block; margin-bottom: 2px; }
   .related { margin: 28px 0 0; }
@@ -91,7 +91,7 @@
   .foot-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
   .foot-links a { color: var(--navy-2); text-decoration: none; margin-left: 14px; font-weight: 600; }
   .foot-links a:hover { color: var(--emerald-deep); }
-  .foot-note { max-width: 960px; margin: 12px auto 0; font-size: 12.5px; color: #64748B; line-height: 1.65; }
+  .foot-note { max-width: 960px; margin: 12px auto 0; font-size: 12.5px; color: #6B7280; line-height: 1.65; }
   @media (max-width: 560px) {
     h1 { font-size: 23px; }
     article.guide { padding: 20px 16px; }
@@ -117,18 +117,18 @@
     .nav .brand { min-height: 44px; font-size: 20px; }
     header .nav > div:not(.nav-links) { display: flex; flex-wrap: wrap; gap: 8px; }
     header .nav > div:not(.nav-links) a { display: inline-flex; align-items: center; min-height: 44px; margin: 0;
-      padding: 0 13px; border-radius: 999px; border: 1px solid #1E293B; background: #0B1220; color: #E2E8F0; font-size: 13px; }
+      padding: 0 13px; border-radius: 999px; border: 1px solid #1F3B33; background: #0F2E27; color: #E5EAE7; font-size: 13px; }
     .nav-links { display: flex; flex-wrap: nowrap; gap: 8px; overflow-x: auto; overflow-y: hidden;
       width: 100%; max-width: 100%; min-width: 0; flex-shrink: 1;
       margin: 0; padding: 2px 0 8px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
       scroll-snap-type: x proximity; scroll-padding-left: 0; }
     .nav-links::-webkit-scrollbar { display: none; height: 0; }
     .nav-links a { flex: 0 0 auto; flex-shrink: 0; margin: 0; min-height: 44px; display: inline-flex; align-items: center;
-      padding: 0 14px; border-radius: 999px; border: 1px solid #1E293B; background: #0B1220;
-      color: #E2E8F0; font-size: 13px; line-height: 1.2; white-space: nowrap; scroll-snap-align: start;
+      padding: 0 14px; border-radius: 999px; border: 1px solid #1F3B33; background: #0F2E27;
+      color: #E5EAE7; font-size: 13px; line-height: 1.2; white-space: nowrap; scroll-snap-align: start;
       -webkit-tap-highlight-color: transparent; }
-    .nav-links a:active { background: #10B981; border-color: #10B981; color: #0F172A; }
-    .nav-links a[aria-current="page"] { background: #10B981; border-color: #10B981; color: #0F172A; font-weight: 800; }
+    .nav-links a:active { background: #087F60; border-color: #087F60; color: #142E28; }
+    .nav-links a[aria-current="page"] { background: #087F60; border-color: #087F60; color: #142E28; font-weight: 800; }
     footer .nav { flex-direction: column; align-items: flex-start; gap: 2px; }
     footer .nav > div { display: flex; flex-wrap: wrap; gap: 0 4px; }
     footer .nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px 0 0; }
@@ -151,41 +151,40 @@
   .spl-quickrow { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
   .spl-quickrow .spl-chip { min-height: 44px; display: inline-flex; align-items: center; padding: 0 13px;
     font-variant-numeric: tabular-nums; }
-  .spl-quickrow .spl-chip.reset { border-color: #E2E8F0; background: #F8FAFC; color: #475569; }
-  .spl-quickrow .spl-chip:active { background: #D1FAE5; border-color: #10B981; }
+  .spl-quickrow .spl-chip.reset { border-color: #E5EAE7; background: #F7F8FA; color: #4B5563; }
+  .spl-quickrow .spl-chip:active { background: #E7F5EE; border-color: #087F60; }
   /* ── 하단 고정 실시간 요약 바 ── */
   #splSticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: none; }
   @media (max-width: 768px) {
     #splSticky { display: flex; align-items: center; gap: 10px;
       padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
-      background: rgba(15, 23, 42, 0.97); color: #FFFFFF; border-top: 1px solid #1E293B;
-      box-shadow: 0 -10px 26px rgba(15, 23, 42, 0.28);
+      background: rgba(20, 46, 40, 0.97); color: #FFFFFF; border-top: 1px solid #1F3B33;
+      box-shadow: 0 -10px 26px rgba(20, 46, 40, 0.28);
       transform: translateY(115%); opacity: 0; pointer-events: none;
       transition: transform .22s ease, opacity .22s ease; }
     #splSticky.show { transform: translateY(0); opacity: 1; pointer-events: auto; }
   }
   #splSticky .spl-sticky-txt { min-width: 0; flex: 1 1 auto; line-height: 1.22; }
-  #splSticky .spl-sticky-k { display: block; font-size: 11px; font-weight: 800; color: #6EE7B7; letter-spacing: .01em; }
+  #splSticky .spl-sticky-k { display: block; font-size: 11px; font-weight: 800; color: #6FD3B4; letter-spacing: .01em; }
   #splSticky .spl-sticky-v { display: block; font-size: 17px; font-weight: 800; color: #FFFFFF;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #splSticky .spl-sticky-go { flex: 0 0 auto; min-height: 44px; display: inline-flex; align-items: center;
-    padding: 0 15px; border: 0; border-radius: 10px; background: #10B981; color: #0F172A;
+    padding: 0 15px; border: 0; border-radius: 10px; background: #087F60; color: #142E28;
     font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
-  #splSticky .spl-sticky-go:active { background: #34D399; }
+  #splSticky .spl-sticky-go:active { background: #12A67E; }
 </style>
 <!-- spl-ux:2026-11-28 -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-<header>
-  <nav class="nav">
-    <a class="brand" href="/" aria-label="더실속(TheSilsok) 홈"><span class="brand-mark" aria-hidden="true">✓</span><span>더실속<span class="brand-en">TheSilsok</span></span></a>
+<header class="site-header">
+  <nav class="nav" aria-label="주요 메뉴">
+    <a class="brand" href="/" aria-label="더실속(TheSilsok) 홈"><svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="tsgH" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0EA37C"/><stop offset="1" stop-color="#065F49"/></linearGradient></defs><rect width="64" height="64" rx="17" fill="url(#tsgH)"/><path d="M17.5 33.5 L27 43 L46.5 21.5" fill="none" stroke="#FFFFFF" stroke-width="6.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46.5" cy="17.5" r="4.4" fill="#CDEEDF"/></svg><span class="brand-name">더실속</span></a>
     <div class="nav-links">
-      <a href="/guides/mvno-switching-checklist">알뜰폰</a>
-      <a href="/guides/electricity-saving-cashback">전기요금</a>
-      <a href="/guides/ai-subscription-audit">AI 구독</a>
-      <a href="/guides/freelancer-may-tax-refund">프리랜서 세금</a>
-      <a href="/guides/year-end-tax-refund-checklist">연말정산</a>
-      <a href="/guides/overseas-shopping-duty-free">해외직구</a>
+      <a href="/#calculators">계산기</a>
+      <a href="/#guides">가이드</a>
       <a href="/glossary">용어사전</a>
       <a href="/about">소개</a>
     </div>
@@ -249,7 +248,7 @@
   <div class="cta">
     <h3>내 시급으로 계산한 AI 구독 손익분기</h3>
     <p>주당 절약 시간과 시급을 넣으면 월 구독료를 뽑는 데 며칠이 걸리는지, 어느 플랜이 본전인지 바로 나옵니다.</p>
-    <a class="btn" href="/tools/ai-roi-calculator">AI ROI 계산기 열기</a>
+    <a class="btn" href="/tools/ai-roi-calculator">AI 구독 본전 계산기 열기</a>
   </div>
 
   <h2 id="g3-audit">3. 3단계 감사 절차</h2>
@@ -384,17 +383,52 @@
 </script>
 </main>
 
-<footer>
-  <div class="foot-inner">
-    <span><strong>더실속 (TheSilsok)</strong> · © 2026 더실속. All rights reserved.</span>
-    <div class="foot-links">
-      <a href="/about">사이트 소개</a>
-      <a href="/privacy">개인정보처리방침</a>
-      <a href="/terms">이용약관</a>
-      <a href="/contact">문의하기</a>
+<footer class="site-foot">
+  <div class="sf-in">
+    <div class="sf-top">
+      <a class="sf-brand" href="/"><svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="tsgF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0EA37C"/><stop offset="1" stop-color="#065F49"/></linearGradient></defs><rect width="64" height="64" rx="17" fill="url(#tsgF)"/><path d="M17.5 33.5 L27 43 L46.5 21.5" fill="none" stroke="#FFFFFF" stroke-width="6.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46.5" cy="17.5" r="4.4" fill="#CDEEDF"/></svg><span>더실속</span></a>
+      <p class="sf-tag">결제·계약 전에 숫자로 따져보는 생활 계산기 8종 · 실속 가이드 13편</p>
     </div>
+    <div class="sf-cols">
+      <div class="sf-col">
+        <h4>계산기</h4>
+        <a href="/tools/salary-2027-calculator">연봉 실수령액</a>
+        <a href="/tools/year-end-tax-calculator">연말정산 환급</a>
+        <a href="/tools/mvno-phone-tco-calculator">통신비 총지출 비교</a>
+        <a href="/tools/ac-electricity-calculator">전기요금 누진세</a>
+        <a href="/tools/kpass-transit-calculator">교통비 환급</a>
+        <a href="/tools/overseas-tax-calculator">해외직구 세금</a>
+        <a href="/tools/ai-roi-calculator">AI 구독 본전 계산</a>
+        <a href="/tools/freelancer-tax-calculator">프리랜서 3.3% 환급</a>
+      </div>
+      <div class="sf-col">
+        <h4>가이드</h4>
+        <a href="/guides/mvno-switching-checklist">알뜰폰 갈아타기 체크리스트</a>
+        <a href="/guides/mvno-self-activation-penalty">알뜰폰 셀프 개통·위약금</a>
+        <a href="/guides/electricity-saving-cashback">누진세 3구간·에너지캐시백</a>
+        <a href="/guides/seasonal-electricity-tier-guide">계절별 전기요금 세팅</a>
+        <a href="/guides/ai-subscription-audit">AI 구독 중복 정리</a>
+        <a href="/guides/ai-subscription-cost-cutting">AI 구독료 반값 줄이기</a>
+        <a href="/guides/freelancer-may-tax-refund">프리랜서 5월 환급</a>
+        <a href="/guides/hometax-simple-expense-refund">단순경비율·홈택스 절차</a>
+        <a href="/guides/year-end-tax-refund-checklist">연말정산 환급 체크리스트</a>
+        <a href="/guides/overseas-shopping-duty-free">해외직구 면세 한도</a>
+        <a href="/guides/pccc-customs-clearance-cases">개인통관고유부호 실전</a>
+        <a href="/guides/2027-salary-insurance-changes">2027 4대보험·최저임금</a>
+        <a href="/guides/2027-youth-tax-benefits-guide">2027 청년·세금·교통 혜택</a>
+      </div>
+      <div class="sf-col">
+        <h4>더실속</h4>
+        <a href="/about">사이트 소개</a>
+        <a href="/glossary">용어사전</a>
+        <a href="/contact">문의하기</a>
+        <a href="/privacy">개인정보처리방침</a>
+        <a href="/terms">이용약관</a>
+      </div>
+    </div>
+    <p class="sf-note">더실속의 계산 결과·비교표·가이드는 공개된 요금표와 세법, 행정 기준을 정리한 참고 자료입니다. 실제 청구·세액·통관 결과는 제공사 정책과 개인 상황에 따라 달라질 수 있으므로 최종 계약·결제 전 공식 안내를 확인하시기 바랍니다. 계산기에 입력한 값은 브라우저 안에서만 처리되며 서버에 저장되지 않습니다.</p>
+    <p class="sf-copy">© 2026 더실속 (TheSilsok) · 운영: 이정현 · 문의: halo5913@naver.com</p>
   </div>
-  <p class="foot-note">더실속의 계산 결과와 가이드는 공개된 요금표·세법·행정 기준을 정리한 참고 자료입니다. 실제 청구·세액·통관 결과는 제공사 정책과 개인 상황에 따라 달라질 수 있으므로 최종 계약·결제 전 공식 안내를 확인하시기 바랍니다. 운영: 더실속 (이정현) · 문의: halo5913@naver.com</p>
 </footer>
 </body>
 </html>
