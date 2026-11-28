@@ -3,34 +3,77 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>사이트 소개 | SpecPickLab</title>
+<title>더실속 소개 — 왜 '더실속'인가요? | 더실속 (TheSilsok)</title>
+<meta name="description" content="더실속(TheSilsok)은 겉으로 보이는 혜택 대신 실제 통장에서 나가는 돈과 남는 이득을 기준으로 판단하는 생활 경제 플랫폼입니다. 운영 원칙과 계산기 5종, 문의 안내를 확인하세요.">
+<link rel="canonical" href="https://thesilsok.pages.dev/about">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F172A'/%3E%3Cpath d='M8 17l5 5 11-12' fill='none' stroke='%2310B981' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="더실속 (TheSilsok)">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="왜 '더실속'인가요? — 더실속 (TheSilsok)">
+<meta property="og:description" content="겉으로 보이는 혜택 대신 실제 내 주머니에서 나가는 돈과 남는 이득을 기준으로 판단하는 생활 경제 플랫폼, 더실속의 소개와 운영 원칙입니다.">
+<meta property="og:url" content="https://thesilsok.pages.dev/about">
+<meta name="twitter:card" content="summary">
 <style>
-  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Pretendard", sans-serif; background: #f8fafc; color: #0f172a; line-height: 1.75; }
-  header, footer { background: #fff; border-bottom: 1px solid #e2e8f0; }
-  footer { border-top: 1px solid #e2e8f0; border-bottom: none; padding: 24px 20px; font-size: 13px; color: #475569; }
-  .wrap { max-width: 780px; margin: 0 auto; padding: 36px 20px; }
-  .nav { max-width: 960px; margin: 0 auto; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; }
-  .brand { font-size: 20px; font-weight: 800; color: #4f46e5; text-decoration: none; }
-  .nav a { color: #475569; text-decoration: none; margin-left: 16px; font-size: 14px; font-weight: 600; }
-  .box { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 28px; }
-  h1 { margin-top: 0; font-size: 24px; }
-  h2 { font-size: 18px; margin-top: 24px; }
+  :root { --navy: #0F172A; --navy-2: #1E293B; --emerald: #10B981; --emerald-deep: #059669; --emerald-dark: #065F46; --mint-50: #ECFDF5; --mint-100: #D1FAE5; --mint-200: #A7F3D0; --muted: #475569; --border: #E2E8F0; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; background: #F8FAFC; color: var(--navy); line-height: 1.75; }
+  header { background: var(--navy); border-bottom: 1px solid var(--navy-2); }
+  footer { background: #FFFFFF; border-top: 1px solid var(--border); padding: 24px 20px; font-size: 13px; color: var(--muted); }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 36px 20px 52px; }
+  .nav { max-width: 960px; margin: 0 auto; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .brand { display: inline-flex; align-items: center; gap: 8px; font-size: 21px; font-weight: 800; color: #FFFFFF; text-decoration: none; letter-spacing: -0.02em; }
+  .brand-mark { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 25px; height: 25px; border-radius: 8px; background: var(--emerald); color: var(--navy); font-size: 13px; font-weight: 900; line-height: 1; }
+  .brand-mark::after { content: "₩"; position: absolute; right: -5px; bottom: -6px; width: 15px; height: 15px; border-radius: 50%; background: var(--navy); color: var(--emerald); border: 1px solid var(--emerald); font-size: 8.5px; line-height: 13px; text-align: center; font-weight: 800; }
+  .brand-en { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: var(--emerald); margin-left: 4px; vertical-align: 3px; }
+  .nav .nav-links a { color: #CBD5E1; text-decoration: none; margin-left: 16px; font-size: 14px; font-weight: 600; }
+  .nav .nav-links a:hover { color: var(--emerald); }
+  footer .nav a { color: var(--navy-2); text-decoration: none; margin-left: 16px; font-size: 13px; font-weight: 600; }
+  .box { background: #FFFFFF; border: 1px solid var(--border); border-radius: 16px; padding: 30px; }
+  h1 { margin-top: 0; font-size: 25px; letter-spacing: -0.02em; line-height: 1.35; }
+  h2 { font-size: 18px; margin-top: 30px; letter-spacing: -0.01em; }
+  h3 { font-size: 15.5px; margin: 18px 0 6px; }
+  .lead { font-size: 15.5px; color: var(--navy-2); }
+  .quote { margin: 0 0 14px; padding: 16px 18px; background: var(--mint-50); border-left: 3px solid var(--emerald); border-radius: 0 10px 10px 0; font-size: 15px; color: #1E293B; }
+  ul.plain { padding-left: 20px; }
+  ul.plain li { margin-bottom: 8px; }
+  .tool-list { list-style: none; padding: 0; margin: 14px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+  .tool-list a { display: block; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; text-decoration: none; color: var(--navy); font-weight: 700; font-size: 14px; background: #F8FAFC; }
+  .tool-list a:hover { border-color: var(--emerald); color: var(--emerald-dark); background: var(--mint-50); }
+  .tool-list span { display: block; font-weight: 500; font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+  .operator { margin-top: 8px; color: var(--navy-2); }
+  .operator a { color: var(--emerald-deep); font-weight: 700; }
+  @media (max-width: 560px) { .box { padding: 22px 18px; } h1 { font-size: 22px; } }
 </style>
 </head>
 <body>
-<header><nav class="nav"><a class="brand" href="/">SpecPickLab</a><div><a href="/tools/ai-roi-calculator.html">AI ROI 계산기</a><a href="/contact.html">문의</a></div></nav></header>
+<header><nav class="nav"><a class="brand" href="/" aria-label="더실속(TheSilsok) 홈"><span class="brand-mark" aria-hidden="true">✓</span><span>더실속<span class="brand-en">TheSilsok</span></span></a><div class="nav-links"><a href="/">계산기 전체</a><a href="/contact">문의</a></div></nav></header>
 <main class="wrap"><div class="box">
-  <h1>SpecPickLab 소개</h1>
-  <p><strong>SpecPickLab(스펙픽랩)</strong>은 일상과 업무에서 자주 마주치는 구독 서비스, IT·가전 제품, 실무 의사결정을 숫자와 스펙 데이터로 비교해 주는 웹 도구 및 가이드 사이트입니다.</p>
-  <h2>운영 원칙</h2>
-  <ul>
-    <li><strong>데이터 기반 비교:</strong> 막연한 추천 대신 사용자가 직접 조건을 입력하고 결과를 확인할 수 있는 계산기·시뮬레이터를 제공합니다.</li>
-    <li><strong>투명한 정보 제공:</strong> 공식 요금표와 공개 스펙을 기준으로 정리하며, 제휴 링크나 광고가 포함될 경우 관련 법령 및 플랫폼 정책에 따라 명확히 고지합니다.</li>
-    <li><strong>지속적인 업데이트:</strong> 서비스 가격, 정책, 세법 등 기준이 변경되면 계산 로직과 안내 문구를 주기적으로 점검합니다.</li>
+  <h1>왜 '더실속'인가요?</h1>
+  <p class="lead">우리는 매일 크고 작은 결제와 계약 앞에 섭니다. 약정 할인과 자급제 중 무엇이 유리한지, 매달 결제되는 유료 구독이 정말 본전을 뽑고 있는지, 가전제품을 하루 종일 켜두면 전기요금이 얼마나 오를지 막연한 감으로 결정하곤 합니다.</p>
+  <p class="lead">더실속(TheSilsok)은 겉으로 보이는 혜택이나 복잡한 마케팅 문구 대신 '실제 내 주머니에서 나가는 돈과 남는 이득'을 기준으로 판단하기 위해 만들어졌습니다.</p>
+  <p class="lead">복잡한 계산은 도구에 맡기고, 검증된 절약 방법과 혜택만 골라 누리세요. 더실속은 누구나 쉽게 자신의 고정비를 점검하고 더 합리적인 생활 경제를 설계할 수 있도록 돕는 실용 플랫폼입니다.</p>
+
+  <h2>우리가 하는 일</h2>
+  <p>더실속은 통신비·전기요금·구독료·세금처럼 매달 반복되는 지출을 직접 입력해 손익분기와 차액을 확인할 수 있는 계산기 5종을 무료로 제공합니다. 회원가입 없이 쓸 수 있고, 계산기에 입력한 값은 브라우저 안에서만 처리되어 서버에 저장되지 않습니다.</p>
+  <ul class="tool-list">
+    <li><a href="/tools/mvno-phone-tco-calculator">알뜰폰 24개월 TCO 계산기<span>자급제+알뜰폰과 통신사 약정의 총유지비 비교</span></a></li>
+    <li><a href="/tools/ac-electricity-calculator">누진세 포함 전기세 계산기<span>가전 소비전력과 사용 시간으로 월 요금 상승분 계산</span></a></li>
+    <li><a href="/tools/ai-roi-calculator">AI 구독 ROI 계산기<span>내 시급과 사용량으로 본전 뽑는 플랜 판단</span></a></li>
+    <li><a href="/tools/freelancer-tax-calculator">프리랜서 세금 계산기<span>3.3% 실수령액과 5월 종합소득세 환급액 비교</span></a></li>
+    <li><a href="/tools/overseas-tax-calculator">해외직구 관부가세 계산기<span>면세 한도와 관세·부가세 포함 총 결제액</span></a></li>
   </ul>
+
+  <h2>운영 원칙</h2>
+  <ul class="plain">
+    <li><strong>숫자로 말합니다.</strong> "아마 이득일 거예요" 대신 "24개월 총 297,600원 절약"처럼 근거가 되는 금액과 기간을 함께 보여줍니다.</li>
+    <li><strong>투명하게 알립니다.</strong> 공식 요금표와 공개된 세법·고시를 기준으로 정리하며, 제휴 링크나 광고가 포함될 경우 관련 법령과 플랫폼 정책에 따라 명확히 고지합니다.</li>
+    <li><strong>꾸준히 점검합니다.</strong> 요금제, 정책, 세법처럼 기준이 바뀌는 정보는 계산 로직과 안내 문구를 주기적으로 확인해 갱신합니다.</li>
+    <li><strong>과장하지 않습니다.</strong> 계산 결과는 계약·결제 전 판단을 돕는 참고 자료이며, 최종 금액은 제공사의 공식 안내를 기준으로 확인하도록 안내합니다.</li>
+  </ul>
+
   <h2>운영자 및 문의</h2>
-  <p>운영: SpecPickLab (이정현)<br>이메일: <a href="mailto:halo5913@naver.com">halo5913@naver.com</a></p>
+  <p class="operator">운영: 더실속 (TheSilsok) · 이정현<br>이메일: <a href="mailto:halo5913@naver.com">halo5913@naver.com</a><br>문의: <a href="/contact">문의하기 페이지</a></p>
 </div></main>
-<footer><div class="nav"><span>© 2026 SpecPickLab</span><div><a href="/privacy.html">개인정보처리방침</a><a href="/terms.html">이용약관</a></div></div></footer>
+<footer><div class="nav"><span>© 2026 더실속 (TheSilsok)</span><div><a href="/privacy">개인정보처리방침</a><a href="/terms">이용약관</a></div></div></footer>
 </body>
 </html>
