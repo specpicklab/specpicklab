@@ -92,6 +92,61 @@
   .guide .note { font-size: 12.5px; color: #6b7280; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 14px; margin-top: 22px; }
   .guide .formula { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; background: #0f172a; color: #e2e8f0; padding: 12px 14px; border-radius: 10px; overflow-x: auto; margin: 12px 0; white-space: pre; }
   .spl-inline-link { color: #4f46e5; font-weight: 700; text-decoration: none; }
+
+  /* ── v2: 결과 공유 · 비교 막대 · 다음 행동 가이드 ── */
+  .spl-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .spl-tool { display: inline-flex; align-items: center; gap: 5px; border: 1px solid #c7d2fe; background: #fff; color: #4338ca; font-size: 12.5px; font-weight: 700; padding: 8px 13px; border-radius: 999px; cursor: pointer; font-family: inherit; line-height: 1.2; transition: background .15s, color .15s, border-color .15s; }
+  .spl-tool:hover { background: #eef2ff; }
+  .spl-tool.done { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+  .spl-tool:focus-visible { outline: 2px solid #6366f1; outline-offset: 2px; }
+  .spl-share-row { margin-top: 9px; font-size: 11.5px; color: #4b5563; line-height: 1.55; word-break: break-all; }
+  .spl-share-row a { color: #4f46e5; font-weight: 700; text-decoration: none; }
+  .spl-chart { margin-top: 16px; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 15px 4px; }
+  .spl-chart-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px; font-size: 12.5px; font-weight: 800; color: #374151; margin-bottom: 11px; }
+  .spl-chart-head em { font-style: normal; font-weight: 600; font-size: 11.5px; color: #6b7280; }
+  .spl-bar { margin-bottom: 13px; }
+  .spl-bar-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 12.5px; font-weight: 700; color: #475569; margin-bottom: 5px; line-height: 1.4; }
+  .spl-bar-top b { font-size: 13.5px; font-weight: 800; color: #111827; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .spl-bar-top b.good { color: #047857; }
+  .spl-bar-top b.bad { color: #b91c1c; }
+  .spl-bar-track { display: flex; width: 100%; height: 16px; background: #f1f5f9; border-radius: 999px; overflow: hidden; }
+  .spl-bar-seg { height: 100%; transition: width .45s cubic-bezier(.4,0,.2,1); }
+  .spl-bar-seg + .spl-bar-seg { box-shadow: inset 1px 0 0 rgba(255,255,255,.75); }
+  .spl-bar-seg.t1 { background: #a5b4fc; }
+  .spl-bar-seg.t2 { background: #6366f1; }
+  .spl-bar-seg.t3 { background: #dc2626; }
+  .spl-bar-seg.rest { background: #cbd5e1; }
+  .spl-bar-seg.win { background: linear-gradient(90deg, #34d399, #059669); }
+  .spl-bar-seg.lose { background: #cbd5e1; }
+  .spl-bar-seg.cost { background: #cbd5e1; }
+  .spl-bar-seg.value { background: linear-gradient(90deg, #34d399, #059669); }
+  .spl-bar-seg.paid { background: #cbd5e1; }
+  .spl-bar-seg.tax { background: #6366f1; }
+  .spl-bar-seg.goods { background: #6366f1; }
+  .spl-bar-seg.ship { background: #a5b4fc; }
+  .spl-bar-seg.duty { background: #f59e0b; }
+  .spl-bar-seg.vat { background: #dc2626; }
+  .spl-bar-note { font-size: 11.5px; color: #6b7280; margin: 4px 0 6px; line-height: 1.55; }
+  .spl-bar-note strong { color: #374151; }
+  .spl-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: -2px 0 10px; font-size: 11.5px; font-weight: 600; color: #4b5563; }
+  .spl-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+  .spl-next { margin-top: 16px; border: 1px solid #c7d2fe; background: linear-gradient(135deg, #ffffff 0%, #f5f7ff 100%); border-radius: 14px; padding: 15px 16px 16px; }
+  .spl-next-head { font-size: 13px; font-weight: 800; color: #4338ca; margin-bottom: 9px; }
+  .spl-next-tag { display: inline-block; font-size: 11px; font-weight: 700; color: #6366f1; background: #eef2ff; border-radius: 999px; padding: 2px 8px; margin-bottom: 7px; }
+  .spl-next h4 { margin: 0 0 5px; font-size: 15px; line-height: 1.45; color: #111827; }
+  .spl-next p { margin: 0 0 9px; font-size: 13px; color: #4b5563; line-height: 1.65; }
+  .spl-next-list { margin: 0 0 12px; padding-left: 17px; font-size: 12.5px; color: #475569; line-height: 1.65; }
+  .spl-next-list li { margin-bottom: 4px; }
+  .spl-next-list b { color: #312e81; }
+  .spl-next-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .spl-next-link { display: inline-flex; align-items: center; font-size: 12px; font-weight: 700; padding: 7px 12px; border-radius: 999px; border: 1px solid #dbe3f4; background: #fff; color: #4338ca; text-decoration: none; line-height: 1.3; }
+  .spl-next-link:hover { border-color: #c7d2fe; background: #eef2ff; }
+  @media (max-width: 430px) {
+    .spl-tool, .spl-next-link { font-size: 12px; padding: 7px 11px; }
+    .spl-chart { padding: 12px 12px 2px; }
+    .spl-bar-top { font-size: 12px; }
+    .spl-bar-top b { font-size: 13px; }
+  }
 </style>
 </head>
 <body>
@@ -197,6 +252,32 @@
         <div class="spl-metric-box"><div class="spl-metric-k">5월 종소세</div><div class="spl-metric-v good" id="splRefund">+465,100원</div></div>
       </div>
       <div class="spl-warn" id="splWarn">계산 중입니다.</div>
+      <div class="spl-tools">
+        <button type="button" class="spl-tool" id="splCopyResult">📋 결과 복사</button>
+        <button type="button" class="spl-tool" id="splCopyLink">🔗 공유 링크 복사</button>
+      </div>
+      <div class="spl-share-row" id="splShareRow" hidden></div>
+    </div>
+
+    <div class="spl-chart" id="splChart">
+      <div class="spl-chart-head">📊 기납부 세액 vs 실제 결정세액<em>입력값을 바꾸면 바로 반영됩니다</em></div>
+      <div class="spl-legend">
+        <span><i style="background:#cbd5e1"></i>기납부 3.3% 원천징수</span>
+        <span><i style="background:#6366f1"></i>실제 결정세액(소득세+지방세)</span></div>
+      <div id="splChartBars"></div>
+      <p class="spl-bar-note" id="splChartNote"></p>
+    </div>
+
+    <div class="spl-next" id="splNext" data-next-action="tax-refund" data-affiliate-slot="tax-refund">
+      <div class="spl-next-head">💡 이 결과라면 다음을 확인해 보세요</div>
+      <span class="spl-next-tag" id="splNextTag">5월 환급 465,100원</span>
+      <h4 id="splNextTitle">환급은 미리 낸 3.3%를 돌려받는 것 — 5월까지 남겨 두세요</h4>
+      <p id="splNextDesc">기납부 1,650,000원 − 최종 세금 1,184,900원. 같은 세전 소득이면 연 실수령은 직장인보다 3,654,780원 많습니다.</p>
+      <ul class="spl-next-list" id="splNextList"><li>환급액은 생활비가 아니라 다음 해 정산 재원입니다. 수입이 늘면 다음 신고에서 추납으로 바뀔 수 있습니다.</li><li>직전 연도 수입이 3,600만 원을 넘으면 다음 해부터 기준경비율로 바뀝니다. 올해 카드·통신·장비 증빙을 모아 두면 간편장부가 유리합니다.</li></ul>
+      <div class="spl-next-links" id="splNextLinks"><a class="spl-next-link" href="#spl-rate">단순경비율 vs 기준경비율 →</a><a class="spl-next-link" href="/tools/ai-roi-calculator.html">업무용 AI 구독 본전 계산 →</a></div>
+      <!-- 광고·제휴 카드 삽입 위치: 운영이 시작되면 이 블록의 링크 위에 data-affiliate-card 블록을 추가합니다. -->
+    </div>
+      <!-- 제휴 카드 삽입 위치: 광고·제휴 운영이 시작되면 이 블록 안 .spl-next-links 위에 data-affiliate-card 블록을 추가합니다. -->
     </div>
 
     <div class="spl-sub-title">프리랜서 5월 종합소득세 계산 과정</div>
@@ -233,7 +314,7 @@
     </div>
     <p>표에서 보이듯 <strong>소득이 커질수록 프리랜서의 세후 실수령액이 유리</strong>해집니다. 단순경비율이 높아 과세표준이 낮게 잡히고, 직장인은 근로소득세액공제 한도(최대 74만 원)가 고소득 구간에서 줄어들기 때문입니다. 다만 이 계산은 <strong>단순경비율을 적용받을 수 있다는 전제</strong>입니다. 직전 연도 수입이 3,600만 원을 넘었거나 해당 연도 수입이 7,500만 원 이상이면 기준경비율·복식부기 대상이 되어 결과가 크게 달라집니다. 5월 종소세도 5,000만 원까지는 환급이지만 7,000만 원부터는 추가 납부로 바뀌므로, 환급액을 생활비로 미리 써 버리면 안 됩니다.</p>
 
-    <h3>2. 단순경비율 vs 기준경비율 vs 간편장부</h3>
+    <h3 id="spl-rate">2. 단순경비율 vs 기준경비율 vs 간편장부</h3>
     <div class="cmp">
       <table class="g-table">
         <thead><tr><th>구분</th><th>적용 대상</th><th>소득금액 계산</th><th>유리한 경우</th></tr></thead>
@@ -266,7 +347,7 @@
     </div>
     <p>지급하는 회사가 신고하는 업종코드가 내 실제 일과 다르면 경비율이 달라져 세금이 크게 바뀝니다. 예를 들어 소프트웨어 프리랜서가 940909로 신고되면 64.1%를 적용받지만, 실제로는 940926(64.4%)이 맞는 경우도 있습니다. 반대로 배우(940302)처럼 경비율이 낮은 코드는 같은 수입이라도 소득금액이 훨씬 크게 잡힙니다. 홈택스 '지급명세서 조회'에서 내 코드를 확인하고, 맞지 않으면 지급처에 정정을 요청하거나 신고 시 실제 업종으로 고지하는 방법을 세무사와 상의하세요.</p>
 
-    <h3>4. 5월 종소세 환급을 극대화하는 체크리스트</h3>
+    <h3 id="spl-claim">4. 5월 종소세 환급을 극대화하는 체크리스트</h3>
     <ol>
       <li><strong>3.3% 원천징수 내역을 모두 모은다</strong> — 여러 회사에서 일했다면 지급명세서가 흩어져 있습니다. 홈택스 '지급명세서 등 제출내역'과 '원천징수영수증'을 합산해야 미리 낸 세금을 빠짐없이 돌려받습니다.</li>
       <li><strong>노란우산공제에 가입한다</strong> — 소기업·소상공인 공제부금은 연 최대 500만 원(사업소득 4,000만 원 이하)까지 소득공제됩니다. 중도 해지 시 환수되므로 여유자금으로 가입하세요.</li>
@@ -584,6 +665,14 @@
         + '<td class="num' + betterE + '">' + won(crows[j][2]) + '</td></tr>';
     }
     document.querySelector('#splCompareTable tbody').innerHTML = chtml;
+
+    SHARE.text = '[SpecPickLab] ' + PAGE_TITLE + '\n'
+      + '연 수입 ' + won(income) + ' · 업종 단순경비율 ' + r.base.toFixed(1) + '% / 초과 ' + r.over.toFixed(1) + '%\n'
+      + '프리랜서 연 실수령 ' + won(f.net) + ' vs 직장인 ' + won(e.net) + '\n'
+      + '5월 종소세 ' + (f.refund >= 0 ? '환급 ' : '추납 ') + won(Math.abs(f.refund)) + '\n'
+      + buildShareUrl();
+    renderChart({ f: f, e: e, diff: diff });
+    renderNext({ f: f, e: e, diff: diff, income: income, r: r });
   }
 
   els.income.addEventListener('input', update);
@@ -667,8 +756,221 @@
     els.income.addEventListener('input', clearQuick);
   }
 
+
+  /* ───── v2: 결과 복사 · 공유 링크 · 비교 막대 · 다음 행동 가이드 ───── */
+  var SHARE = { text: '' };
+
+  function shareBaseUrl() {
+    return location.origin.replace(/\/$/, '') + location.pathname;
+  }
+
+  function flash(btn, label) {
+    if (!btn) { return; }
+    if (!btn.getAttribute('data-label')) { btn.setAttribute('data-label', btn.textContent); }
+    btn.textContent = label;
+    if (btn.className.indexOf('done') < 0) { btn.className += ' done'; }
+    clearTimeout(btn.__timer);
+    btn.__timer = setTimeout(function () {
+      btn.textContent = btn.getAttribute('data-label');
+      btn.className = btn.className.replace(/\s*done/g, '');
+    }, 2000);
+  }
+
+  function copyText(text, btn, label) {
+    function ok() { flash(btn, label); }
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.left = '-1000px';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        var done = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (done) { ok(); } else { window.prompt('아래 내용을 복사하세요', text); }
+      } catch (e) {
+        window.prompt('아래 내용을 복사하세요', text);
+      }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  function showShareRow(url) {
+    var row = document.getElementById('splShareRow');
+    if (!row) { return; }
+    row.hidden = false;
+    row.innerHTML = '공유 링크: <a href="' + url.replace(/"/g, '&quot;') + '">' + url + '</a>';
+  }
+
+  function barRow(label, total, segs, max, cls) {
+    var html = '<div class="spl-bar"><div class="spl-bar-top"><span>' + label + '</span><b class="' + (cls || '') + '">' + won(total) + '</b></div><div class="spl-bar-track">';
+    for (var i = 0; i < segs.length; i++) {
+      var w = max > 0 ? (segs[i].v / max) * 100 : 0;
+      if (w <= 0) { continue; }
+      html += '<div class="spl-bar-seg ' + segs[i].c + '" style="width:' + w.toFixed(2) + '%" title="' + segs[i].n + ' · ' + won(segs[i].v) + '"></div>';
+    }
+    return html + '</div></div>';
+  }
+
+  function setNext(slot, tag, title, desc, tips, links) {
+    var box = document.getElementById('splNext');
+    box.setAttribute('data-next-action', slot);
+    box.setAttribute('data-affiliate-slot', slot);
+    document.getElementById('splNextTag').textContent = tag;
+    document.getElementById('splNextTitle').textContent = title;
+    document.getElementById('splNextDesc').textContent = desc;
+    var list = document.getElementById('splNextList'), html = '', i;
+    for (i = 0; i < tips.length; i++) { html += '<li>' + tips[i] + '</li>'; }
+    list.innerHTML = html;
+    var linksEl = document.getElementById('splNextLinks'), lh = '';
+    for (i = 0; i < links.length; i++) {
+      lh += '<a class="spl-next-link" href="' + links[i][1] + '">' + links[i][0] + ' →</a>';
+    }
+    linksEl.innerHTML = lh;
+  }
+
+  function bindShare() {
+    var copyBtn = document.getElementById('splCopyResult');
+    var linkBtn = document.getElementById('splCopyLink');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () { copyText(SHARE.text, copyBtn, '✓ 복사됨'); });
+    }
+    if (linkBtn) {
+      linkBtn.addEventListener('click', function () {
+        var url = buildShareUrl();
+        showShareRow(url);
+        copyText(url, linkBtn, '✓ 링크 복사됨');
+        var q = shareParams().toString();
+        if (window.history && history.replaceState) {
+          try { history.replaceState(null, '', location.pathname + (q ? '?' + q : '')); } catch (e) {}
+        }
+      });
+    }
+  }
+
+  function bindQueryInputs(els) {
+    var i;
+    for (i = 0; i < els.length; i++) {
+      els[i].addEventListener('change', function () {
+        var q = shareParams().toString();
+        if (window.history && history.replaceState) {
+          try { history.replaceState(null, '', location.pathname + (q ? '?' + q : '')); } catch (e) {}
+        }
+      });
+    }
+  }
+
+  var PAGE_TITLE = '프리랜서(3.3%) vs 직장인 실수령액 & 종소세 예상 환급액 계산기';
+
+  function shareParams() {
+    var p = new URLSearchParams();
+    p.set('inc', els.income.value);
+    p.set('mode', (document.querySelector('input[name="splIncomeMode"]:checked') || {}).value || 'annual');
+    p.set('job', els.job.value);
+    p.set('br', els.baseRate.value);
+    p.set('ov', els.overRate.value);
+    p.set('dep', els.dep.value);
+    return p;
+  }
+
+  function buildShareUrl() {
+    var q = shareParams().toString();
+    return shareBaseUrl() + (q ? '?' + q : '');
+  }
+
+  function applyQuery() {
+    var p = new URLSearchParams(location.search);
+    if (!p.toString()) { return false; }
+    if (p.has('inc')) {
+      var inc = Number(p.get('inc'));
+      if (isFinite(inc)) { els.income.value = inc; }
+    }
+    if (p.has('mode')) {
+      var m = p.get('mode') === 'monthly' ? 'monthly' : 'annual';
+      var radio = document.querySelector('input[name="splIncomeMode"][value="' + m + '"]');
+      if (radio) { radio.checked = true; }
+      lastMode = m;
+    }
+    if (p.has('job')) {
+      var v = p.get('job'), found = false;
+      for (var i = 0; i < els.job.options.length; i++) {
+        if (els.job.options[i].value === v) { els.job.value = v; found = true; }
+      }
+      if (!found) { els.job.value = els.job.options[0].value; }
+    }
+    var pairs = [['br', els.baseRate], ['ov', els.overRate], ['dep', els.dep]];
+    for (var j = 0; j < pairs.length; j++) {
+      if (!p.has(pairs[j][0])) { continue; }
+      var n = Number(p.get(pairs[j][0]));
+      if (isFinite(n)) { pairs[j][1].value = n; }
+    }
+    var btns = els.incomePresets.getElementsByTagName('button');
+    for (var k = 0; k < btns.length; k++) { btns[k].className = 'spl-chip'; }
+    clearQuick();
+    return true;
+  }
+
+  function renderChart(st) {
+    var settled = st.f.decided + st.f.localTax;
+    var max = Math.max(st.f.prepaid, settled, 1);
+    document.getElementById('splChartBars').innerHTML =
+      barRow('기납부 세액 (3.3% 원천징수)', st.f.prepaid, [{ c: 'paid', v: st.f.prepaid, n: '3.3% 원천징수' }], max) +
+      barRow('실제 결정세액 (소득세+지방세)', settled, [{ c: 'tax', v: settled, n: '결정세액+개인지방소득세' }], max, st.f.refund >= 0 ? 'good' : 'bad');
+    var note = document.getElementById('splChartNote');
+    if (st.f.refund > 0) {
+      note.innerHTML = '기납부가 결정세액보다 <strong>' + won(st.f.refund) + ' 많아</strong> 5월에 환급됩니다. 미리 낸 돈을 돌려받는 구조입니다.';
+    } else if (st.f.refund < 0) {
+      note.innerHTML = '기납부가 결정세액보다 <strong>' + won(Math.abs(st.f.refund)) + ' 적어</strong> 5월에 추납합니다.';
+    } else {
+      note.textContent = '기납부와 결정세액이 같아 5월 정산액이 0원입니다.';
+    }
+  }
+
+  function renderNext(st) {
+    var settled = st.f.decided + st.f.localTax;
+    var links = [['단순경비율 vs 기준경비율', '#spl-rate'], ['업무용 AI 구독 본전 계산', '/tools/ai-roi-calculator.html']];
+    if (st.f.refund > 0) {
+      setNext('tax-refund', '5월 환급 ' + won(st.f.refund),
+        '환급은 미리 낸 3.3%를 돌려받는 것 — 5월까지 남겨 두세요',
+        '기납부 ' + won(st.f.prepaid) + ' − 최종 세금 ' + won(settled) + '. 같은 세전 소득이면 연 실수령은 직장인보다 ' + won(Math.abs(st.diff)) + (st.diff >= 0 ? ' 많습니다.' : ' 적습니다.'),
+        ['환급액은 생활비가 아니라 다음 해 정산 재원입니다. 수입이 늘면 다음 신고에서 추납으로 바뀔 수 있습니다.',
+         st.income >= 75000000
+          ? '연 수입 7,500만 원 이상이면 복식부기·기준경비율 대상이라 실제 세액이 이 계산보다 높아질 수 있습니다.'
+          : '직전 연도 수입이 3,600만 원을 넘으면 다음 해부터 기준경비율로 바뀝니다. 올해 카드·통신·장비 증빙을 모아 두면 간편장부가 유리합니다.'],
+        links);
+      return;
+    }
+    if (st.f.refund < 0) {
+      setNext('tax-due', '5월 추납 ' + won(Math.abs(st.f.refund)),
+        '5월에 ' + won(Math.abs(st.f.refund)) + ' 더 냅니다 — 납부 재원을 미리 준비하세요',
+        '기납부 ' + won(st.f.prepaid) + '보다 최종 세금 ' + won(settled) + '이 큽니다. 수입이 늘었거나 경비율이 낮아진 경우입니다.',
+        ['6월부터 매달 5월분의 1/6씩 따로 모아 두면 5월에 한 번에 내는 부담을 줄일 수 있습니다.',
+         '국민연금·건강보험은 세금과 별도로 소득금액 기준이라, 소득이 늘면 다음 해 보험료도 함께 오릅니다.'],
+        links);
+      return;
+    }
+    setNext('tax-zero', '5월 정산 0원',
+      '미리 낸 3.3%와 최종 세금이 거의 같습니다',
+      '기납부 ' + won(st.f.prepaid) + ' · 최종 세금 ' + won(settled) + '로 5월에 더 낼 것도 돌려받을 것도 없습니다.',
+      ['정산액이 0원이어도 신고는 반드시 해야 합니다. 무신고 가산세가 붙을 수 있습니다.',
+       '내 업종코드와 경비율이 실제와 맞는지 홈택스 지급명세서로 확인하세요.'],
+      links);
+  }
+
+  bindShare();
+  bindQueryInputs([els.income, els.job, els.baseRate, els.overRate, els.dep]);
+  applyQuery();
   update();
 })();
+
 </script>
 </body>
 </html>

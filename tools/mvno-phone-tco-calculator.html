@@ -99,7 +99,63 @@
   .aff-tag { display: inline-block; font-size: 11px; font-weight: 700; color: #64748b; background: #f1f5f9; padding: 2px 8px; border-radius: 999px; margin-bottom: 8px; }
   .aff-card ul { margin: 0 0 12px; padding-left: 18px; font-size: 13px; color: #475569; }
   .aff-card li { font-size: 13px; margin-bottom: 3px; }
-  .aff-slot { display: block; text-align: center; font-size: 12.5px; font-weight: 700; color: #94a3b8; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 8px; padding: 8px; text-decoration: none; }
+  .aff-slot { display: block; text-align: center; font-size: 12.5px; font-weight: 700; color: #4338ca; background: #eef2ff; border: 1px solid #c7d2fe; border-radius: 8px; padding: 8px; text-decoration: none; }
+  .aff-slot:hover { background: #e0e7ff; border-color: #a5b4fc; }
+
+  /* ── v2: 결과 공유 · 비교 막대 · 다음 행동 가이드 ── */
+  .spl-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .spl-tool { display: inline-flex; align-items: center; gap: 5px; border: 1px solid #c7d2fe; background: #fff; color: #4338ca; font-size: 12.5px; font-weight: 700; padding: 8px 13px; border-radius: 999px; cursor: pointer; font-family: inherit; line-height: 1.2; transition: background .15s, color .15s, border-color .15s; }
+  .spl-tool:hover { background: #eef2ff; }
+  .spl-tool.done { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+  .spl-tool:focus-visible { outline: 2px solid #6366f1; outline-offset: 2px; }
+  .spl-share-row { margin-top: 9px; font-size: 11.5px; color: #4b5563; line-height: 1.55; word-break: break-all; }
+  .spl-share-row a { color: #4f46e5; font-weight: 700; text-decoration: none; }
+  .spl-chart { margin-top: 16px; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 15px 4px; }
+  .spl-chart-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px; font-size: 12.5px; font-weight: 800; color: #374151; margin-bottom: 11px; }
+  .spl-chart-head em { font-style: normal; font-weight: 600; font-size: 11.5px; color: #6b7280; }
+  .spl-bar { margin-bottom: 13px; }
+  .spl-bar-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 12.5px; font-weight: 700; color: #475569; margin-bottom: 5px; line-height: 1.4; }
+  .spl-bar-top b { font-size: 13.5px; font-weight: 800; color: #111827; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .spl-bar-top b.good { color: #047857; }
+  .spl-bar-top b.bad { color: #b91c1c; }
+  .spl-bar-track { display: flex; width: 100%; height: 16px; background: #f1f5f9; border-radius: 999px; overflow: hidden; }
+  .spl-bar-seg { height: 100%; transition: width .45s cubic-bezier(.4,0,.2,1); }
+  .spl-bar-seg + .spl-bar-seg { box-shadow: inset 1px 0 0 rgba(255,255,255,.75); }
+  .spl-bar-seg.t1 { background: #a5b4fc; }
+  .spl-bar-seg.t2 { background: #6366f1; }
+  .spl-bar-seg.t3 { background: #dc2626; }
+  .spl-bar-seg.rest { background: #cbd5e1; }
+  .spl-bar-seg.win { background: linear-gradient(90deg, #34d399, #059669); }
+  .spl-bar-seg.lose { background: #cbd5e1; }
+  .spl-bar-seg.cost { background: #cbd5e1; }
+  .spl-bar-seg.value { background: linear-gradient(90deg, #34d399, #059669); }
+  .spl-bar-seg.paid { background: #cbd5e1; }
+  .spl-bar-seg.tax { background: #6366f1; }
+  .spl-bar-seg.goods { background: #6366f1; }
+  .spl-bar-seg.ship { background: #a5b4fc; }
+  .spl-bar-seg.duty { background: #f59e0b; }
+  .spl-bar-seg.vat { background: #dc2626; }
+  .spl-bar-note { font-size: 11.5px; color: #6b7280; margin: 4px 0 6px; line-height: 1.55; }
+  .spl-bar-note strong { color: #374151; }
+  .spl-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: -2px 0 10px; font-size: 11.5px; font-weight: 600; color: #4b5563; }
+  .spl-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+  .spl-next { margin-top: 16px; border: 1px solid #c7d2fe; background: linear-gradient(135deg, #ffffff 0%, #f5f7ff 100%); border-radius: 14px; padding: 15px 16px 16px; }
+  .spl-next-head { font-size: 13px; font-weight: 800; color: #4338ca; margin-bottom: 9px; }
+  .spl-next-tag { display: inline-block; font-size: 11px; font-weight: 700; color: #6366f1; background: #eef2ff; border-radius: 999px; padding: 2px 8px; margin-bottom: 7px; }
+  .spl-next h4 { margin: 0 0 5px; font-size: 15px; line-height: 1.45; color: #111827; }
+  .spl-next p { margin: 0 0 9px; font-size: 13px; color: #4b5563; line-height: 1.65; }
+  .spl-next-list { margin: 0 0 12px; padding-left: 17px; font-size: 12.5px; color: #475569; line-height: 1.65; }
+  .spl-next-list li { margin-bottom: 4px; }
+  .spl-next-list b { color: #312e81; }
+  .spl-next-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .spl-next-link { display: inline-flex; align-items: center; font-size: 12px; font-weight: 700; padding: 7px 12px; border-radius: 999px; border: 1px solid #dbe3f4; background: #fff; color: #4338ca; text-decoration: none; line-height: 1.3; }
+  .spl-next-link:hover { border-color: #c7d2fe; background: #eef2ff; }
+  @media (max-width: 430px) {
+    .spl-tool, .spl-next-link { font-size: 12px; padding: 7px 11px; }
+    .spl-chart { padding: 12px 12px 2px; }
+    .spl-bar-top { font-size: 12px; }
+    .spl-bar-top b { font-size: 13px; }
+  }
 </style>
 </head>
 <body>
@@ -210,6 +266,32 @@
         <div class="spl-metric-box"><div class="spl-metric-k">손익분기</div><div class="spl-metric-v" id="splBreakeven">6개월</div></div>
       </div>
       <div class="spl-warn" id="splWarn">계산 중입니다.</div>
+      <div class="spl-tools">
+        <button type="button" class="spl-tool" id="splCopyResult">📋 결과 복사</button>
+        <button type="button" class="spl-tool" id="splCopyLink">🔗 공유 링크 복사</button>
+      </div>
+      <div class="spl-share-row" id="splShareRow" hidden></div>
+    </div>
+
+    <div class="spl-chart" id="splChart">
+      <div class="spl-chart-head">📊 24개월 총유지비 비교<em>입력값을 바꾸면 바로 반영됩니다</em></div>
+      <div class="spl-legend">
+        <span><i style="background:#059669"></i>더 유리한 쪽</span>
+        <span><i style="background:#cbd5e1"></i>더 비싼 쪽</span></div>
+      <div id="splChartBars"></div>
+      <p class="spl-bar-note" id="splChartNote"></p>
+    </div>
+
+    <div class="spl-next" id="splNext" data-next-action="mvno-self-win" data-affiliate-slot="mvno-self-win">
+      <div class="spl-next-head">💡 이 결과라면 다음을 확인해 보세요</div>
+      <span class="spl-next-tag" id="splNextTag">자급제+알뜰폰 550,942원 유리</span>
+      <h4 id="splNextTitle">24개월 550,942원 절감 — 유심비와 프로모션 종료일을 확인하세요</h4>
+      <p id="splNextDesc">월평균 22,956원씩 아끼는 조건이고, 6개월째부터 누적 지출이 통신사 약정보다 작아집니다.</p>
+      <ul class="spl-next-list" id="splNextList"><li>알뜰폰 프로모션이 끝나면 월 요금이 <b>13,000원</b> 오릅니다. 6개월째 청구서를 꼭 확인하세요.</li><li>유심 3,000~8,800원, eSIM 개통 수수료가 별도로 붙습니다. 카드 무이자 할부라면 계산기의 할부 이자를 해제해야 실제와 맞습니다.</li></ul>
+      <div class="spl-next-links" id="splNextLinks"><a class="spl-next-link" href="#spl-self">자급제폰 구매 체크리스트 →</a><a class="spl-next-link" href="/tools/overseas-tax-calculator.html">자급제폰을 해외직구한다면 관부가세 계산 →</a></div>
+      <!-- 광고·제휴 카드 삽입 위치: 운영이 시작되면 이 블록의 링크 위에 data-affiliate-card 블록을 추가합니다. -->
+    </div>
+      <!-- 제휴 카드 삽입 위치: 광고·제휴 운영이 시작되면 이 블록 안 .spl-next-links 위에 data-affiliate-card 블록을 추가합니다. -->
     </div>
 
     <div class="spl-sub-title">24개월 지출 구성</div>
@@ -244,7 +326,7 @@
     </div>
     <p>표에서 눈여겨볼 점은 <strong>기기값이 비쌀수록 자급제+알뜰폰이 유리</strong>하다는 것입니다. 요금 차이는 기기값과 무관하게 매달 쌓이는데, 통신사 지원금은 기기값에서 한 번만 깎이기 때문입니다. 135만 원짜리 플래그십은 24개월에 55만 원가량 차이가 나지만, 70만 원짜리 중급기는 38만 원으로 줄어듭니다. 반대로 35만 원짜리 보급기나 자급제 할인이 거의 없는 인기 기종은 통신사 공시지원금이 더 유리할 수 있습니다. 그래서 "무조건 알뜰폰"이 아니라, 아래 공식에 내 조건을 넣어 확인해야 합니다.</p>
 
-    <h3>2. 공시지원금 vs 선택약정 vs 자급제+알뜰폰, 유불리 공식</h3>
+    <h3 id="spl-choice">2. 공시지원금 vs 선택약정 vs 자급제+알뜰폰, 유불리 공식</h3>
     <div class="formula">[A] 자급제 + 알뜰폰 TCO
   = 출고가 × (1 − 자급제 할인율) + 할부이자 + Σ(알뜰폰 월 요금 24개월)
 
@@ -259,7 +341,7 @@
     <p>공시지원금과 선택약정 중 무엇이 유리한지는 <strong>지원금 ÷ (월 요금 × 25% × 24개월)</strong>로 판단합니다. 예를 들어 월 55,000원 요금제라면 선택약정 할인 총액은 55,000 × 25% × 24 = 330,000원입니다. 공시지원금이 33만 원보다 크면 공시지원금이, 작으면 선택약정이 유리합니다. 최근 통신사 공시지원금은 20만~50만 원대가 많아 요금제가 높을수록 선택약정이 유리해지는 구조입니다. 다만 공시지원금은 5G 요금제 6개월 유지 같은 조건이 붙고, 24개월 안에 해지하면 지원금을 반환해야 합니다.</p>
     <p>자급제+알뜰폰과 비교할 때는 <strong>요금 차이의 총합</strong>이 핵심입니다. 통신사 55,000원과 알뜰폰 25,000원의 차이는 월 30,000원, 24개월이면 720,000원입니다. 여기서 자급제가 지원금을 못 받아 생기는 기기값 차이(예: 30만 원)와 할부이자 차이를 빼면 순이익이 됩니다. 즉 <strong>(통신사 월 요금 − 알뜰폰 평균 월 요금) × 24 − (자급제 실구매가 − 통신사 실구매가) > 0</strong>이면 자급제+알뜰폰이 이깁니다. 알뜰폰 프로모션이 6개월만 1만 원대라면 24개월 평균 요금으로 환산해 넣어야 실제와 맞습니다.</p>
 
-    <h3>3. 자급제폰 구매 체크리스트</h3>
+    <h3 id="spl-self">3. 자급제폰 구매 체크리스트</h3>
     <ol>
       <li><strong>자급제 모델명인지 확인</strong> — 같은 이름이라도 통신사 전용 모델은 자급제 개통이 막히거나 펌웨어가 다를 수 있습니다. 모델명 끝자리와 '자급제' 표기를 확인하세요.</li>
       <li><strong>할인율의 실체를 본다</strong> — 카드 즉시할인은 전월 실적·결제일 조건이 붙고, 쿠팡 특가는 로켓배송 재고에 따라 가격이 널뛰었습니다. 계산기에는 <em>조건을 모두 채웠을 때의 실질 할인율</em>을 넣으세요.</li>
@@ -270,7 +352,7 @@
       <li><strong>번호이동 vs 신규</strong> — 기존 번호를 유지하려면 번호이동으로 개통해야 하며, 위약금·할부 잔액이 남아 있으면 먼저 정리해야 합니다.</li>
     </ol>
 
-    <h3>4. 알뜰폰 유심/eSIM 개통 가이드</h3>
+    <h3 id="spl-open">4. 알뜰폰 유심/eSIM 개통 가이드</h3>
     <ol>
       <li><strong>요금제 고르기</strong> — 데이터·통화·문자 사용량을 보고 6개월 프로모션 요금과 이후 정상 요금을 함께 비교합니다. 프로모션만 보고 가입하면 7개월째 청구서에서 놀라게 됩니다.</li>
       <li><strong>유심 또는 eSIM 선택</strong> — 유심은 편의점·온라인에서 3,000~8,800원에 사고, eSIM은 최신 아이폰·갤럭시에서 QR로 개통합니다. 해외 체류가 잦으면 eSIM이 편합니다.</li>
@@ -280,9 +362,8 @@
       <li><strong>자동이체·청구서 확인</strong> — 첫 달은 일할 계산으로 청구됩니다. 프로모션 종료일을 달력에 표시해 두면 요금 인상 시점을 놓치지 않습니다.</li>
     </ol>
 
-    <h3>5. 쿠팡파트너스 제휴 비교 카드 (연동 예정)</h3>
-    <p>아래는 제휴 링크를 붙일 자리입니다. 링크가 연결되기 전에도 실제 구매 판단 기준으로 쓸 수 있게, 확인해야 할 항목만 추렸습니다.</p>
-    <!-- 쿠팡파트너스 링크 삽입 위치: 각 .aff-slot 을 <a class="aff-slot" href="파트너스 링크" rel="sponsored nofollow" target="_blank">최저가 보기</a> 로 교체 -->
+    <h3 id="spl-buy">5. 사기 전에 확인할 항목 — 구매 체크리스트</h3>
+    <p>기기값과 요금제는 판매처마다 조건이 다릅니다. 아래 항목을 순서대로 확인하면 같은 조건에서 몇만 원씩 차이가 나는 일을 줄일 수 있습니다.</p>
     <div class="aff-grid">
       <div class="aff-card">
         <div>
@@ -296,7 +377,7 @@
             <li>색상·용량별 가격 차이</li>
           </ul>
         </div>
-        <span class="aff-slot">제휴 링크 자리 (준비 중)</span>
+        <a class="aff-slot" href="#spl-self">자급제폰 구매 체크리스트 보기</a>
       </div>
       <div class="aff-card">
         <div>
@@ -310,7 +391,7 @@
             <li>해지·환불 규정</li>
           </ul>
         </div>
-        <span class="aff-slot">제휴 링크 자리 (준비 중)</span>
+        <a class="aff-slot" href="#spl-open">알뜰폰 개통 가이드 보기</a>
       </div>
       <div class="aff-card">
         <div>
@@ -324,7 +405,7 @@
             <li>미개통 시 환불 조건</li>
           </ul>
         </div>
-        <span class="aff-slot">제휴 링크 자리 (준비 중)</span>
+        <a class="aff-slot" href="#spl-open">유심·eSIM 준비물 확인</a>
       </div>
     </div>
 
@@ -573,6 +654,15 @@
         + '<td class="num">' + (crows[j].diff >= 0 ? '+' : '-') + won(Math.abs(crows[j].diff)) + '</td></tr>';
     }
     document.querySelector('#splCumulative tbody').innerHTML = chtml;
+
+    SHARE.text = '[SpecPickLab] ' + PAGE_TITLE + '\n'
+      + '자급제+알뜰폰 ' + won(self.total) + ' vs 통신사 약정 ' + won(carrier.total) + '\n'
+      + (diff > 0 ? '자급제+알뜰폰이 ' + won(absDiff) + ' 유리' : diff < 0 ? '통신사 약정이 ' + won(absDiff) + ' 유리' : '두 방법 비용 동일') + '\n'
+      + '기기값 ' + won(price) + ' · 알뜰폰 월 ' + won(baseFee) + ' · 통신사 월 ' + won(planFee) + '\n'
+      + buildShareUrl();
+    var st = { self: self, carrier: carrier, diff: diff, absDiff: absDiff, monthlyGap: monthlyGap, beMonth: beMonth, baseFee: baseFee, promoFee: promoFee, promoMonths: promoMonths, planFee: planFee, subsidy: subsidy, mode: mode };
+    renderChart(st);
+    renderNext(st);
   }
 
   function bindPair(slider, num) {
@@ -639,8 +729,223 @@
     els.device.addEventListener('input', clearQuick);
   }
 
+
+  /* ───── v2: 결과 복사 · 공유 링크 · 비교 막대 · 다음 행동 가이드 ───── */
+  var SHARE = { text: '' };
+
+  function shareBaseUrl() {
+    return location.origin.replace(/\/$/, '') + location.pathname;
+  }
+
+  function flash(btn, label) {
+    if (!btn) { return; }
+    if (!btn.getAttribute('data-label')) { btn.setAttribute('data-label', btn.textContent); }
+    btn.textContent = label;
+    if (btn.className.indexOf('done') < 0) { btn.className += ' done'; }
+    clearTimeout(btn.__timer);
+    btn.__timer = setTimeout(function () {
+      btn.textContent = btn.getAttribute('data-label');
+      btn.className = btn.className.replace(/\s*done/g, '');
+    }, 2000);
+  }
+
+  function copyText(text, btn, label) {
+    function ok() { flash(btn, label); }
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.left = '-1000px';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        var done = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (done) { ok(); } else { window.prompt('아래 내용을 복사하세요', text); }
+      } catch (e) {
+        window.prompt('아래 내용을 복사하세요', text);
+      }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  function showShareRow(url) {
+    var row = document.getElementById('splShareRow');
+    if (!row) { return; }
+    row.hidden = false;
+    row.innerHTML = '공유 링크: <a href="' + url.replace(/"/g, '&quot;') + '">' + url + '</a>';
+  }
+
+  function barRow(label, total, segs, max, cls) {
+    var html = '<div class="spl-bar"><div class="spl-bar-top"><span>' + label + '</span><b class="' + (cls || '') + '">' + won(total) + '</b></div><div class="spl-bar-track">';
+    for (var i = 0; i < segs.length; i++) {
+      var w = max > 0 ? (segs[i].v / max) * 100 : 0;
+      if (w <= 0) { continue; }
+      html += '<div class="spl-bar-seg ' + segs[i].c + '" style="width:' + w.toFixed(2) + '%" title="' + segs[i].n + ' · ' + won(segs[i].v) + '"></div>';
+    }
+    return html + '</div></div>';
+  }
+
+  function setNext(slot, tag, title, desc, tips, links) {
+    var box = document.getElementById('splNext');
+    box.setAttribute('data-next-action', slot);
+    box.setAttribute('data-affiliate-slot', slot);
+    document.getElementById('splNextTag').textContent = tag;
+    document.getElementById('splNextTitle').textContent = title;
+    document.getElementById('splNextDesc').textContent = desc;
+    var list = document.getElementById('splNextList'), html = '', i;
+    for (i = 0; i < tips.length; i++) { html += '<li>' + tips[i] + '</li>'; }
+    list.innerHTML = html;
+    var linksEl = document.getElementById('splNextLinks'), lh = '';
+    for (i = 0; i < links.length; i++) {
+      lh += '<a class="spl-next-link" href="' + links[i][1] + '">' + links[i][0] + ' →</a>';
+    }
+    linksEl.innerHTML = lh;
+  }
+
+  function bindShare() {
+    var copyBtn = document.getElementById('splCopyResult');
+    var linkBtn = document.getElementById('splCopyLink');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () { copyText(SHARE.text, copyBtn, '✓ 복사됨'); });
+    }
+    if (linkBtn) {
+      linkBtn.addEventListener('click', function () {
+        var url = buildShareUrl();
+        showShareRow(url);
+        copyText(url, linkBtn, '✓ 링크 복사됨');
+        var q = shareParams().toString();
+        if (window.history && history.replaceState) {
+          try { history.replaceState(null, '', location.pathname + (q ? '?' + q : '')); } catch (e) {}
+        }
+      });
+    }
+  }
+
+  function bindQueryInputs(els) {
+    var i;
+    for (i = 0; i < els.length; i++) {
+      els[i].addEventListener('change', function () {
+        var q = shareParams().toString();
+        if (window.history && history.replaceState) {
+          try { history.replaceState(null, '', location.pathname + (q ? '?' + q : '')); } catch (e) {}
+        }
+      });
+    }
+  }
+
+  var PAGE_TITLE = '자급제폰 + 알뜰폰 vs 통신사 약정 24개월 총유지비 비교기';
+
+  function shareParams() {
+    var p = new URLSearchParams();
+    p.set('dev', els.device.value);
+    p.set('disc', els.discNum.value);
+    p.set('inst', els.installment.checked ? '1' : '0');
+    p.set('pf', els.promoNum.value);
+    p.set('pm', els.promoMonths.value);
+    p.set('mf', els.mvnoNum.value);
+    p.set('cf', els.carrierNum.value);
+    p.set('mode', (document.querySelector('input[name="splSubsidyMode"]:checked') || {}).value || 'public');
+    p.set('sub', els.subsidyNum.value);
+    return p;
+  }
+
+  function buildShareUrl() {
+    var q = shareParams().toString();
+    return shareBaseUrl() + (q ? '?' + q : '');
+  }
+
+  function applyQuery() {
+    var p = new URLSearchParams(location.search);
+    if (!p.toString()) { return false; }
+    function num(el, key) {
+      if (!p.has(key)) { return; }
+      var n = Number(p.get(key));
+      if (isFinite(n)) { el.value = n; }
+    }
+    num(els.device, 'dev');
+    num(els.discNum, 'disc');
+    num(els.promoNum, 'pf');
+    num(els.promoMonths, 'pm');
+    num(els.mvnoNum, 'mf');
+    num(els.carrierNum, 'cf');
+    num(els.subsidyNum, 'sub');
+    if (p.has('inst')) { els.installment.checked = p.get('inst') === '1'; }
+    if (p.has('mode')) {
+      var m = p.get('mode') === 'select' ? 'select' : 'public';
+      var radio = document.querySelector('input[name="splSubsidyMode"][value="' + m + '"]');
+      if (radio) { radio.checked = true; }
+    }
+    var btns = els.presets.getElementsByTagName('button');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].className = Number(btns[i].getAttribute('data-price')) === Number(els.device.value) ? 'spl-chip active' : 'spl-chip';
+    }
+    clearQuick();
+    return true;
+  }
+
+  function renderChart(st) {
+    var max = Math.max(st.self.total, st.carrier.total, 1);
+    var selfWin = st.diff > 0, carrierWin = st.diff < 0;
+    document.getElementById('splChartBars').innerHTML =
+      barRow('자급제 + 알뜰폰 (24개월)', st.self.total, [{ c: selfWin ? 'win' : 'lose', v: st.self.total, n: '자급제+알뜰폰 총유지비' }], max, selfWin ? 'good' : '') +
+      barRow('통신사 약정 (24개월)', st.carrier.total, [{ c: carrierWin ? 'win' : 'lose', v: st.carrier.total, n: '통신사 약정 총유지비' }], max, carrierWin ? 'good' : '');
+    var note = document.getElementById('splChartNote');
+    if (st.diff === 0) {
+      note.textContent = '두 방법의 24개월 총비용이 같습니다. 초기 부담이 적은 쪽을 고르면 됩니다.';
+      return;
+    }
+    note.innerHTML = '24개월 차액 <strong>' + won(st.absDiff) + '</strong> · 월평균 ' + won(st.monthlyGap) + ' 차이입니다. 기기값 차이는 한 번이지만 요금 차이는 24개월 내내 쌓입니다.';
+  }
+
+  function renderNext(st) {
+    if (st.diff === 0) {
+      setNext('mvno-tie', '무승부',
+        '두 방법의 24개월 비용이 같습니다 — 초기 부담이 적은 쪽을 고르세요',
+        '자급제는 기기값을 먼저 내고 요금이 싸며, 통신사 약정은 기기값을 나눠 내고 요금이 높습니다.',
+        ['해지 가능성이 있다면 자급제 쪽이 안전합니다. 공시지원금을 받고 24개월 안에 해지하면 반환금이 붙습니다.',
+         '유심 3,000~8,800원과 eSIM 개통 수수료는 어느 쪽이든 별도입니다.'],
+        [['공시지원금 vs 선택약정 공식', '#spl-choice'], ['알뜰폰 개통 가이드', '#spl-open']]);
+      return;
+    }
+    if (st.diff > 0) {
+      setNext('mvno-self-win', '자급제+알뜰폰 ' + won(st.absDiff) + ' 유리',
+        '24개월 ' + won(st.absDiff) + ' 절감 — 유심비와 프로모션 종료일을 확인하세요',
+        '월평균 ' + won(st.monthlyGap) + '씩 아끼는 조건이고, ' + (st.beMonth > 0 ? st.beMonth + '개월째부터 누적 지출이 통신사 약정보다 작아집니다.' : '24개월 안에 누적 지출이 역전됩니다.'),
+        [(st.promoMonths > 0 && st.baseFee > st.promoFee)
+          ? '알뜰폰 프로모션이 끝나면 월 요금이 <b>' + won(st.baseFee - st.promoFee) + '</b> 오릅니다. ' + st.promoMonths + '개월째 청구서를 꼭 확인하세요.'
+          : '알뜰폰 요금은 프로모션 없이도 통신사 요금제보다 낮게 유지됩니다. 같은 데이터량으로 비교했는지 확인하세요.',
+         '유심 3,000~8,800원, eSIM 개통 수수료가 별도로 붙습니다. 카드 무이자 할부라면 계산기의 할부 이자를 해제해야 실제와 맞습니다.'],
+        [['자급제폰 구매 체크리스트', '#spl-self'], ['자급제폰을 해외직구한다면 관부가세 계산', '/tools/overseas-tax-calculator.html']]);
+      return;
+    }
+    var opt = st.planFee * 0.25 * 24;
+    var ratio = opt > 0 ? (st.subsidy / opt) : 0;
+    setNext('mvno-carrier-win', '통신사 약정 ' + won(st.absDiff) + ' 유리',
+      st.mode === 'public' ? '공시지원금이 선택약정 25%보다 큰 조건입니다' : '선택약정 25%가 유리한 조건입니다',
+      st.mode === 'public'
+        ? '지원금 ' + won(st.subsidy) + ' ÷ 선택약정 할인 총액 ' + won(opt) + ' = ' + ratio.toFixed(2) + '배입니다. 1배를 넘으면 공시지원금이 유리합니다.'
+        : '요금제를 낮추면 할인액도 함께 줄어듭니다. 지금 조건은 월 ' + won(st.planFee * 0.25) + '씩 24개월 할인입니다.',
+      [st.mode === 'public'
+        ? '공시지원금은 5G 요금제 6개월 유지 같은 조건이 붙고, 24개월 안에 해지하면 지원금을 반환해야 합니다.'
+        : '선택약정은 기기값 할인이 아니라 요금 할인입니다. 요금제를 바꾸면 할인액이 달라지니 24개월 유지 가능한 요금제로 계산하세요.',
+       '알뜰폰 요금이 월 ' + won(st.baseFee) + '까지 오르면 자급제 우위가 사라집니다. 같은 데이터량 기준으로 다시 넣어 보세요.'],
+      [['공시지원금 vs 선택약정 공식', '#spl-choice'], ['알뜰폰 개통 가이드', '#spl-open']]);
+  }
+
+  bindShare();
+  bindQueryInputs([els.device, els.discNum, els.promoNum, els.promoMonths, els.mvnoNum, els.carrierNum, els.subsidyNum, els.installment]);
+  applyQuery();
   update();
 })();
+
 </script>
 </body>
 </html>
