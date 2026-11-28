@@ -108,10 +108,10 @@
     <div class="spl-quick">
       <span class="spl-quick-label">⚡ 원클릭 프리셋 <span class="spl-quick-note">· 누르면 국가·통화·금액·품목이 채워지고 바로 계산됩니다</span></span>
       <div class="spl-presets" id="splQuickPresets">
-        <button type="button" class="spl-chip" data-origin="us-listed" data-goods="180" data-currency="USD" data-item="13|의류·신발">🇺🇸 미국 $180 <span class="spl-chip-sub">면세 체감</span></button>
-        <button type="button" class="spl-chip" data-origin="us-listed" data-goods="280" data-currency="USD" data-item="13|의류·신발">🇺🇸 미국 $280</button>
-        <button type="button" class="spl-chip" data-origin="other-listed" data-goods="500" data-currency="EUR" data-item="8|가방·지갑">🇪🇺 유럽 €500</button>
-        <button type="button" class="spl-chip" data-origin="other-listed" data-goods="45000" data-currency="JPY" data-item="8|화장품">🇯🇵 일본 ¥45,000</button>
+        <button type="button" class="spl-chip" data-origin="us-listed" data-goods="180" data-ship="20" data-currency="USD" data-item="13|의류·신발">🇺🇸 미국 $180 <span class="spl-chip-sub">면세 체감</span></button>
+        <button type="button" class="spl-chip" data-origin="us-listed" data-goods="280" data-ship="20" data-currency="USD" data-item="13|의류·신발">🇺🇸 미국 $280</button>
+        <button type="button" class="spl-chip" data-origin="other-listed" data-goods="500" data-ship="20" data-currency="EUR" data-item="8|가방·지갑">🇪🇺 유럽 €500</button>
+        <button type="button" class="spl-chip" data-origin="other-listed" data-goods="45000" data-ship="2500" data-currency="JPY" data-item="8|화장품">🇯🇵 일본 ¥45,000</button>
       </div>
     </div>
 
@@ -561,7 +561,8 @@
       }
       els.goods.value = goods;
       els.localShip.value = 0;
-      els.intlShip.value = 20;
+      var ship = el.getAttribute('data-ship');
+      els.intlShip.value = ship ? Number(ship) : 20;
       els.insurance.value = 0;
       if (item) { els.item.value = item; }
       update();
