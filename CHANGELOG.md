@@ -1,6 +1,18 @@
 # 변경 이력
 
-더실속(thesilsok.com) 소스 변경 이력입니다. 배포는 Cloudflare Pages `thesilsok` 프로젝트에 대시보드에서 파일을 직접 업로드하는 방식이며, Git 푸시로 자동 배포되지 않습니다.
+더실속(thesilsok.com) 소스 변경 이력입니다. 배포는 Cloudflare Pages `thesilsok` 프로젝트에 wrangler(Pages:Edit 임시 토큰)로 직접 업로드하는 방식이며, Git 푸시로 자동 배포되지 않습니다.
+
+## V1.2.2 — 2026-11-29 (V1.2 + 로고 시스템 v2 통합 · thesilsok.com 정식 운영 배포)
+
+브랜치: `release/v1.2-logo` (`v1.2-dev` `fc6b637` + `logo-silsok-update` `59e338f` 병합) · Production: Cloudflare Pages `thesilsok`(`--branch=main`) · 도메인 `https://thesilsok.com`
+테스트: Golden 224/224 · jsdom 47/47 · UI 정합성 157/157 · 27페이지 × 5뷰포트(360·390·430·768·1280) 로고 로드·가로 넘침 0 · 콘솔 오류 0
+검증: 운영 HTML 29개 중 `noindex` 0건(`404.html`의 `noindex, follow` 1건만 유지) · `robots.txt` `Disallow: /` 없음(`Yeti`·`Yeti-Mobile` `Allow: /` 유지)
+
+### 통합 내용
+- V1.2 계산엔진(`policy-data.js`·`calc-engine.js`·`calc-ui.js`·`calc-ui.css`) + 계산기 8종·가이드 6편·CALCULATION_SPEC·ROADMAP
+- 로고 시스템 v2(`logo-primary`·`logo-dark`·`logo-compact`·`logo-ko` SVG, `favicon.svg`·`favicon.ico`·`apple-touch-icon.png`·`icon-192/512.png`·`site.webmanifest`·`og-image.png`, `?v=logo20261129` 캐시 버스팅) 전 페이지 헤더·푸터 적용
+- 병합 충돌 해소: `CHANGELOG.md`(양쪽 기록 모두 보존), `tools/freelancer-tax-calculator.html`·`tools/year-end-tax-calculator.html`(V1.2 메타 문구 + 로고 캐시 버스팅 `?v=logo20261129` 동시 반영)
+- 임시 Preview 배포(`v1-2-preview`·`logo-preview` 등) 삭제로 검색 중복 제거
 
 ## V1.2.1 — 2026-11-29 (V1.2 최종 정합성 마무리 · Preview 배포 / 운영 미배포)
 
@@ -73,6 +85,35 @@ Preview 빌드: `node tests/build-preview.mjs` → 새 HTML 29경로 전부 noin
 - 신규: `assets/policy-data.js`, `assets/calc-engine.js`, `assets/calc-ui.js`, `assets/calc-ui.css`, `tests/golden.test.mjs`, `CALCULATION_SPEC.md`, `ROADMAP.md`
 - 수정: `tools/*.html` 8종(계산 로직·입력·결과·출처 블록)
 - 유지: 로고·파비콘·브랜드 컬러·28개 URL·가이드 13편·sitemap·robots
+
+## 로고 시스템 v2 — 2026-11-29 (Preview만 배포 / 운영 미배포)
+
+브랜치: `logo-silsok-update` (base: `main` = `1bb285e`, V1.1 운영 코드) · Preview: `https://logo-preview.thesilsok.pages.dev` (배포 `a02fa097`, 47파일, `noindex, nofollow` 메타 + `X-Robots-Tag` 헤더 + `robots.txt` Disallow 주입)
+독립 작업: `v1.2-dev`(V1.2 계산기 고도화)와 소스가 겹치지 않도록 운영 기준 `main`에서 분기했습니다. 계산 로직·가이드 13편·운영 URL·컬러 시스템·공식 서비스명 `더실속`은 변경하지 않았습니다.
+
+### 새 로고 시스템 (전부 순수 벡터)
+- `assets/logo-primary.svg` — 메인 가로형. 둥근 사각(스쿼클) 계산기 심볼(액정 바 · 2×2 키패드 · 라운드 체크 · 우하단 사선 에메랄드 레이어) + `Silsok.` 다크(Forest `#142E28`) 워드마크 + 에메랄드(Accent `#00BF84`) 마침표
+- `assets/logo-dark.svg` — 다크 배경용 반전형. 흰색 `Silsok.` 워드마크, 동일 심볼·Accent 마침표
+- `assets/logo-compact.svg` — 사선 레이어·그라디언트를 뺀 단색 Primary `#087F60` 플랫 심볼(16/24/32/48/64px 최적화)
+- `assets/logo-ko.svg` — 한글 보조 로고(심볼 + `더실속.`), 소개 페이지 전용
+- 워드마크는 폰트 텍스트가 아니라 **글리프 윤곽선을 `<path>`로 변환**해 임베드 → 폰트 미설치 기기에서도 동일하게 렌더링. 래스터 이미지·Base64 임베드 없음
+- 접근성: 각 SVG에 `<title aria-label="더실속">`, 사용처 `<img alt="더실속">`
+
+### 파비콘 · PWA · OG
+- `favicon.svg`(16px 그리드에 맞춘 굵기 보정) · `favicon.ico`(16/32/48 멀티사이즈) · `apple-touch-icon.png`(180×180, Mint 배경) · `assets/icon-192.png` · `assets/icon-512.png` · `site.webmanifest` 신설
+- `og-image.png`(1200×630) 새 로고로 재제작
+- 캐시 버스팅 `?v=logo20261129` — 아이콘·로고·OG 이미지 전부 교체(구 로고 캐시 혼재 방지)
+
+### 적용 범위
+- 28개 HTML 전 페이지 Header·Footer 로고 교체(헤더 38px / ≤768px 30px / ≤400px 27px, 헤더 높이 64px)
+- 푸터 브랜드 영역 `Silsok.` + `더실속` 병기, 소개 페이지 상단에 한글 보조 로고 추가
+- `assets/site.css` 헤더·푸터 로고 규칙 갱신(구 27px 체크 아이콘 규칙 제거, about 페이지 `nav-links a` 16px margin 잔재 정리)
+
+### 검증 (Chromium 실측)
+- 로컬 빌드: 28개 페이지 × 5뷰포트(360·390·430·768·1280) = **140개 조합 전부 통과** — 가로 넘침(`scrollWidth-clientWidth`) 0, 메뉴 줄바꿈·잘림 없음, 로고 정상 로드, 콘솔 오류 0
+- 320px 추가 확인: 헤더 로고 103px + 메뉴 178px, 겹침·넘침 없음 (about 페이지의 구 `margin-left:16px` 메뉴 규칙이 남아 360px에서 7px 넘치던 문제를 `site.css`에서 정리)
+- Preview 라이브: 동일 140개 조합 재검증 전부 통과, 28개 페이지 전부 `noindex, nofollow`(메타·헤더) 확인, SVG·ICO·PNG·webmanifest 전부 HTTP 200
+- 운영 무변경: `thesilsok.com` 200, 프로덕션 배포 `c973bce3` 그대로
 
 ## V1.1 — 2026-11-28
 
