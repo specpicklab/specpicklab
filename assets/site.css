@@ -235,7 +235,8 @@ footer.site-foot {
 .spl-scope-col { border-radius: 10px; padding: 10px 12px; }
 .spl-scope-col.in { background: var(--mint-soft); border: 1px solid var(--mint-line); }
 .spl-scope-col.out { background: #F9FAFB; border: 1px solid #E5E7EB; }
-.spl-scope-col b { display: block; font-size: 12px; font-weight: 800; margin-bottom: 4px; letter-spacing: 0.01em; }
+.spl-scope-col > b { display: block; font-size: 12px; font-weight: 800; margin-bottom: 4px; letter-spacing: 0.01em; }
+.spl-scope-col li b { display: inline; font-weight: 800; letter-spacing: 0; }
 .spl-scope-col.in b { color: var(--brand-700); }
 .spl-scope-col.out b { color: #6B7280; }
 .spl-scope-col ul { margin: 0; padding-left: 16px; }

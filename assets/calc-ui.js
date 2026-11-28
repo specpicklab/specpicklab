@@ -36,6 +36,8 @@
     }
     return U.formatWon(U.num(n));
   }
+  /** shortWon 결과를 줄바꿈되지 않는 조각으로 감싼 HTML. setHtml과 함께 쓴다. */
+  function shortWonHtml(n) { return '<span class="spl-nowrap">' + esc(shortWon(n)) + '</span>'; }
 
   /* ─────────────── 천 단위 콤마 입력 ─────────────── */
   function onlyDigits(s) { return String(s == null ? '' : s).replace(/[^\d]/g, ''); }
@@ -242,7 +244,7 @@
 
   root.TSUI = {
     $: $, q: q, qa: qa, esc: esc, setText: setText, setHtml: setHtml, show: show,
-    formatNum: U.formatNum, formatWon: U.formatWon, formatPct: U.formatPct, shortWon: shortWon,
+    formatNum: U.formatNum, formatWon: U.formatWon, formatPct: U.formatPct, shortWon: shortWon, shortWonHtml: shortWonHtml,
     bindComma: bindComma, fieldValue: fieldValue, setValue: setValue,
     bars: bars, next: next, stats: stats,
     copy: copy, shareUrl: shareUrl, param: param, bindShare: bindShare, showShareRow: showShareRow,

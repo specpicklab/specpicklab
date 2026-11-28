@@ -633,7 +633,7 @@
       else if (diff > 0) { badge.textContent = '월 ' + W(diff) + ' 증가'; badge.className = 'spl-rec-price refund'; }
       else { badge.textContent = '변동 없음'; badge.className = 'spl-rec-price'; }
     }
-    UI.setText('splRecCap', '연봉 ' + UI.shortWon(inp.annual) + ' · 식대 ' + UI.shortWon(inp.meal) + ' · 부양 ' + inp.dependents + '명 · 고용보험 '
+    UI.setHtml('splRecCap', '연봉 ' + UI.shortWonHtml(inp.annual) + ' · 식대 ' + UI.shortWonHtml(inp.meal) + ' · 부양 ' + inp.dependents + '명 · 고용보험 '
       + (inp.employmentPlan ? '1.0% 정부안 반영' : '0.9% 확정만 반영'));
 
     /* 진단 */

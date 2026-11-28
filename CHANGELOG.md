@@ -4,7 +4,7 @@
 
 ## V1.2.1 — 2026-11-29 (V1.2 최종 정합성 마무리 · Preview 배포 / 운영 미배포)
 
-브랜치: `v1.2-dev`(`e6b5938`) · Preview: `v1-2-preview.thesilsok.pages.dev`(`noindex, nofollow` 주입, 최종 배포 `96a00717` · 선행 배포 `821748aa`·`968ae7ef`) · 운영 `thesilsok.com` 무변경
+브랜치: `v1.2-dev`(`e6b5938`) · Preview: `v1-2-preview.thesilsok.pages.dev`(`noindex, nofollow` 주입, 최종 배포 `cabc6a70` · 선행 배포 `821748aa`·`968ae7ef`·`96a00717`·`4a880db6`) · 운영 `thesilsok.com` 무변경
 Preview 빌드: `node tests/build-preview.mjs` → 새 HTML 29경로 전부 noindex + `robots.txt` 전체 차단(저장소 원본에는 noindex 없음)
 테스트: Golden 224/224 · jsdom 시나리오 47/47 · UI 정합성 157/157
 

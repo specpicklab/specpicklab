@@ -707,8 +707,7 @@
       refundValue = '기납부 입력 시';
     }
     UI.setText('splWinner', headline);
-    UI.setText('splStickyK', r.refund == null ? '예상 연말정산 절세 혜택' : (r.refund >= 0 ? '예상 연말정산 환급액' : '예상 연말정산 추가 납부'));
-    UI.setText('splRecCap', '총급여 ' + UI.shortWon(r.inputs.gross) + ' · 월세 ' + UI.shortWon(r.rentBase) + ' · 카드 ' + UI.shortWon(r.totalSpend) + ' · 연금 ' + UI.shortWon(r.pensionBase) + ' 기준');
+    UI.setHtml('splRecCap', '총급여 ' + UI.shortWonHtml(r.inputs.gross) + ' · 월세 ' + UI.shortWonHtml(r.rentBase) + ' · 카드 ' + UI.shortWonHtml(r.totalSpend) + ' · 연금 ' + UI.shortWonHtml(r.pensionBase) + ' 기준');
     var badge = document.getElementById('splRefundBadge');
     if (badge) { badge.textContent = badgeText; badge.className = badgeCls; }
 
@@ -783,7 +782,8 @@
       + '예상 절세 혜택 ' + W(r.totalSaving) + ' (월세 ' + W(r.rentSaving) + ' + 카드 ' + W(r.cardSaving) + ' + 연금 ' + W(r.pensionSaving) + ')\n'
       + (r.refund == null
         ? '기납부세액 미입력 — 실제 환급·납부액은 기납부세액에 따라 달라집니다\n'
-        : (r.refund >= 0 ? '예상 환급액 ' : '추가 납부 예상액 ') + W(Math.abs(r.refund)) + '\n')
+        : (r.refund >= 0 ? '예상 환급액 ' : '추가 납부 예상액 ') + W(Math.abs(r.refund)) + '\n'
+          + '실제 환급·납부액은 기납부세액에 따라 달라집니다\n')
       + location.origin + '/tools/year-end-tax-calculator';
   }
 
@@ -1314,7 +1314,7 @@
 
 
 <div id="splSticky" role="region" aria-label="실시간 계산 요약" aria-hidden="true">
-  <div class="spl-sticky-txt"><span class="spl-sticky-k" id="splStickyK">예상 연말정산 절세 혜택</span><strong class="spl-sticky-v" id="splStickyVal">계산 중…</strong></div>
+  <div class="spl-sticky-txt"><span class="spl-sticky-k" id="splStickyK">연말정산</span><strong class="spl-sticky-v" id="splStickyVal">계산 중…</strong></div>
   <button type="button" class="spl-sticky-go" id="splStickyGo">상세 결과 보기</button>
 </div>
 <script>
