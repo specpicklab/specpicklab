@@ -332,7 +332,7 @@
   <article class="guide">
     <h2>연말정산은 '12월에 끝나는' 정산입니다</h2>
     <p>연말정산은 이듬해 1~2월에 회사가 대신 신고하지만, <strong>공제 대상이 되는 결정은 대부분 12월 31일에 굳습니다</strong>. 연금저축·IRP 납입, 카드 사용액, 월세 지급 내역이 모두 그 해 12월 31일 기준으로 확정되기 때문입니다. 2월에 서류를 받아보고 나서 "왜 환급이 이렇게 적지"를 깨닫는 경우의 대부분은 12월에 아무것도 하지 않았기 때문입니다. 이 계산기는 그 세 가지 공제를 한 화면에서 합산해, 남은 기간에 무엇을 더 해야 하는지 숫자로 보여줍니다.</p>
-    <p>세 가지 공제는 성격이 서로 다릅니다. <strong>월세와 연금저축·IRP는 세액공제</strong>라서 계산된 금액이 세금에서 그대로 빠지고, <strong>카드 사용액은 소득공제</strong>라서 과세표준을 줄여 한계세율만큼만 세금이 줄어듭니다. 같은 300만 원이라도 세액공제면 최대 49만 5,000원, 소득공제면 16.5% 구간에서 49만 5,000원, 6.6% 구간에서는 19만 8,000원이 됩니다. 그래서 "카드 실적을 채우는 것"보다 "연금저축 한도를 채우는 것"이 먼저입니다.</p>
+    <p>세 가지 공제는 성격이 서로 다릅니다. <strong>월세와 연금저축·IRP는 세액공제</strong>라서 계산된 금액이 세금에서 그대로 빠지고, <strong>카드 사용액은 소득공제</strong>라서 과세표준을 줄여 한계세율만큼만 세금이 줄어듭니다. 같은 100만 원이라도 세액공제면 100만 원이 그대로 세금에서 빠지지만, 소득공제면 16.5% 구간에서 16만 5,000원, 6.6% 구간에서는 6만 6,000원만 줄어듭니다. 그래서 "카드 실적을 채우는 것"보다 "연금저축 한도를 채우는 것"이 먼저입니다.</p>
 
     <h3>1. 2026년 귀속 공제 요율표</h3>
     <div class="cmp">
@@ -440,6 +440,7 @@
   function won(n) { return group(n) + '원'; }
   function man(n) { return (n / 10000).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
   function pct(r) { return (Math.round(r * 1000) / 10).toFixed(1).replace('.0', '') + '%'; }
+  function manUnit(n) { return n > 0 ? man(n) + '만 원' : '0원'; }
 
   function wageDeduction(g) {
     if (g <= 5000000) { return g * 0.7; }
@@ -569,8 +570,8 @@
     }
 
     document.getElementById('splRecCap').textContent =
-      '총급여 ' + man(r.gross) + '만 · 월세 ' + (r.rentBase > 0 ? man(r.rentBase) + '만' : '0원')
-        + ' · 카드 ' + man(r.cardTotal) + '만 · 연금 ' + man(r.penBase) + '만 원 기준';
+      '총급여 ' + manUnit(r.gross) + ' · 월세 ' + manUnit(r.rentBase)
+        + ' · 카드 ' + manUnit(r.cardTotal) + ' · 연금 ' + manUnit(r.penBase) + ' 기준';
 
     /* 진단 문구 */
     var warn = document.getElementById('splWarn');
