@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SpecPickLab — 실전 스펙 비교 &amp; ROI 계산기 도구 모음</title>
+<meta name="description" content="AI 구독, 가전 유지비, 업무 자동화까지 직접 값을 입력해 손익을 따져보는 SpecPickLab 인터랙티브 계산기 &amp; 비교 가이드입니다.">
+<style>
+  :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #4f46e5; --border: #e2e8f0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+  header { background: #fff; border-bottom: 1px solid var(--border); }
+  .nav { max-width: 960px; margin: 0 auto; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .brand { font-size: 20px; font-weight: 800; color: var(--accent); text-decoration: none; }
+  .nav-links a { margin-left: 18px; color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; }
+  .nav-links a:hover { color: var(--accent); }
+  main { max-width: 960px; margin: 0 auto; padding: 36px 20px 60px; }
+  .hero { background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 100%); border: 1px solid #c7d2fe; border-radius: 18px; padding: 32px 28px; margin-bottom: 32px; }
+  .hero h1 { margin: 0 0 10px; font-size: 28px; line-height: 1.3; }
+  .hero p { margin: 0; color: #334155; font-size: 15px; max-width: 680px; }
+  .section-title { font-size: 18px; font-weight: 800; margin: 0 0 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 700; color: var(--accent); background: #eef2ff; padding: 3px 9px; border-radius: 999px; margin-bottom: 10px; }
+  .tag.soon { color: #64748b; background: #f1f5f9; }
+  .card h2 { margin: 0 0 8px; font-size: 18px; }
+  .card p { margin: 0 0 16px; font-size: 14px; color: var(--muted); }
+  .btn { display: inline-block; text-align: center; padding: 10px 14px; border-radius: 10px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; }
+  .btn.disabled { background: #e2e8f0; color: #64748b; pointer-events: none; }
+  footer { border-top: 1px solid var(--border); background: #fff; padding: 24px 20px; font-size: 13px; color: var(--muted); }
+  .foot-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  .foot-links a { color: var(--muted); text-decoration: none; margin-right: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <nav class="nav">
+    <a class="brand" href="/">SpecPickLab</a>
+    <div class="nav-links">
+      <a href="/tools/ai-roi-calculator.html">AI ROI 계산기</a>
+      <a href="/about.html">소개</a>
+      <a href="/contact.html">문의</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>숫자와 스펙으로 직접 따져보는<br>실전 비교 · ROI 계산기</h1>
+    <p>SpecPickLab은 감에 의존한 추천 대신, 사용자의 실제 사용량과 비용 데이터를 바탕으로 손익분기와 최적의 선택을 계산해 주는 인터랙티브 도구 및 비교 가이드 플랫폼입니다.</p>
+  </section>
+
+  <h2 class="section-title">이용 가능한 도구</h2>
+  <div class="grid">
+    <article class="card">
+      <div>
+        <span class="tag">LIVE · AI/생산성</span>
+        <h2>AI 유료 구독 가성비 &amp; ROI 계산기</h2>
+        <p>주간 사용 시간과 시급을 기준으로 ChatGPT Plus, Claude Pro, Gemini Advanced 중 본전을 뽑는 최적 플랜을 계산합니다.</p>
+      </div>
+      <a class="btn" href="/tools/ai-roi-calculator.html">계산기 바로 쓰기</a>
+    </article>
+
+    <article class="card">
+      <div>
+        <span class="tag soon">준비 중 · 가전/생활</span>
+        <h2>가전제품 누진세 포함 전기세 계산기</h2>
+        <p>소비전력(W)과 하루 사용 시간을 입력하면 주택용 누진 구간을 반영한 실제 월간 전기요금 상승분을 계산합니다.</p>
+      </div>
+      <span class="btn disabled">오픈 준비 중</span>
+    </article>
+
+    <article class="card">
+      <div>
+        <span class="tag soon">준비 중 · 실무/세무</span>
+        <h2>직장인 월세 세액공제 환급 시뮬레이터</h2>
+        <p>총급여와 월세 납입액을 입력해 예상 세액공제 환급액과 경정청구 가능 여부를 미리 확인합니다.</p>
+      </div>
+      <span class="btn disabled">오픈 준비 중</span>
+    </article>
+  </div>
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <span>© 2026 SpecPickLab. All rights reserved.</span>
+    <div class="foot-links">
+      <a href="/about.html">사이트 소개</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="/terms.html">이용약관</a>
+      <a href="/contact.html">문의하기</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
