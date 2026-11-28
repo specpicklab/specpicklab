@@ -44,6 +44,13 @@
   .spl-chip { border: 1px solid #c7d2fe; background: #fff; color: #4338ca; font-size: 12.5px; font-weight: 700; padding: 6px 11px; border-radius: 999px; cursor: pointer; font-family: inherit; line-height: 1.4; }
   .spl-chip:hover { background: #eef2ff; }
   .spl-chip.active { background: #4f46e5; color: #fff; border-color: #4f46e5; }
+  .spl-quick { border: 1px solid #c7d2fe; background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 100%); border-radius: 14px; padding: 12px 14px 13px; margin: 0 0 18px; }
+  .spl-quick-label { display: block; font-size: 12px; font-weight: 800; color: #4338ca; margin-bottom: 9px; }
+  .spl-quick-label .spl-quick-note { font-weight: 600; color: #6366f1; }
+  .spl-quick .spl-presets { margin-top: 0; }
+  .spl-quick .spl-chip { background: #fff; }
+  .spl-quick .spl-chip.active { background: #4f46e5; }
+  .spl-chip-sub { font-weight: 600; opacity: .72; font-size: 11.5px; }
   .spl-result { background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 100%); border: 1px solid #c7d2fe; border-radius: 14px; padding: 18px; }
   .spl-rec-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
   .spl-rec-name { font-size: 25px; font-weight: 800; color: #312e81; line-height: 1.25; }
@@ -97,6 +104,16 @@
     <span class="spl-badge">SpecPickLab 인터랙티브 도구 #5</span>
     <h1 class="spl-title">해외직구 관부가세 &amp; 총 결제액 계산기<br><span style="font-size:18px;color:#4338ca">미국 $200 · 기타 국가 $150 면세 기준</span></h1>
     <p class="spl-sub">발송 국가와 통관 방식, 물품 가격·배송비·환율, 품목별 관세율을 넣으면 <strong>면세 여부</strong>와 <strong>예상 관세·부가세</strong>, <strong>카드 수수료까지 포함한 총 원화 결제액</strong>을 계산합니다.</p>
+
+    <div class="spl-quick">
+      <span class="spl-quick-label">⚡ 원클릭 프리셋 <span class="spl-quick-note">· 누르면 국가·통화·금액·품목이 채워지고 바로 계산됩니다</span></span>
+      <div class="spl-presets" id="splQuickPresets">
+        <button type="button" class="spl-chip" data-origin="us-listed" data-goods="180" data-currency="USD" data-item="13|의류·신발">🇺🇸 미국 $180 <span class="spl-chip-sub">면세 체감</span></button>
+        <button type="button" class="spl-chip" data-origin="us-listed" data-goods="280" data-currency="USD" data-item="13|의류·신발">🇺🇸 미국 $280</button>
+        <button type="button" class="spl-chip" data-origin="other-listed" data-goods="500" data-currency="EUR" data-item="8|가방·지갑">🇪🇺 유럽 €500</button>
+        <button type="button" class="spl-chip" data-origin="other-listed" data-goods="45000" data-currency="JPY" data-item="8|화장품">🇯🇵 일본 ¥45,000</button>
+      </div>
+    </div>
 
     <div class="spl-grid">
       <div class="spl-field spl-wide">
@@ -515,6 +532,45 @@
   els.intlShip.addEventListener('input', update);
   els.insurance.addEventListener('input', update);
   els.dutyRate.addEventListener('input', update);
+
+  // 상단 원클릭 프리셋: 국가·통화·금액·품목을 채우고 즉시 계산
+  var quickBox = document.getElementById('splQuickPresets');
+
+  function clearQuick() {
+    if (!quickBox) { return; }
+    var b = quickBox.getElementsByTagName('button');
+    for (var i = 0; i < b.length; i++) { b[i].className = 'spl-chip'; }
+  }
+
+  if (quickBox) {
+    quickBox.addEventListener('click', function (e) {
+      var el = e.target;
+      while (el && el !== quickBox && el.tagName !== 'BUTTON') { el = el.parentNode; }
+      if (!el || el.tagName !== 'BUTTON') { return; }
+      var goods = Number(el.getAttribute('data-goods'));
+      if (!isFinite(goods) || goods <= 0) { return; }
+      var currency = el.getAttribute('data-currency');
+      var origin = el.getAttribute('data-origin');
+      var item = el.getAttribute('data-item');
+      clearQuick();
+      el.className = 'spl-chip active';
+      if (origin) { els.origin.value = origin; }
+      if (currency && RATES[currency]) {
+        els.currency.value = currency;
+        els.rate.value = RATES[currency];
+      }
+      els.goods.value = goods;
+      els.localShip.value = 0;
+      els.intlShip.value = 20;
+      els.insurance.value = 0;
+      if (item) { els.item.value = item; }
+      update();
+    });
+    els.goods.addEventListener('input', clearQuick);
+    els.origin.addEventListener('change', clearQuick);
+    els.currency.addEventListener('change', clearQuick);
+    els.item.addEventListener('change', clearQuick);
+  }
 
   update();
 })();

@@ -41,6 +41,13 @@
   .spl-chip { border: 1px solid #c7d2fe; background: #fff; color: #4338ca; font-size: 12.5px; font-weight: 700; padding: 6px 11px; border-radius: 999px; cursor: pointer; font-family: inherit; line-height: 1.4; }
   .spl-chip:hover { background: #eef2ff; }
   .spl-chip.active { background: #4f46e5; color: #fff; border-color: #4f46e5; }
+  .spl-quick { border: 1px solid #c7d2fe; background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 100%); border-radius: 14px; padding: 12px 14px 13px; margin: 0 0 18px; }
+  .spl-quick-label { display: block; font-size: 12px; font-weight: 800; color: #4338ca; margin-bottom: 9px; }
+  .spl-quick-label .spl-quick-note { font-weight: 600; color: #6366f1; }
+  .spl-quick .spl-presets { margin-top: 0; }
+  .spl-quick .spl-chip { background: #fff; }
+  .spl-quick .spl-chip.active { background: #4f46e5; }
+  .spl-chip-sub { font-weight: 600; opacity: .72; font-size: 11.5px; }
   .spl-radios { display: flex; gap: 8px; flex-wrap: wrap; }
   .spl-radio { flex: 1 1 140px; display: flex; align-items: center; gap: 8px; padding: 11px 12px; border: 1px solid #d1d5db; border-radius: 10px; background: #fff; font-size: 13.5px; font-weight: 600; cursor: pointer; line-height: 1.4; }
   .spl-radio input { accent-color: #4f46e5; margin: 0; }
@@ -108,6 +115,16 @@
     <span class="spl-badge">SpecPickLab 인터랙티브 도구 #3</span>
     <h1 class="spl-title">자급제폰 + 알뜰폰 vs 통신사 약정<br>24개월 총유지비(TCO) 비교기</h1>
     <p class="spl-sub">기기값과 요금제, 공시지원금·선택약정 25%, 할부 이자까지 24개월 총지출로 환산해 <strong>어느 쪽이 얼마나 유리한지</strong>와 <strong>손익분기 개월</strong>을 계산합니다.</p>
+
+    <div class="spl-quick">
+      <span class="spl-quick-label">⚡ 원클릭 프리셋 <span class="spl-quick-note">· 누르면 기기값이 채워지고 바로 계산됩니다</span></span>
+      <div class="spl-presets" id="splQuickPresets">
+        <button type="button" class="spl-chip" data-price="1550000">📱 아이폰 17 Pro <span class="spl-chip-sub">155만 원</span></button>
+        <button type="button" class="spl-chip" data-price="1250000">📱 아이폰 17 <span class="spl-chip-sub">125만 원</span></button>
+        <button type="button" class="spl-chip" data-price="1700000">📱 갤럭시 S26 울트라 <span class="spl-chip-sub">170만 원</span></button>
+        <button type="button" class="spl-chip" data-price="1150000">📱 갤럭시 S26 <span class="spl-chip-sub">115만 원</span></button>
+      </div>
+    </div>
 
     <div class="spl-grid">
       <div class="spl-field spl-wide">
@@ -593,6 +610,34 @@
       buttons[i].className = buttons[i].getAttribute('data-price') === els.device.value ? 'spl-chip active' : 'spl-chip';
     }
   });
+
+  // 상단 원클릭 프리셋: 기기 출고가를 채우고 즉시 계산
+  var quickBox = document.getElementById('splQuickPresets');
+
+  function clearQuick() {
+    if (!quickBox) { return; }
+    var b = quickBox.getElementsByTagName('button');
+    for (var i = 0; i < b.length; i++) { b[i].className = 'spl-chip'; }
+  }
+
+  if (quickBox) {
+    quickBox.addEventListener('click', function (e) {
+      var el = e.target;
+      while (el && el !== quickBox && el.tagName !== 'BUTTON') { el = el.parentNode; }
+      if (!el || el.tagName !== 'BUTTON') { return; }
+      var price = Number(el.getAttribute('data-price'));
+      if (!isFinite(price) || price <= 0) { return; }
+      clearQuick();
+      el.className = 'spl-chip active';
+      els.device.value = price;
+      var buttons = els.presets.getElementsByTagName('button');
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].className = Number(buttons[i].getAttribute('data-price')) === price ? 'spl-chip active' : 'spl-chip';
+      }
+      update();
+    });
+    els.device.addEventListener('input', clearQuick);
+  }
 
   update();
 })();

@@ -32,6 +32,19 @@
   .spl-val { color: #4f46e5; font-weight: 800; }
   .spl-field input[type="range"] { width: 100%; accent-color: #4f46e5; cursor: pointer; }
   .spl-select { width: 100%; padding: 9px 11px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; background: #fff; }
+  .spl-field input[type="number"] { width: 100%; padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; font-family: inherit; background: #fff; color: #0f172a; }
+  .spl-hint { margin: 8px 0 0; font-size: 12px; color: #6b7280; line-height: 1.5; }
+  .spl-presets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .spl-chip { border: 1px solid #c7d2fe; background: #fff; color: #4338ca; font-size: 12.5px; font-weight: 700; padding: 6px 11px; border-radius: 999px; cursor: pointer; font-family: inherit; line-height: 1.4; }
+  .spl-chip:hover { background: #eef2ff; }
+  .spl-chip.active { background: #4f46e5; color: #fff; border-color: #4f46e5; }
+  .spl-quick { border: 1px solid #c7d2fe; background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 100%); border-radius: 14px; padding: 12px 14px 13px; margin: 0 0 18px; }
+  .spl-quick-label { display: block; font-size: 12px; font-weight: 800; color: #4338ca; margin-bottom: 9px; }
+  .spl-quick-label .spl-quick-note { font-weight: 600; color: #6366f1; }
+  .spl-quick .spl-presets { margin-top: 0; }
+  .spl-quick .spl-chip { background: #fff; }
+  .spl-quick .spl-chip.active { background: #4f46e5; }
+  .spl-chip-sub { font-weight: 600; opacity: .72; font-size: 11.5px; }
   .spl-result { background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 100%); border: 1px solid #c7d2fe; border-radius: 14px; padding: 18px; }
   .spl-rec-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
   .spl-rec-name { font-size: 20px; font-weight: 800; color: #312e81; }
@@ -74,6 +87,16 @@
     <h1 class="spl-title">AI 유료 구독 가성비 &amp; ROI 계산기</h1>
     <p class="spl-sub">주력 작업과 내 시급을 입력하면, 월 20달러 유료 플랜이 실제로 본전을 뽑는지(ROI)와 가장 잘 맞는 AI를 바로 계산해 줍니다.</p>
 
+    <div class="spl-quick">
+      <span class="spl-quick-label">⚡ 원클릭 프리셋 <span class="spl-quick-note">· 누르면 플랜 요금과 작업 유형이 채워지고 바로 계산됩니다</span></span>
+      <div class="spl-presets" id="splQuickPresets">
+        <button type="button" class="spl-chip" data-plan="chatgpt">🤖 ChatGPT Plus <span class="spl-chip-sub">$20</span></button>
+        <button type="button" class="spl-chip" data-plan="claude">🟣 Claude Pro <span class="spl-chip-sub">$20</span></button>
+        <button type="button" class="spl-chip" data-plan="gemini">✨ Gemini AI Pro <span class="spl-chip-sub">29,000원</span></button>
+        <button type="button" class="spl-chip" data-plan="cursor">💻 Cursor Pro <span class="spl-chip-sub">$20</span></button>
+      </div>
+    </div>
+
     <div class="spl-grid">
       <div class="spl-field">
         <div class="spl-label"><span>주력 작업 유형</span></div>
@@ -95,6 +118,11 @@
       <div class="spl-field">
         <div class="spl-label"><span>주당 절약 예상 시간</span><span class="spl-val" id="splHoursVal">3시간</span></div>
         <input type="range" id="splHours" min="0.5" max="15" step="0.5" value="3">
+      </div>
+      <div class="spl-field">
+        <div class="spl-label"><span>월 구독료(비교할 플랜)</span><span class="spl-val" id="splSubVal">28,000원</span></div>
+        <input type="number" id="splSub" min="0" max="500000" step="1000" value="28000" inputmode="numeric" aria-label="월 구독료(원)">
+        <p class="spl-hint">위 프리셋을 누르면 그 플랜의 월 요금으로 채워집니다. 환율 1,400원 기준 $20 ≒ 28,000원, Gemini AI Pro는 29,000원입니다.</p>
       </div>
     </div>
 
@@ -186,17 +214,20 @@
 
 <script>
 (function() {
-  const rate = 1400, subCost = 20 * rate;
-  const taskEl = document.getElementById('splTask'), wageEl = document.getElementById('splWage'), freqEl = document.getElementById('splFreq'), hoursEl = document.getElementById('splHours');
+  const rate = 1400;
+  const taskEl = document.getElementById('splTask'), wageEl = document.getElementById('splWage'), freqEl = document.getElementById('splFreq'), hoursEl = document.getElementById('splHours'), subEl = document.getElementById('splSub');
   const plans = {
     writing: { id: 'claude', name: '추천: Claude Pro', price: '월 $20 (약 28,000원)', reason: '긴 보고서나 블로그 초안, 자연스러운 한국어 문장 구성에서는 Claude Pro의 체감 품질이 가장 안정적입니다.' },
     coding: { id: 'claude', name: '추천: Claude Pro (또는 ChatGPT Plus)', price: '월 $20 (약 28,000원)', reason: '엑셀 수식, 파이썬, 코드 디버깅처럼 긴 문맥을 유지해야 하는 작업은 Claude Pro가 특히 강점을 보입니다.' },
-    research: { id: 'gemini', name: '추천: Gemini Advanced', price: '월 $19.99 (약 28,000원 · 2TB 포함)', reason: '구글 검색·문서·메일과 바로 연동되고 Google One 2TB 클라우드까지 포함되어 자료조사 비중이 높다면 가장 실속 있습니다.' },
+    research: { id: 'gemini', name: '추천: Gemini Advanced', price: '월 29,000원 (2TB 포함)', reason: '구글 검색·문서·메일과 바로 연동되고 Google One 2TB 클라우드까지 포함되어 자료조사 비중이 높다면 가장 실속 있습니다.' },
     all: { id: 'chatgpt', name: '추천: ChatGPT Plus', price: '월 $20 (약 28,000원)', reason: '텍스트·이미지·음성 대화·데이터 분석을 한 앱에서 고르게 써야 한다면 범용성이 가장 높은 ChatGPT Plus가 유리합니다.' }
   };
   const fmt = n => Math.round(n).toLocaleString('ko-KR') + '원';
   function update() {
     const task = taskEl.value, wage = Number(wageEl.value), freq = Number(freqEl.value), weeklyHours = Number(hoursEl.value);
+    const subCost = Math.max(0, Math.min(500000, Number(subEl.value) || 0));
+    if (String(Number(subEl.value)) !== String(subCost) || subEl.value === '') { subEl.value = subCost; }
+    document.getElementById('splSubVal').textContent = fmt(subCost);
     document.getElementById('splWageVal').textContent = fmt(wage);
     document.getElementById('splFreqVal').textContent = freq + '회';
     document.getElementById('splHoursVal').textContent = weeklyHours + '시간';
@@ -217,6 +248,37 @@
     ['chatgpt', 'claude', 'gemini'].forEach(k => { document.getElementById('row-' + k).className = (plan.id === k) ? 'active-row' : ''; });
   }
   [taskEl, wageEl, freqEl, hoursEl].forEach(el => { el.addEventListener('input', update); el.addEventListener('change', update); });
+  subEl.addEventListener('input', update);
+
+  // 상단 원클릭 프리셋: 플랜 요금과 주력 작업을 함께 채우고 즉시 계산
+  const quickBox = document.getElementById('splQuickPresets');
+  const planPresets = {
+    chatgpt: { task: 'all', fee: 28000 },
+    claude: { task: 'writing', fee: 28000 },
+    gemini: { task: 'research', fee: 29000 },
+    cursor: { task: 'coding', fee: 28000 }
+  };
+  function clearQuick() {
+    if (!quickBox) { return; }
+    quickBox.querySelectorAll('button').forEach(b => { b.className = 'spl-chip'; });
+  }
+  if (quickBox) {
+    quickBox.addEventListener('click', e => {
+      let el = e.target;
+      while (el && el !== quickBox && el.tagName !== 'BUTTON') { el = el.parentNode; }
+      if (!el || el.tagName !== 'BUTTON') { return; }
+      const p = planPresets[el.getAttribute('data-plan')];
+      if (!p) { return; }
+      clearQuick();
+      el.className = 'spl-chip active';
+      taskEl.value = p.task;
+      subEl.value = p.fee;
+      update();
+    });
+    subEl.addEventListener('input', clearQuick);
+    taskEl.addEventListener('change', clearQuick);
+  }
+
   update();
 })();
 </script>
