@@ -4,7 +4,7 @@
 
 ## 로고 시스템 v2 — 2026-11-29 (Preview만 배포 / 운영 미배포)
 
-브랜치: `logo-silsok-update` (base: `main` = `1bb285e`, V1.1 운영 코드) · Preview: `logo-preview.thesilsok.pages.dev`(`noindex, nofollow` 주입)
+브랜치: `logo-silsok-update` (base: `main` = `1bb285e`, V1.1 운영 코드) · Preview: `https://logo-preview.thesilsok.pages.dev` (배포 `a02fa097`, 47파일, `noindex, nofollow` 메타 + `X-Robots-Tag` 헤더 + `robots.txt` Disallow 주입)
 독립 작업: `v1.2-dev`(V1.2 계산기 고도화)와 소스가 겹치지 않도록 운영 기준 `main`에서 분기했습니다. 계산 로직·가이드 13편·운영 URL·컬러 시스템·공식 서비스명 `더실속`은 변경하지 않았습니다.
 
 ### 새 로고 시스템 (전부 순수 벡터)
@@ -25,9 +25,11 @@
 - 푸터 브랜드 영역 `Silsok.` + `더실속` 병기, 소개 페이지 상단에 한글 보조 로고 추가
 - `assets/site.css` 헤더·푸터 로고 규칙 갱신(구 27px 체크 아이콘 규칙 제거, about 페이지 `nav-links a` 16px margin 잔재 정리)
 
-### 검증 (로컬 빌드, Chromium)
-- 28개 페이지 × 5뷰포트(360·390·430·768·1280) = **140개 조합 전부 통과**: 가로 넘침(`scrollWidth-clientWidth`) 0, 메뉴 줄바꿈·잘림 없음, 로고 이미지 정상 로드, 콘솔 오류 0
-- 320px 추가 확인: 헤더 로고 103px + 메뉴 178px, 겹침·넘침 없음
+### 검증 (Chromium 실측)
+- 로컬 빌드: 28개 페이지 × 5뷰포트(360·390·430·768·1280) = **140개 조합 전부 통과** — 가로 넘침(`scrollWidth-clientWidth`) 0, 메뉴 줄바꿈·잘림 없음, 로고 정상 로드, 콘솔 오류 0
+- 320px 추가 확인: 헤더 로고 103px + 메뉴 178px, 겹침·넘침 없음 (about 페이지의 구 `margin-left:16px` 메뉴 규칙이 남아 360px에서 7px 넘치던 문제를 `site.css`에서 정리)
+- Preview 라이브: 동일 140개 조합 재검증 전부 통과, 28개 페이지 전부 `noindex, nofollow`(메타·헤더) 확인, SVG·ICO·PNG·webmanifest 전부 HTTP 200
+- 운영 무변경: `thesilsok.com` 200, 프로덕션 배포 `c973bce3` 그대로
 
 ## V1.1 — 2026-11-28
 
