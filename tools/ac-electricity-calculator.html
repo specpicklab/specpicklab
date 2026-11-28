@@ -255,6 +255,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/calc-ui.css">
 </head>
 <body>
 <header class="site-header">
@@ -300,20 +301,21 @@
         <select class="spl-select" id="splSeason">
           <option value="other">기타 계절 (1~6월·9~12월) · 200/400kWh</option>
           <option value="summer">하계 (7~8월) · 300/450kWh</option>
+          <option value="winter">동계 (12~2월) · 200/400kWh · 1,000kWh 초과 슈퍼유저</option>
         </select>
-        <p class="spl-hint">하계는 구간이 넓게 적용됩니다. 검침일이 월 중간이면 사용분 기준입니다.</p>
+        <p class="spl-hint">하계(7~8월)는 구간이 300/450kWh로 넓고, 동계(12~2월)는 200/400kWh에 1,000kWh 초과분 슈퍼유저 요금이 붙습니다.</p>
       </div>
 
       <div class="spl-field spl-wide">
         <div class="spl-label"><span>현재 월 전력 사용량</span><span class="spl-val" id="splUsageVal">250 kWh</span></div>
         <input type="range" id="splUsage" min="50" max="900" step="10" value="250">
-        <input type="number" class="spl-num" id="splUsageNum" min="0" max="2000" step="1" value="250" inputmode="numeric" aria-label="현재 월 전력 사용량(kWh)">
+        <input type="text" class="spl-num" id="splUsageNum" data-comma inputmode="numeric" autocomplete="off" value="250" aria-label="현재 월 전력 사용량(kWh)">
       </div>
 
       <div class="spl-field spl-wide">
         <div class="spl-label"><span>추가 가전 소비전력</span><span class="spl-val" id="splWattVal">800 W</span></div>
         <input type="range" id="splWatt" min="100" max="3000" step="50" value="800">
-        <input type="number" class="spl-num" id="splWattNum" min="0" max="5000" step="10" value="800" inputmode="numeric" aria-label="추가 가전 소비전력(W)">
+        <input type="text" class="spl-num" id="splWattNum" data-comma inputmode="numeric" autocomplete="off" value="800" aria-label="추가 가전 소비전력(W)">
         <div class="spl-presets" id="splPresets">
           <button type="button" class="spl-chip active" data-w="800">인버터 에어컨 800W</button>
           <button type="button" class="spl-chip" data-w="1800">정속형 에어컨 1,800W</button>
@@ -332,6 +334,20 @@
         <input type="range" id="splDays" min="1" max="31" step="1" value="30">
       </div>
     </div>
+
+
+    <details class="spl-details" id="splAdvanced">
+      <summary>상세 설정 — 가구 합산 사용량 <em>같은 계량기를 쓰는 구성원이 있으면 넣으세요</em></summary>
+      <div class="spl-details-body">
+        <div class="spl-grid">
+          <div class="spl-field spl-wide">
+            <div class="spl-label"><span>가구 내 다른 사용량 (월)</span><span class="spl-val" id="splOtherUsageVal">0 kWh</span></div>
+            <input type="text" class="spl-num" id="splOtherUsage" data-comma inputmode="numeric" autocomplete="off" value="" aria-label="가구 내 다른 사용량(kWh)">
+            <p class="spl-hint">위 사용량에 아직 포함되지 않은 구성원·세입자의 사용량입니다. 합산한 값으로 누진구간과 기본요금을 다시 계산합니다.</p>
+          </div>
+        </div>
+      </div>
+    </details>
 
     <div class="spl-result">
       <div class="spl-rec-top">
@@ -355,33 +371,39 @@
         <button type="button" class="spl-tool" id="splShareNative">📤 결과 공유하기</button>
       </div>
       <div class="spl-share-row" id="splShareRow" hidden></div>
+      <div class="spl-verify" id="splVerify"></div>
     </div>
-    <div class="spl-scope" role="note" aria-label="계산 포함·제외 항목">
-      <div class="spl-scope-head">계산에 포함한 항목 · 제외한 항목<span>결과를 읽기 전에 이 범위를 먼저 확인하세요</span></div>
+    <div class="spl-scope" role="note" aria-label="적용 기준 및 제외 항목">
+      <div class="spl-scope-head">적용 기준 및 제외 항목<span>결과를 읽기 전에 이 범위를 먼저 확인하세요</span></div>
       <div class="spl-scope-grid">
         <div class="spl-scope-col in">
-          <b>포함</b>
-          <ul>
-            <li>주택용 전력 누진 3단계 요금(계절 구간 반영)</li>
-            <li>기후환경요금 9.0원/kWh</li>
-            <li>연료비조정요금 — 2026년 4분기 +5.0원/kWh</li>
-            <li>부가가치세 10%</li>
-            <li>전력산업기반기금 2.7%</li>
+          <b>적용 기준</b> <ul>
+            <li>주택용 저압·고압 기본요금·전력량요금(누진 3단계)</li>
+            <li>하계 300/450kWh · 기타·동계 200/400kWh</li>
+            <li>1,000kWh 초과 슈퍼유저 요금(하계·동계)</li>
+            <li>기후환경요금 9.0원 · 연료비조정 +5.0원(2026 4분기)</li>
+            <li>부가세 10% 4사5입 · 전력산업기반기금 2.7% 10원 절사 · 청구액 10원 절사</li>
           </ul>
         </div>
         <div class="spl-scope-col out">
-          <b>제외</b>
-          <ul>
-            <li>기본요금 변동분 — 누진 구간이 바뀌지 않으면 0원</li>
-            <li>TV 수신료, 복지·대가족 할인</li>
-            <li>검침일 차이에 따른 일할계산</li>
-            <li>고압(산업·일반) 계약 전용 요금</li>
-            <li>에너지캐시백 등 사후 환급</li>
+          <b>제외 항목</b> <ul>
+            <li>복지할인·대가족 할인·자동이체 할인</li>
+            <li>TV수신료</li>
+            <li>아파트 단일계약·공동설비 배분</li>
+            <li>검침일이 두 달에 걸칠 때의 일할 계산</li>
+            <li>연료비조정단가는 <b>현재 고시된 2026년 4분기(+5.0원/kWh)</b> 기준이고 <b>2027년 1분기 단가는 미발표</b>입니다.</li>
           </ul>
         </div>
       </div>
     </div>
 
+
+
+    <details class="spl-details" id="splSourceBox">
+      <summary>공식 출처 · 적용 기준 · 최종 검증일</summary>
+      <div id="splSourceList"></div>
+      <ul class="spl-notes" id="splCalcNotes"></ul>
+    </details>
 
     <div class="spl-chart" id="splChart">
       <div class="spl-chart-head">📊 기존 요금 vs 추가 후 요금<em>입력값을 바꾸면 바로 반영됩니다</em></div>
@@ -397,8 +419,8 @@
     <div class="spl-next" id="splNext" data-next-action="elec-safe" data-affiliate-slot="elec-safe">
       <div class="spl-next-head">💡 이 결과라면 다음을 확인해 보세요</div>
       <span class="spl-next-tag" id="splNextTag">2단계 구간 유지</span>
-      <h4 id="splNextTitle">이번 달은 구간 여유 150kWh — 지금은 추가요금만 확인하면 됩니다</h4>
-      <p id="splNextDesc">추가 후에도 2단계 구간이라 기본요금이 오르지 않고, 추가 1kWh당 실제 비용은 258원 수준입니다.</p>
+      <h4 id="splNextTitle">추가 1kWh당 실제 비용은 260원 — 다음 구간까지 여유를 확인하세요</h4>
+      <p id="splNextDesc">추가 후에도 2단계라 기본요금은 그대로입니다.</p>
       <ul class="spl-next-list" id="splNextList"><li>다음 구간(400kWh)을 넘기면 기본요금이 1,600원에서 7,300원으로 한 번에 오릅니다.</li><li>여유가 150kWh뿐이니, 다른 가전을 함께 켜는 날은 사용 시간을 나눠 구간 밖으로 나가지 않게 하세요.</li></ul>
       <div class="spl-next-links" id="splNextLinks"><a class="spl-next-link" href="#spl-eff">구간 경계에서 벌어지는 일 보기 →</a><a class="spl-next-link" href="#spl-save">가전 운용 체크리스트 →</a></div>
       <!-- 광고·제휴 카드 삽입 위치: 운영이 시작되면 이 블록의 링크 위에 data-affiliate-card 블록을 추가합니다. -->
@@ -617,470 +639,180 @@
   </div>
 </footer>
 
+<script src="/assets/policy-data.js"></script>
+<script src="/assets/calc-engine.js"></script>
+<script src="/assets/calc-ui.js"></script>
 <script>
+/* ───── 전기요금 누진세 (V1.2) — 계절·저압/고압·끝자리 처리 ───── */
 (function () {
-  var RATE = {
-    low:  { base: [910, 1600, 7300], energy: [120.0, 214.6, 307.3], sup: 736.2 },
-    high: { base: [730, 1260, 6060], energy: [105.0, 174.0, 242.3], sup: 601.3 }
+  'use strict';
+  var TS = window.TheSilsokEngine, UI = window.TSUI;
+  var el = {
+    contract: document.getElementById('splContract'),
+    season: document.getElementById('splSeason'),
+    usage: document.getElementById('splUsage'),
+    usageNum: document.getElementById('splUsageNum'),
+    watt: document.getElementById('splWatt'),
+    wattNum: document.getElementById('splWattNum'),
+    hours: document.getElementById('splHours'),
+    days: document.getElementById('splDays'),
+    other: document.getElementById('splOtherUsage')
   };
-  var TIERS = { other: [200, 400], summer: [300, 450] };
-  var CLIMATE = 9.0, FUEL = 5.0, VAT_RATE = 0.10, FUND_RATE = 0.027;
+  UI.bindComma([el.usageNum, el.wattNum, el.other]);
 
-  var contractEl = document.getElementById('splContract');
-  var seasonEl = document.getElementById('splSeason');
-  var usageSlider = document.getElementById('splUsage');
-  var usageNum = document.getElementById('splUsageNum');
-  var wattSlider = document.getElementById('splWatt');
-  var wattNum = document.getElementById('splWattNum');
-  var hoursEl = document.getElementById('splHours');
-  var daysEl = document.getElementById('splDays');
-  var presetBox = document.getElementById('splPresets');
-
-  function bill(kwh, contract, season) {
-    var r = RATE[contract] || RATE.low;
-    var t = TIERS[season] || TIERS.other;
-    var t1 = t[0], t2 = t[1];
-    var tier = kwh <= t1 ? 0 : (kwh <= t2 ? 1 : 2);
-    var energyRaw = Math.min(kwh, t1) * r.energy[0]
-      + Math.max(0, Math.min(kwh, t2) - t1) * r.energy[1]
-      + Math.max(0, Math.min(kwh, 1000) - t2) * r.energy[2];
-    if (kwh > 1000) {
-      energyRaw += (kwh - 1000) * (season === 'summer' ? r.sup : r.energy[2]);
-    }
-    var energy = Math.floor(energyRaw);
-    var climate = Math.floor(kwh * CLIMATE);
-    var fuel = Math.floor(kwh * FUEL);
-    var base = r.base[tier];
-    var subtotal = base + energy + climate + fuel;
-    var vat = Math.round(subtotal * VAT_RATE);
-    var fund = Math.floor(subtotal * FUND_RATE / 10) * 10;
-    var total = Math.floor((subtotal + vat + fund) / 10) * 10;
-    return { tier: tier, base: base, energy: energy, climate: climate, fuel: fuel, vat: vat, fund: fund, total: total };
-  }
-
-  function clampNum(v, lo, hi) {
-    var n = Number(v);
-    if (!isFinite(n)) { n = lo; }
-    if (n < lo) { n = lo; }
-    if (n > hi) { n = hi; }
-    return n;
-  }
-
-  function group(n) {
-    var v = Math.round(Math.abs(n));
-    var s = String(v), out = '', c = 0;
-    for (var i = s.length - 1; i >= 0; i--) {
-      out = s.charAt(i) + out;
-      c++;
-      if (c % 3 === 0 && i > 0) { out = ',' + out; }
-    }
-    return (n < 0 ? '-' : '') + out;
-  }
-  function fmt(n) { return group(n) + '원'; }
-  function fmtNum(n) { return group(n); }
-  function tierName(i) { return (i + 1) + '단계'; }
-
-  function clearChips() {
-    var chips = presetBox.getElementsByTagName('button');
-    for (var i = 0; i < chips.length; i++) { chips[i].className = 'spl-chip'; }
+  function read() {
+    return {
+      customer: el.contract.value,
+      season: el.season.value,
+      usage: TS.utils.num(el.usageNum.value),
+      otherUsage: el.other && el.other.value !== '' ? TS.utils.num(el.other.value) : 0,
+      watt: TS.utils.num(el.wattNum.value),
+      hours: TS.utils.num(el.hours.value),
+      days: TS.utils.num(el.days.value)
+    };
   }
 
   function update() {
-    var usage = clampNum(usageNum.value, 0, 2000);
-    var watt = clampNum(wattNum.value, 0, 5000);
-    var hours = Number(hoursEl.value);
-    var days = Number(daysEl.value);
-    var contract = contractEl.value;
-    var season = seasonEl.value;
+    var inp = read();
+    UI.setValue(el.usageNum, inp.usage);
+    UI.setValue(el.wattNum, inp.watt);
+    if (el.other) { UI.setValue(el.other, inp.otherUsage); }
+    if (inp.usage > 900) { el.usage.value = 900; } else if (inp.usage < 50) { el.usage.value = 50; } else { el.usage.value = inp.usage; }
+    el.watt.value = Math.max(100, Math.min(3000, inp.watt));
+    el.hours.value = Math.min(24, Math.max(0.5, inp.hours));
+    el.days.value = Math.min(31, Math.max(1, inp.days));
 
-    var added = watt * hours * days / 1000;
-    if (Number(usageNum.value) !== usage || isNaN(Number(usageNum.value))) { usageNum.value = usage; }
-    if (Number(wattNum.value) !== watt || isNaN(Number(wattNum.value))) { wattNum.value = watt; }
-    if (usage > 900) { usageSlider.value = 900; } else if (usage < 50) { usageSlider.value = 50; } else { usageSlider.value = usage; }
-    var before = bill(usage, contract, season);
-    var after = bill(usage + added, contract, season);
-    var diff = after.total - before.total;
-    var perKwh = added > 0 ? diff / added : 0;
-    var marginal = (bill(usage + 10, contract, season).total - before.total) / 10;
-    var limit = TIERS[season] || TIERS.other;
+    var r = TS.electricity(inp);
+    var W = UI.formatWon, N = UI.formatNum;
 
-    document.getElementById('splUsageVal').textContent = fmtNum(usage) + ' kWh';
-    document.getElementById('splWattVal').textContent = fmtNum(watt) + ' W';
-    document.getElementById('splHoursVal').textContent = hours + '시간';
-    document.getElementById('splDaysVal').textContent = days + '일';
+    UI.setText('splUsageVal', N(inp.usage) + ' kWh');
+    UI.setText('splWattVal', N(inp.watt) + ' W');
+    UI.setText('splHoursVal', inp.hours + '시간');
+    UI.setText('splDaysVal', inp.days + '일');
+    if (el.other) { UI.setText('splOtherUsageVal', N(inp.otherUsage) + ' kWh'); }
 
-    document.getElementById('splAddBill').textContent = (diff >= 0 ? '+' : '') + fmt(diff);
-    document.getElementById('splAddKwh').textContent = added.toFixed(1) + ' kWh';
-    document.getElementById('splPerKwh').textContent = fmt(perKwh);
-    document.getElementById('splBeforeTotal').textContent = fmt(before.total);
-    document.getElementById('splAfterTotal').textContent = fmt(after.total);
+    UI.setText('splAddBill', (r.diff >= 0 ? '+' : '−') + W(Math.abs(r.diff)));
+    UI.setText('splAddKwh', r.added.toFixed(1) + ' kWh');
+    UI.setText('splPerKwh', r.added > 0 ? W(r.perKwh) : '—');
+    UI.setText('splBeforeTotal', W(r.before.total));
+    UI.setText('splAfterTotal', W(r.after.total));
 
     var badge = document.getElementById('splTierBadge');
-    if (after.tier > before.tier) {
-      badge.textContent = tierName(before.tier) + ' → ' + tierName(after.tier);
-    } else {
-      badge.textContent = tierName(after.tier) + ' 구간';
+    if (badge) {
+      badge.textContent = r.after.tier > r.before.tier
+        ? (r.before.tier + 1) + '단계 → ' + (r.after.tier + 1) + '단계'
+        : (r.after.tier + 1) + '단계 구간';
+      badge.className = 'spl-rec-price' + (r.after.tier === 2 ? ' tier3' : '');
     }
-    badge.className = 'spl-rec-price' + (after.tier === 2 ? ' tier3' : '');
-
     var warn = document.getElementById('splWarn');
-    var remaining = after.tier === 0 ? (limit[0] - usage) : (after.tier === 1 ? (limit[1] - usage) : 0);
-
-    if (added <= 0) {
-      warn.className = 'spl-warn';
-      warn.textContent = '가전의 소비전력과 사용 시간을 입력하면 실제 추가 전기요금이 계산됩니다.';
-    } else if (after.tier > before.tier) {
-      warn.className = 'spl-warn danger';
-      warn.textContent = '⚠ 이 가전을 쓰면 ' + tierName(before.tier) + '에서 ' + tierName(after.tier) + '로 올라갑니다. 기본요금이 '
-        + fmtNum(before.base) + '원에서 ' + fmtNum(after.base) + '원으로 오르고, 구간을 넘긴 몫에는 1kWh당 '
-        + RATE[contract].energy[after.tier] + '원이 적용됩니다. 실제 추가요금이 전력량 단가보다 훨씬 큰 이유입니다.';
-    } else if (after.tier === 2) {
-      warn.className = 'spl-warn caution';
-      warn.textContent = '이미 3단계 구간입니다. 지금 1kWh를 더 쓸 때의 실제 비용은 약 ' + fmt(marginal) + '이고, 기본요금도 가장 높은 구간(저압 7,300원·고압 6,060원)에 있습니다. 추가 가전은 꼭 필요할 때만 짧게 쓰세요.';
-    } else if (remaining > 0) {
-      warn.className = 'spl-warn safe';
-      warn.textContent = '다음 누진 구간(' + limit[after.tier] + 'kWh)까지 ' + Math.round(remaining) + 'kWh 여유가 있습니다. 이번 달은 추가 가전을 써도 구간이 올라가지 않습니다.';
-    } else {
-      warn.className = 'spl-warn';
-      warn.textContent = '입력값을 확인해 주세요.';
-    }
+    warn.className = 'spl-warn ' + (r.added <= 0 ? '' : (r.after.tier > r.before.tier ? 'danger' : (r.after.tier === 2 ? 'caution' : 'safe')));
+    warn.innerHTML = r.warnings.join(' ');
 
     var rows = [
-      ['기본요금', before.base, after.base],
-      ['전력량요금', before.energy, after.energy],
-      ['기후환경요금', before.climate, after.climate],
-      ['연료비조정요금', before.fuel, after.fuel],
-      ['부가가치세(10%)', before.vat, after.vat],
-      ['전력산업기반기금(2.7%)', before.fund, after.fund],
-      ['청구 예상액', before.total, after.total]
+      ['기본요금', r.before.base, r.after.base],
+      ['전력량요금', r.before.energy, r.after.energy],
+      ['기후환경요금', r.before.climate, r.after.climate],
+      ['연료비조정요금', r.before.fuel, r.after.fuel],
+      ['부가가치세(10%)', r.before.vat, r.after.vat],
+      ['전력산업기반기금(2.7%)', r.before.fund, r.after.fund],
+      ['청구 예상액', r.before.total, r.after.total]
     ];
-    var html = '';
-    for (var i = 0; i < rows.length; i++) {
-      var cls = rows[i][0] === '청구 예상액' ? ' class="total-row"' : '';
-      html += '<tr' + cls + '><td>' + rows[i][0] + '</td><td class="num">' + fmt(rows[i][1]) + '</td><td class="num">'
-        + fmt(rows[i][2]) + '</td><td class="num">' + ((rows[i][2] - rows[i][1]) >= 0 ? '+' : '') + fmt(rows[i][2] - rows[i][1]) + '</td></tr>';
+    document.querySelector('#splBreakdown tbody').innerHTML = rows.map(function (row, i) {
+      var d = row[2] - row[1];
+      var cls = i === rows.length - 1 ? ' class="total-row"' : '';
+      return '<tr' + cls + '><td>' + row[0] + '</td><td class="num">' + W(row[1]) + '</td><td class="num">' + W(row[2]) + '</td><td class="num">'
+        + (d === 0 ? '—' : (d > 0 ? '+' : '−') + W(Math.abs(d))) + '</td></tr>';
+    }).join('');
+
+    UI.bars('splChartBars', [
+      { label: '지금 (' + N(r.before.kwh) + 'kWh)', total: r.before.total, segments: [
+        { value: r.before.segments[0].value, cls: 't1', name: '1단계' },
+        { value: r.before.segments[1].value, cls: 't2', name: '2단계' },
+        { value: r.before.segments[2].value, cls: 't3', name: '3단계' },
+        { value: r.before.total - r.before.segments.reduce(function (s, x) { return s + x.value; }, 0), cls: 'rest', name: '기본요금·부가세·기금' }] },
+      { label: '추가 후 (' + N(r.after.kwh) + 'kWh)', total: r.after.total, segments: [
+        { value: r.after.segments[0].value, cls: 't1', name: '1단계' },
+        { value: r.after.segments[1].value, cls: 't2', name: '2단계' },
+        { value: r.after.segments[2].value, cls: 't3', name: '3단계' },
+        { value: r.after.total - r.after.segments.reduce(function (s, x) { return s + x.value; }, 0), cls: 'rest', name: '기본요금·부가세·기금' }] }
+    ]);
+    UI.setText('splChartNote', r.added <= 0
+      ? '추가 가전의 소비전력을 입력하면 두 막대가 함께 갱신됩니다.'
+      : (r.after.tier > r.before.tier
+        ? (r.after.tier + 1) + '단계로 넘어가 기본요금과 단가가 함께 올랐습니다. 구간 경계를 몇 kWh 넘었는지보다 기본요금 점프가 더 큽니다.'
+        : '추가 후에도 ' + (r.after.tier + 1) + '단계입니다. 막대는 부가세·기금까지 포함한 청구액에 비례합니다.'));
+
+    /* 다음 행동 */
+    var links = [['고효율 vs 정속형 비교표', '#spl-eff'], ['가전 운용 체크리스트', '#spl-save'], ['계절별 전기요금 세팅', '/guides/seasonal-electricity-tier-guide']];
+    if (r.added <= 0) {
+      UI.next({ slot: 'elec-idle', tag: '입력 대기', title: '가전의 소비전력과 사용 시간을 넣으면 절감 포인트가 나옵니다',
+        desc: '같은 가전이라도 지금 사용량이 어느 누진 구간에 있는지에 따라 늘어나는 요금이 두 배 이상 벌어집니다.',
+        tips: ['에어컨은 실내기 표시값(정격/최소)을 보고 인버터 여부를 먼저 확인하세요.', '3단계에서 1kWh를 더 쓰는 실제 비용은 부가세·기금까지 350원 안팎입니다.'], links: links });
+    } else if (r.after.tier > r.before.tier) {
+      UI.next({ slot: 'elec-tier-up', tag: (r.before.tier + 1) + ' → ' + (r.after.tier + 1) + '단계 진입',
+        title: '구간을 넘으면 기본요금이 ' + W(r.before.base) + ' → ' + W(r.after.base) + '으로 오릅니다',
+        desc: '넘긴 몫에는 1kWh당 ' + W(r.marginal) + '이 적용됩니다. 같은 사용량이라도 계절 구간에 따라 결과가 달라집니다.',
+        tips: ['가동 시간을 하루 1시간 줄이면 월 ' + (inp.watt * inp.days / 1000).toFixed(0) + 'kWh가 줄어 구간을 되돌릴 수 있습니다.', '하계(7~8월)는 구간이 300/450kWh로 넓고, 동계(12~2월)는 200/400kWh에 1,000kWh 초과 시 슈퍼유저 요금이 붙습니다.'], links: links });
+    } else {
+      UI.next({ slot: 'elec-safe', tag: (r.after.tier + 1) + '단계 구간 유지',
+        title: '추가 1kWh당 실제 비용은 ' + W(r.marginal) + ' — 다음 구간까지 여유를 확인하세요',
+        desc: '추가 후에도 ' + (r.after.tier + 1) + '단계라 기본요금은 그대로입니다.',
+        tips: ['부가세·기금까지 포함한 1kWh 한계 비용입니다. 누진 단가만 보면 실제보다 적게 느껴집니다.', '검침일이 계절 경계에 걸치면 일할 계산으로 달라질 수 있습니다.'], links: links });
     }
-    document.querySelector('#splBreakdown tbody').innerHTML = html;
 
-    SHARE.text = '[더실속] ' + PAGE_TITLE + '\n'
-      + CONTRACT_NAME[contract] + ' · ' + SEASON_NAME[season] + '\n'
-      + '지금 ' + fmtNum(usage) + 'kWh → 추가 후 ' + fmtNum(usage + added) + 'kWh (' + fmtNum(watt) + 'W × ' + hours + '시간 × ' + days + '일)\n'
-      + '월 추가 전기요금 ' + (diff >= 0 ? '+' : '') + fmt(diff) + ' / 총 ' + fmt(after.total) + ' (기존 ' + fmt(before.total) + ')\n'
-      + buildShareUrl();
-    var st = { before: before, after: after, diff: diff, added: added, usage: usage, watt: watt, hours: hours, days: days, marginal: marginal, perKwh: perKwh, remaining: remaining };
-    renderChart(st);
-    renderNext(st);
+    UI.renderSources('splSourceList', r.sources, TS.policy.meta, '2026년(4분기 연료비조정단가 기준)');
+    UI.renderNotes('splCalcNotes', r.notes);
+    window.__splShareText = '[더실속] 가전제품 누진세 포함 전기세 계산기\n'
+      + (inp.customer === 'high' ? '주택용 고압' : '주택용 저압') + ' · ' + ({ other: '기타 계절', summer: '하계', winter: '동계' })[inp.season] + '\n'
+      + '지금 ' + N(inp.usage) + 'kWh → 추가 후 ' + N(inp.usage + inp.otherUsage + r.added) + 'kWh (' + N(inp.watt) + 'W × ' + inp.hours + '시간 × ' + inp.days + '일)\n'
+      + '월 추가 전기요금 ' + (r.diff >= 0 ? '+' : '−') + W(Math.abs(r.diff)) + ' / 총 ' + W(r.after.total) + ' (기존 ' + W(r.before.total) + ')\n'
+      + location.origin + '/tools/ac-electricity-calculator';
   }
 
-  usageSlider.addEventListener('input', function () { usageNum.value = usageSlider.value; update(); });
-  usageNum.addEventListener('input', function () { update(); });
-  wattSlider.addEventListener('input', function () { wattNum.value = wattSlider.value; clearChips(); update(); });
-  wattNum.addEventListener('input', function () { update(); });
-  hoursEl.addEventListener('input', function () { update(); });
-  daysEl.addEventListener('input', function () { update(); });
-  contractEl.addEventListener('change', function () { update(); });
-  seasonEl.addEventListener('change', function () { update(); });
+  el.usage.addEventListener('input', function () { el.usageNum.value = el.usage.value; update(); });
+  el.usageNum.addEventListener('input', update);
+  el.watt.addEventListener('input', function () { el.wattNum.value = el.watt.value; update(); });
+  el.wattNum.addEventListener('input', update);
+  el.hours.addEventListener('input', update);
+  el.days.addEventListener('input', update);
+  el.contract.addEventListener('change', update);
+  el.season.addEventListener('change', update);
+  if (el.other) { el.other.addEventListener('input', update); }
 
-  presetBox.addEventListener('click', function (e) {
-    var el = e.target;
-    if (!el || el.tagName !== 'BUTTON' || !el.getAttribute('data-w')) { return; }
-    var w = Number(el.getAttribute('data-w'));
-    clearChips();
-    el.className = 'spl-chip active';
-    wattNum.value = w;
-    if (w <= 3000) { wattSlider.value = w; }
-    update();
-  });
-
-  // 상단 원클릭 프리셋: 소비전력과 하루 사용시간을 함께 채우고 즉시 계산
-  var quickBox = document.getElementById('splQuickPresets');
-
-  function clearQuick() {
-    if (!quickBox) { return; }
-    var b = quickBox.getElementsByTagName('button');
-    for (var i = 0; i < b.length; i++) { b[i].className = 'spl-chip'; }
-  }
-
-  if (quickBox) {
-    quickBox.addEventListener('click', function (e) {
-      var el = e.target;
-      while (el && el !== quickBox && el.tagName !== 'BUTTON') { el = el.parentNode; }
-      if (!el || el.tagName !== 'BUTTON') { return; }
-      var w = Number(el.getAttribute('data-w'));
-      var h = Number(el.getAttribute('data-h'));
-      if (!isFinite(w) || w <= 0) { return; }
-      clearChips();
-      clearQuick();
-      el.className = 'spl-chip active';
-      wattNum.value = w;
-      wattSlider.value = Math.max(100, Math.min(3000, w));
-      if (isFinite(h) && h > 0) { hoursEl.value = Math.max(0.5, Math.min(24, h)); }
+  var presetBox = document.getElementById('splPresets');
+  if (presetBox) {
+    presetBox.addEventListener('click', function (e) {
+      var b = e.target;
+      if (!b || b.tagName !== 'BUTTON' || !b.getAttribute('data-w')) { return; }
+      Array.prototype.forEach.call(presetBox.getElementsByTagName('button'), function (x) { x.className = 'spl-chip'; });
+      b.className = 'spl-chip active';
+      el.wattNum.value = b.getAttribute('data-w');
+      el.watt.value = Math.min(3000, b.getAttribute('data-w'));
       update();
     });
-    wattNum.addEventListener('input', clearQuick);
-    wattSlider.addEventListener('input', clearQuick);
-    hoursEl.addEventListener('input', clearQuick);
+  }
+  var quickBox = document.getElementById('splQuickPresets');
+  if (quickBox) {
+    quickBox.addEventListener('click', function (e) {
+      var node = e.target;
+      while (node && node !== quickBox && node.tagName !== 'BUTTON') { node = node.parentNode; }
+      if (!node || node.tagName !== 'BUTTON') { return; }
+      var w = Number(node.getAttribute('data-w')), h = Number(node.getAttribute('data-h'));
+      if (!w) { return; }
+      Array.prototype.forEach.call(quickBox.getElementsByTagName('button'), function (b) { b.className = 'spl-chip'; });
+      node.className = 'spl-chip active';
+      el.wattNum.value = w;
+      el.watt.value = Math.max(100, Math.min(3000, w));
+      if (h) { el.hours.value = Math.min(24, Math.max(0.5, h)); }
+      update();
+    });
   }
 
-
-  /* ───── v2: 결과 복사 · 공유 링크 · 비교 막대 · 다음 행동 가이드 ───── */
-  var SHARE = { text: '' };
-
-  function shareBaseUrl() {
-    return location.origin.replace(/\/$/, '') + location.pathname;
-  }
-
-  function flash(btn, label) {
-    if (!btn) { return; }
-    if (!btn.getAttribute('data-label')) { btn.setAttribute('data-label', btn.textContent); }
-    btn.textContent = label;
-    if (btn.className.indexOf('done') < 0) { btn.className += ' done'; }
-    clearTimeout(btn.__timer);
-    btn.__timer = setTimeout(function () {
-      btn.textContent = btn.getAttribute('data-label');
-      btn.className = btn.className.replace(/\s*done/g, '');
-    }, 2000);
-  }
-
-  function copyText(text, btn, label) {
-    function ok() { flash(btn, label); }
-    function fallback() {
-      try {
-        var ta = document.createElement('textarea');
-        ta.value = text;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.top = '-1000px';
-        ta.style.left = '-1000px';
-        document.body.appendChild(ta);
-        ta.select();
-        ta.setSelectionRange(0, text.length);
-        var done = document.execCommand('copy');
-        document.body.removeChild(ta);
-        if (done) { ok(); } else { window.prompt('아래 내용을 복사하세요', text); }
-      } catch (e) {
-        window.prompt('아래 내용을 복사하세요', text);
-      }
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(ok, fallback);
-    } else {
-      fallback();
-    }
-  }
-
-  function showShareRow(url) {
-    var row = document.getElementById('splShareRow');
-    if (!row) { return; }
-    row.hidden = false;
-    row.innerHTML = '공유 링크: <a href="' + url.replace(/"/g, '&quot;') + '">' + url + '</a>';
-  }
-
-  function barRow(label, total, segs, max, cls) {
-    var html = '<div class="spl-bar"><div class="spl-bar-top"><span>' + label + '</span><b class="' + (cls || '') + '">' + won(total) + '</b></div><div class="spl-bar-track">';
-    for (var i = 0; i < segs.length; i++) {
-      var w = max > 0 ? (segs[i].v / max) * 100 : 0;
-      if (w <= 0) { continue; }
-      html += '<div class="spl-bar-seg ' + segs[i].c + '" style="width:' + w.toFixed(2) + '%" title="' + segs[i].n + ' · ' + won(segs[i].v) + '"></div>';
-    }
-    return html + '</div></div>';
-  }
-
-  function setNext(slot, tag, title, desc, tips, links) {
-    var box = document.getElementById('splNext');
-    box.setAttribute('data-next-action', slot);
-    box.setAttribute('data-affiliate-slot', slot);
-    document.getElementById('splNextTag').textContent = tag;
-    document.getElementById('splNextTitle').textContent = title;
-    document.getElementById('splNextDesc').textContent = desc;
-    var list = document.getElementById('splNextList'), html = '', i;
-    for (i = 0; i < tips.length; i++) { html += '<li>' + tips[i] + '</li>'; }
-    list.innerHTML = html;
-    var linksEl = document.getElementById('splNextLinks'), lh = '';
-    for (i = 0; i < links.length; i++) {
-      lh += '<a class="spl-next-link" href="' + links[i][1] + '">' + links[i][0] + ' →</a>';
-    }
-    linksEl.innerHTML = lh;
-  }
-
-  function bindShare() {
-    var copyBtn = document.getElementById('splCopyResult');
-    var linkBtn = document.getElementById('splCopyLink');
-    if (copyBtn) {
-      copyBtn.addEventListener('click', function () { copyText(SHARE.text, copyBtn, '✓ 복사됨'); });
-    }
-    if (linkBtn) {
-      linkBtn.addEventListener('click', function () {
-        var url = buildShareUrl();
-        showShareRow(url);
-        copyText(url, linkBtn, '✓ 링크 복사됨');
-        var q = shareParams().toString();
-        if (window.history && history.replaceState) {
-          try { history.replaceState(null, '', location.pathname + (q ? '?' + q : '')); } catch (e) {}
-        }
-      });
-    }
-  }
-
-  function bindQueryInputs(els) {
-    var i;
-    for (i = 0; i < els.length; i++) {
-      els[i].addEventListener('change', function () {
-        var q = shareParams().toString();
-        if (window.history && history.replaceState) {
-          try { history.replaceState(null, '', location.pathname + (q ? '?' + q : '')); } catch (e) {}
-        }
-      });
-    }
-  }
-
-  var PAGE_TITLE = '가전제품 누진세 포함 전기세 계산기';
-  function won(n) { return fmt(n); }
-  var CONTRACT_NAME = { low: '주택용 저압', high: '주택용 고압' };
-  var SEASON_NAME = { other: '기타 계절', summer: '하계' };
-
-  function shareParams() {
-    var p = new URLSearchParams();
-    p.set('c', contractEl.value);
-    p.set('s', seasonEl.value);
-    p.set('u', usageNum.value);
-    p.set('w', wattNum.value);
-    p.set('h', hoursEl.value);
-    p.set('d', daysEl.value);
-    return p;
-  }
-
-  function buildShareUrl() {
-    var q = shareParams().toString();
-    return shareBaseUrl() + (q ? '?' + q : '');
-  }
-
-  function applyQuery() {
-    var p = new URLSearchParams(location.search);
-    if (!p.toString()) { return false; }
-    function pick(el, key) {
-      if (!p.has(key)) { return; }
-      var v = p.get(key), i;
-      for (i = 0; i < el.options.length; i++) {
-        if (el.options[i].value === v) { el.value = v; return; }
-      }
-    }
-    function num(el, key) {
-      if (!p.has(key)) { return; }
-      var n = Number(p.get(key));
-      if (isFinite(n)) { el.value = n; }
-    }
-    pick(contractEl, 'c');
-    pick(seasonEl, 's');
-    num(usageNum, 'u');
-    num(wattNum, 'w');
-    num(hoursEl, 'h');
-    num(daysEl, 'd');
-    usageSlider.value = Math.max(50, Math.min(900, Number(usageNum.value) || 50));
-    wattSlider.value = Math.max(100, Math.min(3000, Number(wattNum.value) || 100));
-    clearChips();
-    clearQuick();
-    return true;
-  }
-
-  function marginalAt(kwh, contract, season) {
-    return (bill(kwh + 5, contract, season).total - bill(kwh, contract, season).total) / 5;
-  }
-
-  function tierSegments(kwh, contract, season, total) {
-    var r = RATE[contract] || RATE.low;
-    var t = TIERS[season] || TIERS.other;
-    var k1 = Math.min(kwh, t[0]);
-    var k2 = Math.max(0, Math.min(kwh, t[1]) - t[0]);
-    var k3 = Math.max(0, kwh - t[1]);
-    var v1 = Math.floor(k1 * r.energy[0]);
-    var v2 = Math.floor(k2 * r.energy[1]);
-    var v3 = Math.floor(k3 * r.energy[2]);
-    var rest = Math.max(0, total - v1 - v2 - v3);
-    return [
-      { c: 't1', v: v1, n: '1단계 ' + Math.round(k1) + 'kWh' },
-      { c: 't2', v: v2, n: '2단계 ' + Math.round(k2) + 'kWh' },
-      { c: 't3', v: v3, n: '3단계 ' + Math.round(k3) + 'kWh' },
-      { c: 'rest', v: rest, n: '기본요금·부가세·기금' }
-    ];
-  }
-
-  function renderChart(st) {
-    var max = Math.max(st.before.total, st.after.total, 1);
-    document.getElementById('splChartBars').innerHTML =
-      barRow('지금 (' + fmtNum(st.usage) + 'kWh)', st.before.total, tierSegments(st.usage, contractEl.value, seasonEl.value, st.before.total), max) +
-      barRow('추가 후 (' + fmtNum(st.usage + st.added) + 'kWh)', st.after.total, tierSegments(st.usage + st.added, contractEl.value, seasonEl.value, st.after.total), max);
-    var note = document.getElementById('splChartNote');
-    if (st.added <= 0) {
-      note.textContent = '추가 가전의 소비전력을 입력하면 두 막대가 함께 갱신됩니다.';
-      return;
-    }
-    var segs = tierSegments(st.usage + st.added, contractEl.value, seasonEl.value, st.after.total);
-    if (st.after.tier > st.before.tier) {
-      note.innerHTML = '추가 후 청구액의 <strong>' + Math.round(segs[st.after.tier].v / Math.max(1, st.after.total) * 100) + '%</strong>가 ' + tierName(st.after.tier) + ' 구간 몫입니다. 구간을 넘기면 기본요금과 단가가 함께 올라 막대가 한 번에 길어집니다.';
-    } else {
-      note.innerHTML = '추가 후에도 ' + tierName(st.after.tier) + ' 구간입니다. 막대 길이는 부가세·전력기금까지 포함한 예상 청구액에 비례합니다.';
-    }
-  }
-
-  function renderNext(st) {
-    if (st.added <= 0) {
-      setNext('elec-idle', '입력 대기',
-        '가전의 소비전력과 사용 시간을 넣으면 절감 포인트가 나옵니다',
-        '같은 가전이라도 지금 사용량이 어느 누진 구간에 있는지에 따라 늘어나는 요금이 두 배 이상 벌어집니다.',
-        ['에어컨은 실내기 표시값(정격/최소)을 보고 800W 이하 인버터인지 먼저 확인하세요.',
-         '3단계에서 1kWh를 더 쓰는 실제 비용은 부가세·기금까지 360원 안팎입니다.'],
-        [['고효율 vs 정속형 비교표', '#spl-eff'], ['매달 고정비 점검 — AI 구독 가성비 계산기', '/tools/ai-roi-calculator.html']]);
-      return;
-    }
-    if (st.after.tier > st.before.tier) {
-      var altWatt = Math.min(st.watt, 800);
-      var baseBill = bill(st.usage, contractEl.value, seasonEl.value).total;
-      var altDiff = bill(st.usage + altWatt * st.hours * st.days / 1000, contractEl.value, seasonEl.value).total - baseBill;
-      var nm = tierName(st.after.tier);
-      if (st.watt > 850) {
-        setNext('elec-tier-up-' + (st.after.tier + 1), tierName(st.before.tier) + ' → ' + nm + ' 진입',
-          '같은 시간 800W 인버터라면 월 ' + fmt(st.diff - altDiff) + ' 덜 냅니다',
-          '이 가전을 쓰면 기본요금이 ' + fmtNum(st.before.base) + '원에서 ' + fmtNum(st.after.base) + '원으로 오르고, 넘긴 몫에는 1kWh당 ' + (RATE[contractEl.value] || RATE.low).energy[st.after.tier] + '원이 적용됩니다.',
-          ['소비전력을 <b>' + fmtNum(st.watt) + 'W → 800W</b>로 낮추면 추가요금이 ' + fmt(st.diff) + '에서 ' + fmt(altDiff) + '으로 줄어듭니다. 실제 인버터는 목표 온도에 닿으면 정격의 30~50%까지 떨어져 차이는 더 큽니다.',
-           nm + ' 구간의 1kWh는 부가세·기금까지 <b>' + fmt(marginalAt((TIERS[seasonEl.value] || TIERS.other)[1] + 5, contractEl.value, seasonEl.value)) + '</b>입니다. 희망온도 26~28도에 자동운전, 서큘레이터 순환만으로도 구간을 되돌릴 수 있습니다.'],
-          [['고효율 vs 정속형 비교표', '#spl-eff'], ['매달 고정비 점검 — AI 구독 가성비 계산기', '/tools/ai-roi-calculator.html']]);
-      } else {
-        setNext('elec-tier-up-' + (st.after.tier + 1), tierName(st.before.tier) + ' → ' + nm + ' 진입',
-          nm + ' 진입 — 제품 교체보다 가동 시간을 줄이는 쪽이 효과적입니다',
-          '이미 소비전력이 낮은 편이라 같은 시간을 줄이는 것만으로도 요금이 크게 달라집니다.',
-          ['가동 시간을 하루 2시간 줄이면 추가 사용량이 ' + (st.watt * 2 * st.days / 1000).toFixed(0) + 'kWh 줄고, 구간을 되돌릴 수 있습니다.',
-           nm + ' 구간에서는 기본요금이 ' + fmtNum(st.after.base) + '원이고 1kWh당 실제 비용이 <b>' + fmt(marginalAt((TIERS[seasonEl.value] || TIERS.other)[1] + 5, contractEl.value, seasonEl.value)) + '</b>입니다.'],
-          [['고효율 vs 정속형 비교표', '#spl-eff'], ['누진세 폭탄 피하는 체크리스트', '#spl-save']]);
-      }
-      return;
-    }
-    if (st.after.tier === 2) {
-      setNext('elec-tier3', '이미 3단계',
-        '3단계에서는 1kWh가 ' + fmt(st.marginal) + ' — 짧게, 국소적으로 쓰세요',
-        '이미 가장 비싼 구간이라 추가 가전을 오래 켤수록 손실이 커집니다.',
-        ['2,000W 온풍기를 한 시간 돌리면 <b>700원</b>을 넘습니다. 전기난방은 가스보일러를 먼저 쓰고 보조로만 짧게 쓰세요.',
-         '3단계 기본요금은 ' + fmtNum(st.after.base) + '원으로 가장 높습니다. 다음 달 사용량을 한 구간 아래로 되돌리면 기본요금부터 줄어듭니다.'],
-        [['누진세 폭탄 피하는 체크리스트', '#spl-save'], ['고효율 vs 정속형 비교표', '#spl-eff']]);
-      return;
-    }
-    var limit = (TIERS[seasonEl.value] || TIERS.other)[st.after.tier];
-    var rateTable = RATE[contractEl.value] || RATE.low;
-    var nextBase = rateTable.base[Math.min(2, st.after.tier + 1)];
-    setNext('elec-safe', tierName(st.after.tier) + ' 구간 유지',
-      '이번 달은 구간 여유 ' + Math.round(st.remaining) + 'kWh — 지금은 추가요금만 확인하면 됩니다',
-      '추가 후에도 ' + tierName(st.after.tier) + ' 구간이라 기본요금이 오르지 않고, 추가 1kWh당 실제 비용은 ' + fmt(st.perKwh) + ' 수준입니다.',
-      ['다음 구간(' + limit + 'kWh)을 넘기면 기본요금이 ' + fmtNum(st.before.base) + '원에서 ' + fmtNum(nextBase) + '원으로 한 번에 오릅니다.',
-       '여유가 ' + Math.round(st.remaining) + 'kWh뿐이니, 다른 가전을 함께 켜는 날은 사용 시간을 나눠 구간 밖으로 나가지 않게 하세요.'],
-      [['구간 경계에서 벌어지는 일 보기', '#spl-eff'], ['가전 운용 체크리스트', '#spl-save']]);
-  }
-
-  bindShare();
-  bindQueryInputs([contractEl, seasonEl, usageNum, wattNum, hoursEl, daysEl]);
-  applyQuery();
+  UI.bindShare(function () { return window.__splShareText; }, function () {
+    return { c: el.contract.value, s: el.season.value };
+  }, '사용량은 링크에 담지 않습니다.');
   update();
 })();
-
 </script>
 <script>
 /* ───── 결과 이미지 카드 저장 — 순수 canvas(PNG), 외부 라이브러리·CDN 없음 ───── */

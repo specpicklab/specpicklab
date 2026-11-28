@@ -1,0 +1,188 @@
+/* 더실속 계산기 V1.2 공통 UI — 브랜드 컬러(#087F60 / #142E28 / #E7F5EE / #F7F8FA) 유지 */
+:root {
+  --spl-brand: #087F60;
+  --spl-brand-700: #0A6B51;
+  --spl-ink: #142E28;
+  --spl-mint: #E7F5EE;
+  --spl-mint-line: #CBE9DC;
+  --spl-bg: #F7F8FA;
+}
+
+/* ── 상세 설정 접기 ── */
+.spl-details {
+  border: 1px solid #E5EAE7;
+  border-radius: 12px;
+  background: #fff;
+  margin: 0 0 16px;
+  overflow: hidden;
+}
+.spl-details > summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 13px 16px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--spl-ink);
+  background: var(--spl-mint);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+.spl-details > summary::-webkit-details-marker { display: none; }
+.spl-details > summary::before {
+  content: '▸';
+  color: var(--spl-brand);
+  transition: transform .15s ease;
+  font-size: 12px;
+}
+.spl-details[open] > summary::before { transform: rotate(90deg); }
+.spl-details > summary em {
+  font-style: normal;
+  font-weight: 600;
+  font-size: 11.5px;
+  color: #4B5563;
+}
+.spl-details .spl-details-body { padding: 14px 16px 4px; }
+.spl-details .spl-grid { margin-bottom: 8px; }
+.spl-details .spl-hint { margin-top: 6px; }
+
+/* ── 입력 단위·검증 표시 ── */
+.spl-unit {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #6B7280;
+  margin-left: 4px;
+}
+.spl-field .spl-num { width: 100%; box-sizing: border-box; }
+.spl-field .spl-num[type="text"] { text-align: right; font-variant-numeric: tabular-nums; }
+.spl-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1.6;
+  letter-spacing: .01em;
+  border: 1px solid transparent;
+  vertical-align: middle;
+}
+.spl-pill.ok { background: var(--spl-mint); color: var(--spl-brand-700); border-color: var(--spl-mint-line); }
+.spl-pill.warn { background: #FEF3C7; color: #92400E; border-color: #FDE68A; }
+.spl-pill.off { background: #F3F4F6; color: #6B7280; border-color: #E5E7EB; }
+
+/* ── 검증·출처 ── */
+.spl-verify {
+  font-size: 11.5px;
+  color: #6B7280;
+  margin: 10px 0 0;
+  font-variant-numeric: tabular-nums;
+}
+.spl-src-head {
+  font-size: 12px;
+  color: #4B5563;
+  padding: 12px 16px 6px;
+  line-height: 1.6;
+}
+.spl-src-list { margin: 0; padding: 0 16px 14px 32px; }
+.spl-src-list li {
+  font-size: 11.8px;
+  color: #4B5563;
+  line-height: 1.7;
+  margin-bottom: 4px;
+  word-break: break-all;
+}
+.spl-src-note { display: block; color: #6B7280; font-size: 11px; }
+.spl-notes { margin: 10px 0 0; padding-left: 18px; }
+.spl-notes li { font-size: 12px; color: #4B5563; line-height: 1.7; margin-bottom: 3px; }
+.spl-statuses { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; margin: 12px 0 0; }
+.spl-stat {
+  border: 1px solid #E5EAE7;
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.spl-stat b { font-size: 11.5px; color: #6B7280; }
+.spl-stat span { font-size: 14px; font-weight: 800; color: var(--spl-ink); }
+.spl-stat .spl-pill { align-self: flex-start; margin-top: 2px; }
+.spl-share-note { font-size: 11.5px; color: #6B7280; }
+.spl-tax-note { display: block; font-style: normal; font-size: 10.5px; color: #6B7280; margin-top: 2px; }
+.spl-breakdown-note { font-size: 11.5px; color: #6B7280; margin: 6px 0 0; line-height: 1.6; }
+
+/* ── 데스크톱: 입력(좌) · 결과(우) 2열 ── */
+@media (min-width: 1024px) {
+  section.spl-calc-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    column-gap: 26px;
+    align-items: start;
+    grid-auto-flow: row dense;
+  }
+  section.spl-calc-wrap > * { grid-column: 1 / -1; min-width: 0; }
+  section.spl-calc-wrap > .spl-grid { grid-column: 1; }
+  section.spl-calc-wrap > .spl-result { grid-column: 2; }
+  section.spl-calc-wrap > .spl-quick { grid-column: 1 / -1; }
+  section.spl-calc-wrap > .spl-scope,
+  section.spl-calc-wrap > .spl-chart,
+  section.spl-calc-wrap > .spl-next,
+  section.spl-calc-wrap > .spl-sub-title,
+  section.spl-calc-wrap > .spl-tscroll,
+  section.spl-calc-wrap > .spl-foot,
+  section.spl-calc-wrap > details { grid-column: 1 / -1; }
+}
+
+/* ── 접근성: 키보드 포커스 · 대비 ── */
+.spl-details > summary:focus-visible,
+.spl-chip:focus-visible,
+.spl-tool:focus-visible,
+.spl-next-link:focus-visible,
+input:focus-visible,
+select:focus-visible,
+button:focus-visible {
+  outline: 3px solid #0A6B51;
+  outline-offset: 2px;
+}
+.spl-hint { color: #4B5563; }
+.spl-scope-col li { color: #374151; }
+
+/* ── 대표 숫자: 금액과 '원'이 갈라지지 않게 ── */
+.spl-rec-name { word-break: keep-all; }
+.spl-nowrap { white-space: nowrap; }
+.spl-metric-k { word-break: keep-all; }
+
+/* ── 환급·납부 한 줄 안내 (V1.2 정합성) ── */
+.spl-refund-note {
+  margin: 10px 2px 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #4B5563;
+}
+.spl-refund-note::before { content: 'ⓘ '; color: #0A6B51; font-weight: 800; }
+.spl-src-list .spl-src-note { display: block; margin-top: 2px; color: #6B7280; font-size: 11.5px; line-height: 1.4; }
+
+/* ── 인쇄 ── */
+@media print {
+  .spl-tools, .spl-details > summary, #splSticky { display: none !important; }
+  section.spl-calc-wrap { display: block; }
+}
+
+/* ── 모바일 고정 바 버튼 대비 보강 (V1.2) ── */
+@media (max-width: 768px) {
+  #splSticky .spl-sticky-go { background: #0A6B51; color: #FFFFFF; }
+  #splSticky .spl-sticky-go:active { background: #087F60; }
+  #splSticky .spl-sticky-k { color: #B7E8D4; }
+}
+
+/* ── 결과 지표 숫자 줄바꿈 방지 (좁은 4열에서 '원'이 떨어지지 않게) ── */
+@media (min-width: 1024px) {
+  .spl-metrics .spl-metric-v { white-space: nowrap; font-size: 15.5px; letter-spacing: -0.02em; }
+  .spl-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) and (max-width: 1180px) {
+  .spl-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

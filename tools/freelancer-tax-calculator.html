@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>프리랜서(3.3%) vs 직장인 실수령액 &amp; 종소세 예상 환급액 계산기 | 더실속 (TheSilsok)</title>
-<meta name="description" content="연 수입과 업종별 단순경비율을 넣으면 프리랜서 3.3% 원천징수, 5월 종합소득세 예상 환급·추납액, 지역가입자 건강보험·국민연금까지 계산하고 같은 세전 연봉 직장인의 실수령액과 비교합니다.">
+<meta name="description" content="연 수입과 업종별 단순경비율을 넣으면 프리랜서 3.3% 원천징수, 5월 종합소득세 예상 환급액·추가 납부 예상액, 지역가입자 건강보험·국민연금까지 계산하고 같은 세전 연봉 직장인의 실수령액과 비교합니다.">
 <link rel="canonical" href="https://thesilsok.com/tools/freelancer-tax-calculator">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta name="theme-color" content="#087F60">
@@ -12,7 +12,7 @@
 <meta property="og:site_name" content="더실속 (TheSilsok)">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="프리랜서(3.3%) vs 직장인 실수령액 &amp; 종소세 예상 환급액 계산기">
-<meta property="og:description" content="연 수입과 업종별 단순경비율을 넣으면 프리랜서 3.3% 원천징수, 5월 종합소득세 예상 환급·추납액, 지역가입자 건강보험·국민연금까지 계산하고 같은 세전 연봉 직장인의 실수령액과 비교합니다.">
+<meta property="og:description" content="연 수입과 업종별 단순경비율을 넣으면 프리랜서 3.3% 원천징수, 5월 종합소득세 예상 환급액·추가 납부 예상액, 지역가입자 건강보험·국민연금까지 계산하고 같은 세전 연봉 직장인의 실수령액과 비교합니다.">
 <meta property="og:url" content="https://thesilsok.com/tools/freelancer-tax-calculator">
 <meta property="og:image" content="https://thesilsok.com/og-image.png">
 <meta property="og:image:type" content="image/png">
@@ -21,7 +21,7 @@
 <meta property="og:image:alt" content="더실속 TheSilsok — 결제 전 10초, 손익 따져보는 생활 계산기">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="프리랜서(3.3%) vs 직장인 실수령액 &amp; 종소세 예상 환급액 계산기">
-<meta name="twitter:description" content="연 수입과 업종별 단순경비율을 넣으면 프리랜서 3.3% 원천징수, 5월 종합소득세 예상 환급·추납액, 지역가입자 건강보험·국민연금까지 계산하고 같은 세전 연봉 직장인의 실수령액과 비교합니다.">
+<meta name="twitter:description" content="연 수입과 업종별 단순경비율을 넣으면 프리랜서 3.3% 원천징수, 5월 종합소득세 예상 환급액·추가 납부 예상액, 지역가입자 건강보험·국민연금까지 계산하고 같은 세전 연봉 직장인의 실수령액과 비교합니다.">
 <meta name="twitter:image" content="https://thesilsok.com/og-image.png">
 <meta name="twitter:image:alt" content="더실속 TheSilsok — 결제 전 10초, 손익 따져보는 생활 계산기">
 <style>
@@ -255,6 +255,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/calc-ui.css">
 </head>
 <body>
 <header class="site-header">
@@ -273,7 +274,7 @@
   <section class="spl-calc-wrap" id="splTaxCalc">
     <span class="spl-badge">더실속 계산기 #4</span>
     <h1 class="spl-title">프리랜서(3.3%) vs 직장인 실수령액<br>&amp; 종소세 예상 환급액 계산기</h1>
-    <p class="spl-sub">연 수입과 업종별 단순경비율을 넣으면 <strong>3.3% 원천징수 총액</strong>, <strong>5월 종합소득세 예상 환급·추납액</strong>, 지역가입자 건강보험료·국민연금까지 계산하고 같은 세전 연봉 직장인의 실수령액과 비교합니다.</p>
+    <p class="spl-sub">연 수입과 업종별 단순경비율을 넣으면 <strong>3.3% 원천징수 총액</strong>, <strong>5월 종합소득세 예상 환급액·추가 납부 예상액</strong>, 지역가입자 건강보험료·국민연금까지 계산하고 같은 세전 연봉 직장인의 실수령액과 비교합니다.</p>
 
     <div class="spl-quick">
       <span class="spl-quick-label">⚡ 원클릭 프리셋 <span class="spl-quick-note">· 누르면 수입이 채워지고 바로 계산됩니다</span></span>
@@ -296,7 +297,7 @@
 
       <div class="spl-field spl-wide">
         <div class="spl-label"><span id="splIncomeLabel">연 수입(세전)</span><span class="spl-val" id="splIncomeVal">50,000,000원</span></div>
-        <input type="number" class="spl-num" id="splIncome" min="0" max="500000000" step="1000000" value="50000000" inputmode="numeric" aria-label="연 수입(원)" style="margin-top:0">
+        <input type="text" class="spl-num" id="splIncome" data-comma inputmode="numeric" autocomplete="off" value="50,000,000" aria-label="연 수입(원)">
         <div class="spl-presets" id="splIncomePresets">
           <button type="button" class="spl-chip" data-income="20000000">2,000만</button>
           <button type="button" class="spl-chip" data-income="30000000">3,000만</button>
@@ -349,20 +350,60 @@
       </div>
     </div>
 
+
+    <details class="spl-details" id="splAdvanced">
+      <summary>상세 설정 — 직전연도 수입·기준경비율·실제 경비(장부) <em>신고 방식을 바꿔 비교합니다</em></summary>
+      <div class="spl-details-body">
+        <div class="spl-grid">
+          <div class="spl-field">
+            <div class="spl-label"><span>직전연도 수입금액</span><span class="spl-val" id="splPriorVal">미입력</span></div>
+            <input type="text" class="spl-num" id="splPrior" data-comma inputmode="numeric" autocomplete="off" value="" aria-label="직전연도 수입금액(원)">
+            <p class="spl-hint">단순경비율 자격 판정에 쓰입니다. 인적용역은 <strong>직전연도 3,600만 원 미만 + 해당연도 7,500만 원 미만</strong>이어야 합니다.</p>
+          </div>
+          <div class="spl-field" id="splStdField" style="display:none">
+            <div class="spl-label"><span>기준경비율</span><span class="spl-val" id="splStdRateVal">15%</span></div>
+            <input type="number" class="spl-num" id="splStdRate" min="0" max="100" step="0.1" value="15" inputmode="decimal" aria-label="기준경비율(%)">
+            <p class="spl-hint">업종코드별 고시값입니다. 기본 15%는 예시값이므로 홈택스에서 확인하세요.</p>
+          </div>
+          <div class="spl-field">
+            <div class="spl-label"><span>주요경비 증빙 합계 (연)</span><span class="spl-val" id="splMainVal">0원</span></div>
+            <input type="text" class="spl-num" id="splMain" data-comma inputmode="numeric" autocomplete="off" value="" aria-label="주요경비 증빙 합계(원)">
+            <p class="spl-hint">기준경비율 방식에서 매입비용·임차료·인건비로 빼는 금액입니다. 증빙이 있어야 인정됩니다.</p>
+          </div>
+          <div class="spl-field">
+            <div class="spl-label"><span>실제 경비 합계 (연)</span><span class="spl-val" id="splExpenseVal">0원</span></div>
+            <input type="text" class="spl-num" id="splExpense" data-comma inputmode="numeric" autocomplete="off" value="" aria-label="실제 경비 합계(원)">
+            <p class="spl-hint">카드·세금계산서로 증빙되는 실제 지출입니다. 아래 장부 비교를 켜면 이 금액으로 계산합니다.</p>
+          </div>
+          <div class="spl-field">
+            <div class="spl-label"><span>계산 방식</span></div>
+            <label class="spl-check"><input type="checkbox" id="splLedger"> 장부(실제 경비) 방식으로 계산</label>
+            <p class="spl-hint">간편장부 대상이면 실제 경비가 경비율보다 클 때 유리합니다.</p>
+          </div>
+          <div class="spl-field">
+            <div class="spl-label"><span>건강보험료</span></div>
+            <label class="spl-check"><input type="checkbox" id="splHealth" checked> 지역가입자 건강보험료를 실수령액에 반영</label>
+            <p class="spl-hint">소득분(소득 × 7.19%)만 근사합니다. 재산·자동차 부과점수는 반영하지 않습니다.</p>
+          </div>
+        </div>
+      </div>
+    </details>
+
     <div class="spl-result">
       <div class="spl-rec-top">
         <div>
-          <div class="spl-rec-name" id="splWinner">프리랜서가 연 3,654,780원 더 받습니다</div>
+          <div class="spl-rec-name" id="splWinner">프리랜서가 연 3,655,195원 더 받습니다</div>
           <div class="spl-rec-cap">같은 세전 5,000만 원 기준 · 세금과 건강보험·국민연금을 모두 뺀 연 실수령액</div>
         </div>
-        <div class="spl-rec-price refund" id="splRefundBadge">5월 환급 465,100원</div>
+        <div class="spl-rec-price refund" id="splRefundBadge">5월 예상 환급 530,926원</div>
       </div>
       <div class="spl-metrics">
-        <div class="spl-metric-box"><div class="spl-metric-k">프리랜서 연 실수령</div><div class="spl-metric-v" id="splFreeNet">45,395,719원</div></div>
-        <div class="spl-metric-box"><div class="spl-metric-k">직장인 연 실수령</div><div class="spl-metric-v" id="splEmpNet">41,740,939원</div></div>
-        <div class="spl-metric-box"><div class="spl-metric-k">연 차액</div><div class="spl-metric-v good" id="splNetDiff">+3,654,780원</div></div>
-        <div class="spl-metric-box"><div class="spl-metric-k">5월 종소세</div><div class="spl-metric-v good" id="splRefund">+465,100원</div></div>
+        <div class="spl-metric-box"><div class="spl-metric-k">프리랜서 연 실수령</div><div class="spl-metric-v" id="splFreeNet">45,462,555원</div></div>
+        <div class="spl-metric-box"><div class="spl-metric-k">직장인 연 실수령</div><div class="spl-metric-v" id="splEmpNet">41,807,360원</div></div>
+        <div class="spl-metric-box"><div class="spl-metric-k">연 차액</div><div class="spl-metric-v good" id="splNetDiff">+3,655,195원</div></div>
+        <div class="spl-metric-box"><div class="spl-metric-k" id="splRefundLabel">5월 예상 환급액</div><div class="spl-metric-v good" id="splRefund">+530,926원</div></div>
       </div>
+      <p class="spl-refund-note" id="splRefundNote">실제 환급·납부액은 기납부세액(3.3% 원천징수 내역)에 따라 달라집니다.</p>
       <div class="spl-warn" id="splWarn">계산 중입니다.</div>
       <div class="spl-tools">
         <button type="button" class="spl-tool" id="splCopyResult">📋 결과 복사</button>
@@ -371,32 +412,42 @@
         <button type="button" class="spl-tool" id="splShareNative">📤 결과 공유하기</button>
       </div>
       <div class="spl-share-row" id="splShareRow" hidden></div>
+      <div class="spl-verify" id="splVerify"></div>
     </div>
-    <div class="spl-scope" role="note" aria-label="계산 포함·제외 항목">
-      <div class="spl-scope-head">계산에 포함한 항목 · 제외한 항목<span>결과를 읽기 전에 이 범위를 먼저 확인하세요</span></div>
+    <div class="spl-scope" role="note" aria-label="적용 기준 및 제외 항목">
+      <div class="spl-scope-head">적용 기준 및 제외 항목<span>결과를 읽기 전에 이 범위를 먼저 확인하세요</span></div>
       <div class="spl-scope-grid">
         <div class="spl-scope-col in">
-          <b>포함</b>
-          <ul>
+          <b>적용 기준</b> <ul>
             <li>3.3% 원천징수(소득세 3% + 지방소득세 0.3%)</li>
-            <li>단순경비율 — 2025년 귀속 국세청 고시 기준</li>
-            <li>종합소득세 기본세율 6~45%</li>
-            <li>직장인 비교용 4대보험(국민연금·건강·장기요양·고용)</li>
+            <li>단순경비율·기준경비율·장부(실제 경비) 3가지 비교</li>
+            <li>6~45% 누진세율과 표준세액공제 13만 원</li>
+            <li>지역가입자 국민연금 9.5%·건강보험 소득분 7.19%</li>
+            <li>기납부 3.3% 원천징수는 수입 기준으로 자동 산정하며, 표시되는 5월 정산액은 <b>예상 환급액·추가 납부 예상액</b>입니다.</li>
+            <li>직장인 환산 비교(같은 소득)</li>
           </ul>
         </div>
         <div class="spl-scope-col out">
-          <b>제외</b>
-          <ul>
-            <li>부가세(일반과세자 신고분)</li>
-            <li>실제 경비·장부 작성에 따른 비용 인정</li>
-            <li>다른 소득과의 합산 과세</li>
-            <li>자녀·월세·기부금 등 세액공제</li>
-            <li>지방소득세 별도 신고분</li>
+          <b>제외 항목</b> <ul>
+            <li>노란우산공제·연금계좌 세액공제</li>
+            <li>부가세 신고·환급</li>
+            <li>원천세 지급명세서와 실제 정산 차이</li>
+            <li>지역가입자 재산·자동차 부과점수</li>
+            <li>업종코드별 실제 경비율(직접 입력 필요)</li>
+            <li>기본 업종경비율(64.1%/49.7%)은 <b>대표 예시 수치</b>이며 실제 고시 세율과 다를 수 있습니다.</li>
+            <li>지역가입자 건강보험료는 <b>소득분 기준 추정치</b>로, 재산·자동차 부과점수와 보수외소득은 반영하지 않습니다.</li>
           </ul>
         </div>
       </div>
     </div>
 
+
+
+    <details class="spl-details" id="splSourceBox">
+      <summary>공식 출처 · 적용 기준 · 최종 검증일</summary>
+      <div id="splSourceList"></div>
+      <ul class="spl-notes" id="splCalcNotes"></ul>
+    </details>
 
     <div class="spl-chart" id="splChart">
       <div class="spl-chart-head">📊 기납부 세액 vs 실제 결정세액<em>입력값을 바꾸면 바로 반영됩니다</em></div>
@@ -409,14 +460,16 @@
 
     <div class="spl-next" id="splNext" data-next-action="tax-refund" data-affiliate-slot="tax-refund">
       <div class="spl-next-head">💡 이 결과라면 다음을 확인해 보세요</div>
-      <span class="spl-next-tag" id="splNextTag">5월 환급 465,100원</span>
-      <h4 id="splNextTitle">환급은 미리 낸 3.3%를 돌려받는 것 — 5월까지 남겨 두세요</h4>
-      <p id="splNextDesc">기납부 1,650,000원 − 최종 세금 1,184,900원. 같은 세전 소득이면 연 실수령은 직장인보다 3,654,780원 많습니다.</p>
+      <span class="spl-next-tag" id="splNextTag">5월 예상 환급 530,926원</span>
+      <h4 id="splNextTitle">예상 환급은 미리 낸 3.3%를 돌려받는 것 — 5월까지 남겨 두세요</h4>
+      <p id="splNextDesc">기납부 1,650,000원 − 최종 세금 1,119,074원. 같은 세전 소득이면 연 실수령은 직장인보다 3,655,195원 많습니다.</p>
       <ul class="spl-next-list" id="splNextList"><li>환급액은 생활비가 아니라 다음 해 정산 재원입니다. 수입이 늘면 다음 신고에서 추납으로 바뀔 수 있습니다.</li><li>직전 연도 수입이 3,600만 원을 넘으면 다음 해부터 기준경비율로 바뀝니다. 올해 카드·통신·장비 증빙을 모아 두면 간편장부가 유리합니다.</li></ul>
       <div class="spl-next-links" id="splNextLinks"><a class="spl-next-link" href="#spl-rate">단순경비율 vs 기준경비율 →</a><a class="spl-next-link" href="/tools/ai-roi-calculator">업무용 AI 구독 본전 계산 →</a></div>
       <!-- 광고·제휴 카드 삽입 위치: 운영이 시작되면 이 블록의 링크 위에 data-affiliate-card 블록을 추가합니다. -->
     </div>
 
+    <div class="spl-sub-title">신고 방식 3가지 비교 — 단순경비율 · 기준경비율 · 장부</div>
+    <div class="spl-tax-grid" id="splMethods"></div>
     <div class="spl-sub-title">프리랜서 5월 종합소득세 계산 과정</div>
     <div class="spl-tscroll"><table class="spl-table" id="splTaxTable">
       <thead><tr><th>단계</th><th class="num">금액</th></tr></thead>
@@ -440,16 +493,16 @@
     <h3>1. 프리랜서 vs 직장인 세후 실수령액 비교표 (2026년 기준)</h3>
     <div class="cmp">
       <table class="g-table">
-        <thead><tr><th>세전 연 소득</th><th>프리랜서 연 실수령</th><th>직장인 연 실수령</th><th>차액</th><th>5월 종소세</th></tr></thead>
+        <thead><tr><th>세전 연 소득</th><th>프리랜서 연 실수령</th><th>직장인 연 실수령</th><th>차액</th><th>5월 예상 환급·납부</th></tr></thead>
         <tbody>
-          <tr><td>3,000만 원</td><td>27,633,446원</td><td>26,488,455원</td><td>프리랜서 +1,144,991원</td><td>환급 522,710원</td></tr>
-          <tr><td>5,000만 원</td><td>45,395,719원</td><td>41,740,939원</td><td>프리랜서 +3,654,780원</td><td>환급 465,100원</td></tr>
-          <tr><td>7,000만 원</td><td>62,119,451원</td><td>56,628,632원</td><td>프리랜서 +5,490,820원</td><td>추납 377,110원</td></tr>
-          <tr><td>1억 원</td><td>87,205,045원</td><td>77,120,997원</td><td>프리랜서 +10,084,048원</td><td>추납 1,640,430원</td></tr>
+          <tr><td>3,000만 원</td><td>27,700,037원</td><td>26,554,680원</td><td>프리랜서 +1,145,357원</td><td>환급 588,671원</td></tr>
+          <tr><td>5,000만 원</td><td>45,462,555원</td><td>41,807,360원</td><td>프리랜서 +3,655,195원</td><td>환급 530,926원</td></tr>
+          <tr><td>7,000만 원</td><td>62,185,605원</td><td>56,695,120원</td><td>프리랜서 +5,490,485원</td><td>추가 납부 311,146원</td></tr>
+          <tr><td>1억 원<br><small>(기준경비율 15% 가정)</small></td><td>71,991,183원</td><td>77,187,160원</td><td>직장인 +5,195,977원</td><td>추가 납부 10,281,666원</td></tr>
         </tbody>
       </table>
     </div>
-    <p>표에서 보이듯 <strong>소득이 커질수록 프리랜서의 세후 실수령액이 유리</strong>해집니다. 단순경비율이 높아 과세표준이 낮게 잡히고, 직장인은 근로소득세액공제 한도(최대 74만 원)가 고소득 구간에서 줄어들기 때문입니다. 다만 이 계산은 <strong>단순경비율을 적용받을 수 있다는 전제</strong>입니다. 직전 연도 수입이 3,600만 원을 넘었거나 해당 연도 수입이 7,500만 원 이상이면 기준경비율·복식부기 대상이 되어 결과가 크게 달라집니다. 5월 종소세도 5,000만 원까지는 환급이지만 7,000만 원부터는 추가 납부로 바뀌므로, 환급액을 생활비로 미리 써 버리면 안 됩니다.</p>
+    <p>표에서 보이듯 <strong>단순경비율을 받을 수 있는 구간(수입 7,500만 원 미만)에서는 소득이 커질수록 프리랜서의 세후 실수령액이 유리</strong>해집니다. 단순경비율이 높아 과세표준이 낮게 잡히고, 직장인은 근로소득세액공제 한도(최대 74만 원)가 고소득 구간에서 줄어들기 때문입니다. 다만 이 계산은 <strong>단순경비율을 적용받을 수 있다는 전제</strong>입니다. 직전 연도 수입이 3,600만 원을 넘었거나 해당 연도 수입이 7,500만 원 이상이면 기준경비율·복식부기 대상이 되어 결과가 달라집니다(표의 1억 원 줄은 기준경비율 15% 예시값). 5월 종소세도 5,000만 원까지는 환급이지만 7,000만 원부터는 추가 납부로 바뀌므로, 환급액을 생활비로 미리 써 버리면 안 됩니다.</p>
 
     <h3 id="spl-rate">2. 단순경비율 vs 기준경비율 vs 간편장부</h3>
     <div class="cmp">
@@ -491,14 +544,14 @@
       <li><strong>연금저축·IRP를 활용한다</strong> — 연금저축 600만 원, IRP 포함 900만 원까지 세액공제(총급여 5,500만 원 이하 16.5%, 초과 13.2%)를 받을 수 있습니다. 프리랜서도 가입 가능합니다.</li>
       <li><strong>기부금영수증을 챙긴다</strong> — 기부금은 소득공제 또는 세액공제(1,000만 원 이하 15%)로 반영됩니다. 종교단체·지정기부금 영수증을 빠뜨리지 마세요.</li>
       <li><strong>부양가족을 정확히 신고한다</strong> — 배우자·자녀·부모의 나이와 소득 요건을 확인해 기본공제를 빠짐없이 적용합니다. 중복공제는 가산세 대상입니다.</li>
-      <li><strong>표준세액공제 7만 원을 확인한다</strong> — 특별세액공제(보험료·의료비·교육비·기부금)를 받지 않으면 표준세액공제 7만 원이 자동 적용됩니다.</li>
+      <li><strong>표준세액공제 13만 원을 확인한다</strong> — 특별세액공제(보험료·의료비·교육비·기부금)를 받지 않으면 표준세액공제 13만 원이 자동 적용됩니다.</li>
       <li><strong>중간예납을 확인한다</strong> — 11월에 중간예납을 냈다면 5월 정산에서 이미 낸 세금으로 차감됩니다. 납부서를 보관하세요.</li>
       <li><strong>5월 31일까지 신고한다</strong> — 기한을 넘기면 무신고 가산세 20%(부정행위는 40%)와 납부지연 가산세가 붙습니다. 성실신고 대상자는 6월 30일까지입니다.</li>
       <li><strong>경비 증빙을 5년 보관한다</strong> — 간편장부·복식부기로 신고했다면 세무조사 대비 증빙을 남겨야 합니다. 경비율 신고자는 5년간 수입·경비 자료를 보관하세요.</li>
     </ol>
 
     <h3>5. 자주 묻는 질문</h3>
-    <p><strong>3.3%를 떼면 5월에 세금을 안 내도 되나요?</strong> 아닙니다. 3.3%는 선납금이고, 5월에 실제 세금을 계산해 차액을 정산합니다. 수입이 커지거나 경비율이 낮아지면 추가 납부가 나옵니다. 위 표처럼 7,000만 원부터는 추납으로 바뀝니다.</p>
+    <p><strong>3.3%를 떼면 5월에 세금을 안 내도 되나요?</strong> 아닙니다. 3.3%는 선납금이고, 5월에 실제 세금을 계산해 차액을 정산합니다. 수입이 커지거나 경비율이 낮아지면 추가 납부가 나옵니다. 위 표처럼 7,000만 원부터는 추가 납부로 바뀝니다.</p>
     <p><strong>프리랜서도 건강보험 피부양자가 될 수 있나요?</strong> 소득이 있으면 원칙적으로 피부양자가 될 수 없고 지역가입자로 전환됩니다. 다만 연 소득이 2,000만 원 이하 등 일정 요건을 충족하면 피부양자 유지가 가능한 경우가 있으니, 건보공단에 확인하세요.</p>
     <p><strong>국민연금을 안 내면 어떻게 되나요?</strong> 지역가입자는 소득이 있으면 가입 대상입니다. 납부예외를 신청할 수는 있지만, 그 기간은 연금 가입기간에서 빠져 나중에 수령액이 줄어듭니다. 소득이 잠시 끊겼다면 납부예외 신청을 검토하세요.</p>
     <p><strong>직장인과 비교할 때 세전 연봉을 같게 잡는 게 맞나요?</strong> '같은 총비용' 관점에서는 맞습니다. 다만 직장인은 퇴직금·식대·교통비 등 비과세 항목이 붙을 수 있고, 프리랜서는 4대보험료를 전액 본인이 내는 차이가 있습니다. 이 계산기는 그 차이를 반영한 실수령액을 비교합니다.</p>
@@ -556,599 +609,241 @@
   </div>
 </footer>
 
+<script src="/assets/policy-data.js"></script>
+<script src="/assets/calc-engine.js"></script>
+<script src="/assets/calc-ui.js"></script>
 <script>
+/* ───── 프리랜서 3.3% (V1.2) — 단순·기준경비율·장부 비교 ───── */
 (function () {
-  var BRACKETS = [
-    [14000000, 0.06, 0],
-    [50000000, 0.15, 1260000],
-    [88000000, 0.24, 5760000],
-    [150000000, 0.35, 15440000],
-    [300000000, 0.38, 19940000],
-    [500000000, 0.40, 25940000],
-    [1000000000, 0.42, 35940000],
-    [Infinity, 0.45, 65940000]
-  ];
-  var PENSION_CAP = 6590000;
-  var BASIC_DEDUCTION = 1500000;
-  var STANDARD_CREDIT = 70000;
-
-  var els = {
+  'use strict';
+  var TS = window.TheSilsokEngine, UI = window.TSUI;
+  var el = {
     income: document.getElementById('splIncome'),
-    incomeVal: document.getElementById('splIncomeVal'),
-    incomeLabel: document.getElementById('splIncomeLabel'),
-    incomePresets: document.getElementById('splIncomePresets'),
     job: document.getElementById('splJob'),
     baseRate: document.getElementById('splBaseRate'),
     overRate: document.getElementById('splOverRate'),
-    baseRateVal: document.getElementById('splBaseRateVal'),
-    overRateVal: document.getElementById('splOverRateVal'),
-    customField: document.getElementById('splCustomField'),
-    customOverField: document.getElementById('splCustomOverField'),
     dep: document.getElementById('splDep'),
-    depVal: document.getElementById('splDepVal')
+    prior: document.getElementById('splPrior'),
+    ledger: document.getElementById('splLedger'),
+    expense: document.getElementById('splExpense'),
+    main: document.getElementById('splMain'),
+    stdRate: document.getElementById('splStdRate'),
+    health: document.getElementById('splHealth')
   };
-
-  function clamp(v, lo, hi) {
-    var n = Number(v);
-    if (!isFinite(n)) { n = lo; }
-    if (n < lo) { n = lo; }
-    if (n > hi) { n = hi; }
-    return n;
-  }
-  function group(n) {
-    var v = Math.round(Math.abs(n));
-    var s = String(v), out = '', c = 0;
-    for (var i = s.length - 1; i >= 0; i--) {
-      out = s.charAt(i) + out;
-      c++;
-      if (c % 3 === 0 && i > 0) { out = ',' + out; }
-    }
-    return (n < 0 ? '-' : '') + out;
-  }
-  function won(n) { return group(n) + '원'; }
-  function floor10(n) { return Math.floor(n / 10) * 10; }
-
-  function incomeTax(base) {
-    if (base <= 0) { return 0; }
-    for (var i = 0; i < BRACKETS.length; i++) {
-      if (base <= BRACKETS[i][0]) {
-        var t = base * BRACKETS[i][1] - BRACKETS[i][2];
-        return Math.max(0, floor10(t));
-      }
-    }
-    return 0;
-  }
+  UI.bindComma([el.income, el.prior, el.expense, el.main]);
 
   function rates() {
-    var v = els.job.value;
+    var v = el.job.value;
     if (v === 'custom') {
-      return {
-        base: clamp(els.baseRate.value, 0, 100),
-        over: clamp(els.overRate.value, 0, 100)
-      };
+      return { base: TS.utils.num(el.baseRate.value), over: TS.utils.num(el.overRate.value), standard: TS.utils.num(el.stdRate ? el.stdRate.value : 15) };
     }
     var parts = v.split('|');
-    return { base: Number(parts[1]), over: Number(parts[2]) };
+    return { base: Number(parts[1]), over: Number(parts[2]), standard: Number(parts[3] || 15) };
   }
 
-  function freelancerResult(income, base, over, dependents) {
-    var threshold = 40000000;
-    var expense = income <= threshold
-      ? income * base / 100
-      : threshold * base / 100 + (income - threshold) * over / 100;
-    var businessIncome = income - expense;
-
-    var pension = 0, health = 0, ltc = 0;
-    if (businessIncome > 0) {
-      var monthlyBase = Math.min(Math.max(businessIncome / 12, 410000), PENSION_CAP);
-      pension = monthlyBase * 0.095 * 12;
-      health = businessIncome * 0.0719;
-      ltc = health * 0.1314;
-    }
-
-    var deduction = BASIC_DEDUCTION + dependents * BASIC_DEDUCTION;
-    var taxBase = Math.max(0, businessIncome - pension - deduction);
-    var grossTax = incomeTax(taxBase);
-    var decided = floor10(Math.max(0, grossTax - STANDARD_CREDIT));
-    var localTax = floor10(decided * 0.1);
-
-    var prepaidIncome = income * 0.03;
-    var prepaidLocal = income * 0.003;
-    var prepaid = prepaidIncome + prepaidLocal;
-    var settled = decided + localTax;
-    var refund = prepaid - settled;
-
-    var totalBurden = settled + pension + health + ltc;
-    var net = income - totalBurden;
-    var effectiveRate = income > 0 ? (settled / income) * 100 : 0;
-
-    return {
-      income: income, expense: expense, businessIncome: businessIncome,
-      pension: pension, health: health, ltc: ltc,
-      deduction: deduction, taxBase: taxBase, grossTax: grossTax,
-      decided: decided, localTax: localTax, prepaid: prepaid,
-      refund: refund, net: net, effectiveRate: effectiveRate
-    };
-  }
-
-  function wageDeduction(gross) {
-    if (gross <= 5000000) { return gross * 0.7; }
-    if (gross <= 15000000) { return 3500000 + (gross - 5000000) * 0.4; }
-    if (gross <= 45000000) { return 7500000 + (gross - 15000000) * 0.15; }
-    if (gross <= 100000000) { return 12000000 + (gross - 45000000) * 0.05; }
-    return 14750000 + (gross - 100000000) * 0.02;
-  }
-
-  function creditCap(gross) {
-    if (gross <= 33000000) { return 740000; }
-    if (gross <= 70000000) { return Math.max(660000, 740000 - (gross - 33000000) * 0.008); }
-    if (gross <= 120000000) { return Math.max(500000, 660000 - (gross - 70000000) * 0.5); }
-    return Math.max(200000, 500000 - (gross - 120000000) * 0.5);
-  }
-
-  function employeeResult(gross, dependents) {
-    var pension = 0, health = 0, ltc = 0, employment = 0;
-    if (gross > 0) {
-      var monthlyBase = Math.min(Math.max(gross / 12, 410000), PENSION_CAP);
-      pension = monthlyBase * 0.0475 * 12;
-      health = gross * 0.03595;
-      ltc = health * 0.1314;
-      employment = gross * 0.009;
-    }
-    var insurance = pension + health + ltc + employment;
-
-    var wageIncome = gross - wageDeduction(gross);
-    var deduction = BASIC_DEDUCTION + dependents * BASIC_DEDUCTION;
-    var taxBase = Math.max(0, wageIncome - pension - deduction);
-    var grossTax = incomeTax(taxBase);
-    var rawCredit = grossTax <= 1300000
-      ? grossTax * 0.55
-      : 715000 + (grossTax - 1300000) * 0.30;
-    var credit = Math.min(rawCredit, creditCap(gross));
-    var decided = floor10(Math.max(0, grossTax - credit - STANDARD_CREDIT));
-    var localTax = floor10(decided * 0.1);
-
-    var net = gross - insurance - decided - localTax;
-    return {
-      gross: gross, pension: pension, health: health, ltc: ltc, employment: employment,
-      insurance: insurance, taxBase: taxBase, grossTax: grossTax, credit: credit,
-      decided: decided, localTax: localTax, net: net
-    };
+  function modeValue() {
+    var checked = document.querySelector('input[name="splIncomeMode"]:checked');
+    return checked ? checked.value : 'annual';
   }
 
   function update() {
-    var modeEl = document.querySelector('input[name="splIncomeMode"]:checked');
-    var mode = modeEl ? modeEl.value : 'annual';
-    var raw = clamp(els.income.value, 0, 500000000);
-    els.income.value = raw;
+    var mode = modeValue();
+    var raw = TS.utils.num(el.income.value);
+    UI.setValue(el.income, raw);
     var income = mode === 'monthly' ? Math.round(raw * 12 / 10000) * 10000 : raw;
-
-    els.incomeLabel.textContent = mode === 'monthly' ? '월 수입(세전)' : '연 수입(세전)';
-    els.incomeVal.textContent = won(raw) + (mode === 'monthly' ? ' / 월' : ' / 연');
-    document.getElementById('splIncomeHint').textContent = mode === 'monthly'
-      ? '월 수입 × 12로 연 환산해 계산합니다. 3.3% 원천징수도 연간 합계 기준입니다.'
-      : '프리랜서·사업소득의 연간 총수입(부가세 제외)입니다. 직장인 비교는 같은 금액을 세전 연봉으로 잡습니다.';
+    UI.setText('splIncomeLabel', mode === 'monthly' ? '월 수입(세전)' : '연 수입(세전)');
+    UI.setText('splIncomeVal', UI.formatWon(raw) + (mode === 'monthly' ? ' / 월' : ' / 연'));
+    UI.setText('splIncomeHint', mode === 'monthly'
+      ? '월 수입 × 12로 연 환산합니다. 3.3% 원천징수도 연간 합계 기준입니다.'
+      : '프리랜서·사업소득의 연간 총수입(부가세 제외)입니다. 직장인 비교는 같은 금액을 세전 연봉으로 잡습니다.');
 
     var r = rates();
-    els.baseRateVal.textContent = r.base.toFixed(1) + '%';
-    els.overRateVal.textContent = r.over.toFixed(1) + '%';
-    var custom = els.job.value === 'custom';
-    els.customField.style.display = custom ? '' : 'none';
-    els.customOverField.style.display = custom ? '' : 'none';
+    var custom = el.job.value === 'custom';
+    UI.setText('splBaseRateVal', r.base.toFixed(1) + '%');
+    UI.setText('splOverRateVal', r.over.toFixed(1) + '%');
+    if (el.stdRate) { UI.setText('splStdRateVal', r.standard.toFixed(1) + '%'); }
+    document.getElementById('splCustomField').style.display = custom ? '' : 'none';
+    document.getElementById('splCustomOverField').style.display = custom ? '' : 'none';
+    var stdField = document.getElementById('splStdField');
+    if (stdField) { stdField.style.display = custom ? '' : 'none'; }
 
-    var dependents = clamp(els.dep.value, 0, 5);
-    els.depVal.textContent = dependents + '명';
+    var dep = TS.utils.num(el.dep.value);
+    UI.setText('splDepVal', dep + '명');
+    if (el.prior) { UI.setText('splPriorVal', el.prior.value === '' ? '미입력' : UI.formatWon(TS.utils.num(el.prior.value))); }
+    if (el.expense) { UI.setText('splExpenseVal', UI.formatWon(TS.utils.num(el.expense.value))); }
+    if (el.main) { UI.setText('splMainVal', UI.formatWon(TS.utils.num(el.main.value))); }
 
-    var f = freelancerResult(income, r.base, r.over, dependents);
-    var e = employeeResult(income, dependents);
-    var diff = f.net - e.net;
+    var f = TS.freelancer({
+      income: income,
+      priorYearIncome: el.prior && el.prior.value !== '' ? TS.utils.num(el.prior.value) : (income < 36000000 ? income : 0),
+      baseRate: r.base, overRate: r.over, standardRate: r.standard,
+      mainExpenses: el.main ? TS.utils.num(el.main.value) : 0,
+      actualExpenses: el.expense ? TS.utils.num(el.expense.value) : 0,
+      useLedger: el.ledger ? el.ledger.checked : false,
+      dependents: dep,
+      includeHealth: el.health ? el.health.checked : true
+    });
+    var e = TS.salary({ annual: income, year: 2026, meal: 0, dependents: dep + 1, kids: 0 });
+    var diff = f.net - e.annualNet;
+    var W = UI.formatWon, N = UI.formatNum, P = UI.formatPct;
 
-    document.getElementById('splFreeNet').textContent = won(f.net);
-    document.getElementById('splEmpNet').textContent = won(e.net);
-
-    var diffEl = document.getElementById('splNetDiff');
-    diffEl.textContent = (diff >= 0 ? '+' : '-') + won(Math.abs(diff));
-    diffEl.className = 'spl-metric-v ' + (diff >= 0 ? 'good' : 'bad');
-
-    var refundEl = document.getElementById('splRefund');
-    refundEl.textContent = (f.refund >= 0 ? '+' : '-') + won(Math.abs(f.refund));
-    refundEl.className = 'spl-metric-v ' + (f.refund >= 0 ? 'good' : 'bad');
+    UI.setText('splFreeNet', W(f.net));
+    UI.setText('splEmpNet', W(e.annualNet));
+    UI.setText('splNetDiff', (diff >= 0 ? '+' : '−') + W(Math.abs(diff)));
+    document.getElementById('splNetDiff').className = 'spl-metric-v ' + (diff >= 0 ? 'good' : 'bad');
+    UI.setText('splRefund', (f.refund >= 0 ? '+' : '−') + W(Math.abs(f.refund)));
+    document.getElementById('splRefund').className = 'spl-metric-v ' + (f.refund >= 0 ? 'good' : 'bad');
+    UI.setText('splRefundLabel', income > 0 ? (f.refund >= 0 ? '5월 예상 환급액' : '5월 추가 납부 예상액') : '예상 절세 혜택');
 
     var badge = document.getElementById('splRefundBadge');
-    if (f.refund > 0) {
-      badge.textContent = '5월 환급 ' + won(Math.abs(f.refund));
-      badge.className = 'spl-rec-price refund';
-    } else if (f.refund < 0) {
-      badge.textContent = '5월 추납 ' + won(Math.abs(f.refund));
-      badge.className = 'spl-rec-price due';
-    } else {
-      badge.textContent = '5월 정산 0원';
-      badge.className = 'spl-rec-price';
+    if (badge) {
+      if (f.refund > 0) { badge.textContent = '5월 예상 환급 ' + W(f.refund); badge.className = 'spl-rec-price refund'; }
+      else if (f.refund < 0) { badge.textContent = '5월 추가 납부 ' + W(Math.abs(f.refund)); badge.className = 'spl-rec-price due'; }
+      else { badge.textContent = '5월 정산 0원'; badge.className = 'spl-rec-price'; }
     }
-
-    var name = document.getElementById('splWinner');
-    if (Math.abs(diff) < 1) {
-      name.textContent = '두 경우의 연 실수령액이 같습니다';
-    } else if (diff > 0) {
-      name.textContent = '프리랜서가 연 ' + won(Math.abs(diff)) + ' 더 받습니다';
-    } else {
-      name.textContent = '직장인이 연 ' + won(Math.abs(diff)) + ' 더 받습니다';
-    }
+    UI.setText('splWinner', Math.abs(diff) < 1 ? '두 경우의 연 실수령액이 같습니다'
+      : (diff > 0 ? '프리랜서가 연 ' + W(diff) + ' 더 받습니다' : '직장인이 연 ' + W(Math.abs(diff)) + ' 더 받습니다'));
 
     var warn = document.getElementById('splWarn');
-    if (f.refund > 0) {
-      warn.className = 'spl-warn safe';
-      warn.textContent = '5월에 약 ' + won(f.refund) + '을 돌려받을 것으로 예상됩니다. 미리 낸 3.3%(' + won(f.prepaid) + ')가 최종 세금(' + won(f.decided + f.localTax) + ')보다 많기 때문입니다. 환급액을 미리 써 버리지 말고, 다음 해 5월까지 남겨 두세요.';
-    } else if (f.refund < 0) {
-      warn.className = 'spl-warn caution';
-      warn.textContent = '5월에 약 ' + won(Math.abs(f.refund)) + '을 더 내야 합니다. 3.3% 선납(' + won(f.prepaid) + ')보다 최종 세금(' + won(f.decided + f.localTax) + ')이 크기 때문입니다. 수입이 늘었거나 경비율이 낮아진 경우이므로, 5월 전에 납부 재원을 준비하세요.';
-    } else {
-      warn.className = 'spl-warn';
-      warn.textContent = '5월 정산액이 0원으로 계산됩니다. 미리 낸 3.3%와 최종 세금이 거의 같습니다.';
-    }
-    if (income >= 75000000) {
-      warn.textContent += ' 연 수입이 7,500만 원 이상이면 복식부기·기준경비율 대상일 수 있어, 실제 세액은 이 계산보다 높아질 수 있습니다.';
-    }
-    if (income > 40000000) {
-      warn.textContent += ' 4,000만 원 초과분에는 초과경비율(' + r.over.toFixed(1) + '%)이 적용됐습니다.';
-    }
+    var label = { simple: '단순경비율', standard: '기준경비율', ledger: '장부(실제 경비)' }[f.method];
+    var msg = ['<strong>' + label + '</strong> 방식으로 계산했습니다. 3.3% 원천징수 <strong>' + W(f.prepaid) + '</strong>와 최종 세금 <strong>' + W(f.settled) + '</strong>의 차이가 5월 정산액입니다.'];
+    msg.push(f.refund >= 0
+      ? '5월에 약 ' + W(f.refund) + '을 돌려받을 것으로 예상됩니다. 생활비가 아니라 다음 정산 재원으로 남겨 두세요.'
+      : '5월에 약 ' + W(Math.abs(f.refund)) + '을 더 내야 합니다. 납부 재원을 미리 준비하세요.');
+    warn.className = 'spl-warn ' + (f.refund >= 0 ? 'safe' : 'caution');
+    warn.innerHTML = msg.concat(f.warnings).join(' ');
 
-    var trows = [
-      ['연 수입(세전)', f.income, ''],
-      ['필요경비(단순경비율 ' + r.base.toFixed(1) + '% / 초과 ' + r.over.toFixed(1) + '%)', -f.expense, ''],
+    /* 계산 과정 */
+    var rows = [
+      ['연 수입(세전)', f.inputs.income, ''],
+      ['필요경비 (' + label + ')', -Math.round(f.businessIncome === 0 ? f.inputs.income : f.inputs.income - f.businessIncome), ''],
       ['사업소득금액', f.businessIncome, ''],
-      ['소득공제(국민연금 ' + won(f.pension) + ' + 기본·부양 ' + won(f.deduction) + ')', -(f.pension + f.deduction), ''],
+      ['국민연금 (지역가입자 9.5%)', -f.pension, 'sub'],
+      ['기본공제 (본인+부양 ' + dep + '명)', -f.basicDeduction, 'sub'],
       ['과세표준', f.taxBase, ''],
-      ['산출세액(6~45% 누진)', f.grossTax, ''],
-      ['세액공제(표준 7만 원)', -STANDARD_CREDIT, ''],
-      ['결정세액(소득세)', f.decided, 'total'],
-      ['개인지방소득세(10%)', f.localTax, ''],
+      ['산출세액 (6~45% 누진)', f.grossTax, ''],
+      ['세액공제 (표준 13만 원)', -Math.min(130000, f.grossTax), 'sub'],
+      ['결정세액 (소득세)', f.decided, 'total'],
+      ['개인지방소득세 (10%)', f.localTax, ''],
       ['기납부 3.3% 원천징수', f.prepaid, ''],
-      ['5월 환급(+) / 추납(−)', f.refund, 'total']
+      ['5월 예상 환급액(+) / 추가 납부(−)', f.refund, 'total']
     ];
-    var thtml = '';
-    for (var i = 0; i < trows.length; i++) {
-      var amt = trows[i][1];
-      var cls = trows[i][2] === 'total' ? ' class="total-row"' : '';
-      var label = trows[i][0];
-      var value;
-      if (label.indexOf('환급') === 0 || label.indexOf('5월') === 0) {
-        value = (amt >= 0 ? '+' : '-') + won(Math.abs(amt));
-      } else {
-        value = (amt < 0 ? '-' : '') + won(Math.abs(amt));
-      }
-      thtml += '<tr' + cls + '><td>' + label + '</td><td class="num">' + value + '</td></tr>';
-    }
-    document.querySelector('#splTaxTable tbody').innerHTML = thtml;
+    document.querySelector('#splTaxTable tbody').innerHTML = rows.map(function (row) {
+      var cls = row[2] === 'total' ? ' class="total-row"' : (row[2] === 'sub' ? ' class="sub"' : '');
+      var label0 = row[0];
+      var isRefund = label0.indexOf('5월') === 0;
+      var txt = isRefund ? (row[1] >= 0 ? '+' : '−') + W(Math.abs(row[1]))
+        : (row[1] < 0 ? '−' : '') + W(Math.abs(row[1]));
+      return '<tr' + cls + '><td>' + label0 + '</td><td class="num">' + txt + '</td></tr>';
+    }).join('');
 
+    /* 직장인 비교 */
     var crows = [
-      ['세전 연 소득', f.income, e.gross],
-      ['소득세 + 지방소득세', f.decided + f.localTax, e.decided + e.localTax],
+      ['세전 연 소득', f.inputs.income, e.inputs.annual],
+      ['소득세 + 지방소득세', f.settled, e.decided + e.localTax],
       ['건강보험 + 장기요양', f.health + f.ltc, e.health + e.ltc],
-      ['국민연금', f.pension, e.pension],
-      ['고용보험', 0, e.employment],
-      ['연 실수령액', f.net, e.net],
-      ['월 실수령액(÷12)', Math.round(f.net / 12), Math.round(e.net / 12)]
+      ['국민연금', f.pension, e.pension * 12],
+      ['고용보험', 0, e.employment * 12],
+      ['연 실수령액', f.net, e.annualNet],
+      ['월 실수령액(÷12)', Math.round(f.net / 12), Math.round(e.annualNet / 12)]
     ];
-    var chtml = '';
-    for (var j = 0; j < crows.length; j++) {
-      var isTotal = crows[j][0] === '연 실수령액';
-      var isNet = crows[j][0].indexOf('실수령') > -1;
-      var fBetter = isNet ? crows[j][1] > crows[j][2] : crows[j][1] < crows[j][2];
-      var eBetter = isNet ? crows[j][2] > crows[j][1] : crows[j][2] < crows[j][1];
-      var better = (crows[j][1] === crows[j][2] || !fBetter) ? '' : ' best';
-      var betterE = (crows[j][1] === crows[j][2] || !eBetter) ? '' : ' best';
-      chtml += '<tr' + (isTotal ? ' class="total-row"' : '') + '><td>' + crows[j][0] + '</td>'
-        + '<td class="num' + better + '">' + won(crows[j][1]) + '</td>'
-        + '<td class="num' + betterE + '">' + won(crows[j][2]) + '</td></tr>';
-    }
-    document.querySelector('#splCompareTable tbody').innerHTML = chtml;
+    document.querySelector('#splCompareTable tbody').innerHTML = crows.map(function (row) {
+      var isNet = row[0].indexOf('실수령') > -1;
+      var betterF = isNet ? row[1] > row[2] : row[1] < row[2];
+      var betterE = isNet ? row[2] > row[1] : row[2] < row[1];
+      return '<tr' + (row[0] === '연 실수령액' ? ' class="total-row"' : '') + '><td>' + row[0] + '</td>'
+        + '<td class="num' + (betterF ? ' best' : '') + '">' + W(row[1]) + '</td>'
+        + '<td class="num' + (betterE ? ' best' : '') + '">' + W(row[2]) + '</td></tr>';
+    }).join('');
 
-    SHARE.text = '[더실속] ' + PAGE_TITLE + '\n'
-      + '연 수입 ' + won(income) + ' · 업종 단순경비율 ' + r.base.toFixed(1) + '% / 초과 ' + r.over.toFixed(1) + '%\n'
-      + '프리랜서 연 실수령 ' + won(f.net) + ' vs 직장인 ' + won(e.net) + '\n'
-      + '5월 종소세 ' + (f.refund >= 0 ? '환급 ' : '추납 ') + won(Math.abs(f.refund)) + '\n'
-      + buildShareUrl();
-    renderChart({ f: f, e: e, diff: diff });
-    renderNext({ f: f, e: e, diff: diff, income: income, r: r });
+    /* 방식 비교 */
+    var methodBox = document.getElementById('splMethods');
+    if (methodBox) {
+      methodBox.innerHTML = f.methods.map(function (m) {
+        var chosen = m.key === f.method;
+        return '<div class="spl-tax-box' + (chosen ? ' chosen' : '') + '"><b>' + m.label + (chosen ? ' · 적용' : '')
+          + '</b><span>소득 ' + W(m.income) + '</span><em class="spl-tax-note">경비 ' + W(m.expense)
+          + (m.key === 'simple' && !m.eligible ? ' · 자격 미달' : '') + '</em></div>';
+      }).join('');
+    }
+
+    UI.bars('splChartBars', [
+      { label: '프리랜서 연 실수령', total: f.net, segments: [
+        { value: f.net, cls: 'net', name: '실수령' }, { value: f.settled + f.pension + f.health + f.ltc, cls: 'tax', name: '세금·보험' }] },
+      { label: '직장인 연 실수령 (같은 소득)', total: e.annualNet, segments: [
+        { value: e.annualNet, cls: 'net', name: '실수령' }, { value: e.decided + e.localTax + e.insurance * 12, cls: 'ins', name: '세금·보험' }] }
+    ]);
+    UI.setText('splChartNote', '프리랜서는 4대보험을 본인이 전액 부담하지만 경비율·장부로 소득을 줄일 수 있습니다. 같은 세전 소득에서 어느 쪽이 유리한지 비교한 막대입니다.');
+
+    var links = [['단순경비율·홈택스 절차', '/guides/hometax-simple-expense-refund'], ['프리랜서 5월 환급', '/guides/freelancer-may-tax-refund'], ['업무용 AI 구독 본전 계산', '/tools/ai-roi-calculator']];
+    if (f.refund >= 0) {
+      UI.next({ slot: 'tax-refund', tag: '5월 예상 환급 ' + W(f.refund), title: '예상 환급은 미리 낸 3.3%를 돌려받는 것 — 5월까지 남겨 두세요',
+        desc: '기납부 ' + W(f.prepaid) + ' − 최종 세금 ' + W(f.settled) + '. 같은 세전 소득이면 연 실수령은 직장인보다 ' + W(Math.abs(diff)) + ' ' + (diff >= 0 ? '많습니다' : '적습니다') + '.',
+        tips: ['직전 연도 수입이 3,600만 원을 넘으면 다음 해부터 기준경비율로 바뀝니다.', '올해 카드·통신·장비 증빙을 모아 두면 장부 신고가 유리합니다.'], links: links });
+    } else {
+      UI.next({ slot: 'tax-extra', tag: '5월 추가 납부 예상 ' + W(Math.abs(f.refund)), title: '수입이 늘어 추가 납부로 바뀌었습니다 — 5월 전에 재원을 준비하세요',
+        desc: '기납부 ' + W(f.prepaid) + '보다 최종 세금 ' + W(f.settled) + '이 큽니다.',
+        tips: ['노란우산공제·연금저축 납입으로 과세표준을 줄일 수 있습니다.', '경비 증빙이 충분하면 장부 신고로 바꿔 비교해 보세요.'], links: links });
+    }
+
+    UI.renderSources('splSourceList', f.sources, TS.policy.meta, '2025년 귀속 경비율 · 2026년 세율');
+    UI.renderNotes('splCalcNotes', f.notes);
+    window.__splShareText = '[더실속] 프리랜서 3.3% 세금 계산\n'
+      + '연 수입 ' + W(income) + ' · ' + label + '\n'
+      + '프리랜서 연 실수령 ' + W(f.net) + ' vs 직장인 ' + W(e.annualNet) + '\n'
+      + '연 차액 ' + (diff >= 0 ? '프리랜서 +' : '직장인 +') + W(Math.abs(diff)) + '\n'
+      + (income > 0 ? (f.refund >= 0 ? '5월 예상 환급액 ' : '5월 추가 납부 예상액 ') : '예상 절세 혜택 ') + W(Math.abs(f.refund)) + '\n'
+      + '실제 환급·납부액은 기납부세액(3.3% 원천징수 내역)에 따라 달라집니다\n'
+      + location.origin + '/tools/freelancer-tax-calculator';
   }
 
-  els.income.addEventListener('input', update);
-  els.job.addEventListener('change', update);
-  els.baseRate.addEventListener('input', update);
-  els.overRate.addEventListener('input', update);
-  els.dep.addEventListener('input', update);
+  el.income.addEventListener('input', update);
+  el.job.addEventListener('change', update);
+  el.baseRate.addEventListener('input', update);
+  el.overRate.addEventListener('input', update);
+  el.dep.addEventListener('input', update);
+  [el.prior, el.expense, el.main, el.stdRate].forEach(function (node) { if (node) { node.addEventListener('input', update); } });
+  if (el.ledger) { el.ledger.addEventListener('change', update); }
+  if (el.health) { el.health.addEventListener('change', update); }
 
   var lastMode = 'annual';
-  var modeRadios = document.querySelectorAll('input[name="splIncomeMode"]');
-  for (var m = 0; m < modeRadios.length; m++) {
-    modeRadios[m].addEventListener('change', function () {
-      var modeEl = document.querySelector('input[name="splIncomeMode"]:checked');
-      var mode = modeEl ? modeEl.value : 'annual';
-      var v = Number(els.income.value) || 0;
+  document.querySelectorAll('input[name="splIncomeMode"]').forEach(function (radio) {
+    radio.addEventListener('change', function () {
+      var mode = modeValue();
+      var v = TS.utils.num(el.income.value);
       if (mode !== lastMode) {
-        if (mode === 'monthly') {
-          els.income.value = Math.round(v / 12);
-        } else {
-          els.income.value = Math.min(500000000, Math.round(v * 12 / 10000) * 10000);
-        }
+        el.income.value = mode === 'monthly' ? TS.utils.formatNum(Math.round(v / 12)) : TS.utils.formatNum(Math.min(2000000000, Math.round(v * 12 / 10000) * 10000));
         lastMode = mode;
       }
       update();
     });
-  }
-
-  els.incomePresets.addEventListener('click', function (ev) {
-    var el = ev.target;
-    if (!el || el.tagName !== 'BUTTON' || !el.getAttribute('data-income')) { return; }
-    var modeEl = document.querySelector('input[name="splIncomeMode"]:checked');
-    var mode = modeEl ? modeEl.value : 'annual';
-    var yearly = Number(el.getAttribute('data-income'));
-    var buttons = els.incomePresets.getElementsByTagName('button');
-    for (var i = 0; i < buttons.length; i++) { buttons[i].className = 'spl-chip'; }
-    el.className = 'spl-chip active';
-    els.income.value = mode === 'monthly' ? Math.round(yearly / 12) : yearly;
-    update();
   });
 
-  els.income.addEventListener('input', function () {
-    var buttons = els.incomePresets.getElementsByTagName('button');
-    var modeEl = document.querySelector('input[name="splIncomeMode"]:checked');
-    var mode = modeEl ? modeEl.value : 'annual';
-    for (var i = 0; i < buttons.length; i++) {
-      var yearly = Number(buttons[i].getAttribute('data-income'));
-      var match = mode === 'monthly' ? Math.round(yearly / 12) === Number(els.income.value) : yearly === Number(els.income.value);
-      buttons[i].className = match ? 'spl-chip active' : 'spl-chip';
-    }
-  });
-
-  // 상단 원클릭 프리셋: 월·연 수입을 채우고 즉시 계산
-  var quickBox = document.getElementById('splQuickPresets');
-
-  function clearQuick() {
-    if (!quickBox) { return; }
-    var b = quickBox.getElementsByTagName('button');
-    for (var i = 0; i < b.length; i++) { b[i].className = 'spl-chip'; }
-  }
-
-  if (quickBox) {
-    quickBox.addEventListener('click', function (e) {
-      var el = e.target;
-      while (el && el !== quickBox && el.tagName !== 'BUTTON') { el = el.parentNode; }
-      if (!el || el.tagName !== 'BUTTON') { return; }
-      var yearly = Number(el.getAttribute('data-yearly'));
-      if (!isFinite(yearly) || yearly <= 0) { return; }
-      var modeEl = document.querySelector('input[name="splIncomeMode"]:checked');
-      var mode = modeEl ? modeEl.value : 'annual';
-      clearQuick();
-      el.className = 'spl-chip active';
-      els.income.value = mode === 'monthly' ? Math.round(yearly / 12) : yearly;
-      var buttons = els.incomePresets.getElementsByTagName('button');
-      for (var i = 0; i < buttons.length; i++) {
-        var y = Number(buttons[i].getAttribute('data-income'));
-        var match = mode === 'monthly' ? Math.round(y / 12) === Number(els.income.value) : y === Number(els.income.value);
-        buttons[i].className = match ? 'spl-chip active' : 'spl-chip';
-      }
+  var presetBox = document.getElementById('splIncomePresets');
+  if (presetBox) {
+    presetBox.addEventListener('click', function (ev) {
+      var b = ev.target;
+      if (!b || b.tagName !== 'BUTTON' || !b.getAttribute('data-income')) { return; }
+      var yearly = TS.utils.num(b.getAttribute('data-income'));
+      el.income.value = TS.utils.formatNum(modeValue() === 'monthly' ? Math.round(yearly / 12) : yearly);
+      Array.prototype.forEach.call(presetBox.getElementsByTagName('button'), function (x) { x.className = 'spl-chip'; });
+      b.className = 'spl-chip active';
       update();
     });
-    els.income.addEventListener('input', clearQuick);
   }
-
-
-  /* ───── v2: 결과 복사 · 공유 링크 · 비교 막대 · 다음 행동 가이드 ───── */
-  var SHARE = { text: '' };
-
-  function shareBaseUrl() {
-    return location.origin.replace(/\/$/, '') + location.pathname;
+  var quickBox = document.getElementById('splQuickPresets');
+  if (quickBox) {
+    quickBox.addEventListener('click', function (e) {
+      var node = e.target;
+      while (node && node !== quickBox && node.tagName !== 'BUTTON') { node = node.parentNode; }
+      if (!node || node.tagName !== 'BUTTON') { return; }
+      var v = node.getAttribute('data-job');
+      if (v && el.job.querySelector('option[value="' + v + '"]')) { el.job.value = v; update(); }
+    });
   }
-
-  function flash(btn, label) {
-    if (!btn) { return; }
-    if (!btn.getAttribute('data-label')) { btn.setAttribute('data-label', btn.textContent); }
-    btn.textContent = label;
-    if (btn.className.indexOf('done') < 0) { btn.className += ' done'; }
-    clearTimeout(btn.__timer);
-    btn.__timer = setTimeout(function () {
-      btn.textContent = btn.getAttribute('data-label');
-      btn.className = btn.className.replace(/\s*done/g, '');
-    }, 2000);
-  }
-
-  function copyText(text, btn, label) {
-    function ok() { flash(btn, label); }
-    function fallback() {
-      try {
-        var ta = document.createElement('textarea');
-        ta.value = text;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.top = '-1000px';
-        ta.style.left = '-1000px';
-        document.body.appendChild(ta);
-        ta.select();
-        ta.setSelectionRange(0, text.length);
-        var done = document.execCommand('copy');
-        document.body.removeChild(ta);
-        if (done) { ok(); } else { window.prompt('아래 내용을 복사하세요', text); }
-      } catch (e) {
-        window.prompt('아래 내용을 복사하세요', text);
-      }
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(ok, fallback);
-    } else {
-      fallback();
-    }
-  }
-
-  function showShareRow(url) {
-    var row = document.getElementById('splShareRow');
-    if (!row) { return; }
-    row.hidden = false;
-    row.innerHTML = '공유 링크: <a href="' + url.replace(/"/g, '&quot;') + '">' + url + '</a>';
-  }
-
-  function barRow(label, total, segs, max, cls) {
-    var html = '<div class="spl-bar"><div class="spl-bar-top"><span>' + label + '</span><b class="' + (cls || '') + '">' + won(total) + '</b></div><div class="spl-bar-track">';
-    for (var i = 0; i < segs.length; i++) {
-      var w = max > 0 ? (segs[i].v / max) * 100 : 0;
-      if (w <= 0) { continue; }
-      html += '<div class="spl-bar-seg ' + segs[i].c + '" style="width:' + w.toFixed(2) + '%" title="' + segs[i].n + ' · ' + won(segs[i].v) + '"></div>';
-    }
-    return html + '</div></div>';
-  }
-
-  function setNext(slot, tag, title, desc, tips, links) {
-    var box = document.getElementById('splNext');
-    box.setAttribute('data-next-action', slot);
-    box.setAttribute('data-affiliate-slot', slot);
-    document.getElementById('splNextTag').textContent = tag;
-    document.getElementById('splNextTitle').textContent = title;
-    document.getElementById('splNextDesc').textContent = desc;
-    var list = document.getElementById('splNextList'), html = '', i;
-    for (i = 0; i < tips.length; i++) { html += '<li>' + tips[i] + '</li>'; }
-    list.innerHTML = html;
-    var linksEl = document.getElementById('splNextLinks'), lh = '';
-    for (i = 0; i < links.length; i++) {
-      lh += '<a class="spl-next-link" href="' + links[i][1] + '">' + links[i][0] + ' →</a>';
-    }
-    linksEl.innerHTML = lh;
-  }
-
-  function bindShare() {
-    var copyBtn = document.getElementById('splCopyResult');
-    var linkBtn = document.getElementById('splCopyLink');
-    if (copyBtn) {
-      copyBtn.addEventListener('click', function () { copyText(SHARE.text, copyBtn, '✓ 복사됨'); });
-    }
-    if (linkBtn) {
-      linkBtn.addEventListener('click', function () {
-        var url = buildShareUrl();
-        showShareRow(url);
-        copyText(url, linkBtn, '✓ 링크 복사됨');
-        var q = shareParams().toString();
-        if (window.history && history.replaceState) {
-          try { history.replaceState(null, '', location.pathname + (q ? '?' + q : '')); } catch (e) {}
-        }
-      });
-    }
-  }
-
-  function bindQueryInputs(els) {
-    var i;
-    for (i = 0; i < els.length; i++) {
-      els[i].addEventListener('change', function () {
-        var q = shareParams().toString();
-        if (window.history && history.replaceState) {
-          try { history.replaceState(null, '', location.pathname + (q ? '?' + q : '')); } catch (e) {}
-        }
-      });
-    }
-  }
-
-  var PAGE_TITLE = '프리랜서(3.3%) vs 직장인 실수령액 & 종소세 예상 환급액 계산기';
-
-  function shareParams() {
-    var p = new URLSearchParams();
-    p.set('inc', els.income.value);
-    p.set('mode', (document.querySelector('input[name="splIncomeMode"]:checked') || {}).value || 'annual');
-    p.set('job', els.job.value);
-    p.set('br', els.baseRate.value);
-    p.set('ov', els.overRate.value);
-    p.set('dep', els.dep.value);
-    return p;
-  }
-
-  function buildShareUrl() {
-    var q = shareParams().toString();
-    return shareBaseUrl() + (q ? '?' + q : '');
-  }
-
-  function applyQuery() {
-    var p = new URLSearchParams(location.search);
-    if (!p.toString()) { return false; }
-    if (p.has('inc')) {
-      var inc = Number(p.get('inc'));
-      if (isFinite(inc)) { els.income.value = inc; }
-    }
-    if (p.has('mode')) {
-      var m = p.get('mode') === 'monthly' ? 'monthly' : 'annual';
-      var radio = document.querySelector('input[name="splIncomeMode"][value="' + m + '"]');
-      if (radio) { radio.checked = true; }
-      lastMode = m;
-    }
-    if (p.has('job')) {
-      var v = p.get('job'), found = false;
-      for (var i = 0; i < els.job.options.length; i++) {
-        if (els.job.options[i].value === v) { els.job.value = v; found = true; }
-      }
-      if (!found) { els.job.value = els.job.options[0].value; }
-    }
-    var pairs = [['br', els.baseRate], ['ov', els.overRate], ['dep', els.dep]];
-    for (var j = 0; j < pairs.length; j++) {
-      if (!p.has(pairs[j][0])) { continue; }
-      var n = Number(p.get(pairs[j][0]));
-      if (isFinite(n)) { pairs[j][1].value = n; }
-    }
-    var btns = els.incomePresets.getElementsByTagName('button');
-    for (var k = 0; k < btns.length; k++) { btns[k].className = 'spl-chip'; }
-    clearQuick();
-    return true;
-  }
-
-  function renderChart(st) {
-    var settled = st.f.decided + st.f.localTax;
-    var max = Math.max(st.f.prepaid, settled, 1);
-    document.getElementById('splChartBars').innerHTML =
-      barRow('기납부 세액 (3.3% 원천징수)', st.f.prepaid, [{ c: 'paid', v: st.f.prepaid, n: '3.3% 원천징수' }], max) +
-      barRow('실제 결정세액 (소득세+지방세)', settled, [{ c: 'tax', v: settled, n: '결정세액+개인지방소득세' }], max, st.f.refund >= 0 ? 'good' : 'bad');
-    var note = document.getElementById('splChartNote');
-    if (st.f.refund > 0) {
-      note.innerHTML = '기납부가 결정세액보다 <strong>' + won(st.f.refund) + ' 많아</strong> 5월에 환급됩니다. 미리 낸 돈을 돌려받는 구조입니다.';
-    } else if (st.f.refund < 0) {
-      note.innerHTML = '기납부가 결정세액보다 <strong>' + won(Math.abs(st.f.refund)) + ' 적어</strong> 5월에 추납합니다.';
-    } else {
-      note.textContent = '기납부와 결정세액이 같아 5월 정산액이 0원입니다.';
-    }
-  }
-
-  function renderNext(st) {
-    var settled = st.f.decided + st.f.localTax;
-    var links = [['단순경비율 vs 기준경비율', '#spl-rate'], ['업무용 AI 구독 본전 계산', '/tools/ai-roi-calculator.html']];
-    if (st.f.refund > 0) {
-      setNext('tax-refund', '5월 환급 ' + won(st.f.refund),
-        '환급은 미리 낸 3.3%를 돌려받는 것 — 5월까지 남겨 두세요',
-        '기납부 ' + won(st.f.prepaid) + ' − 최종 세금 ' + won(settled) + '. 같은 세전 소득이면 연 실수령은 직장인보다 ' + won(Math.abs(st.diff)) + (st.diff >= 0 ? ' 많습니다.' : ' 적습니다.'),
-        ['환급액은 생활비가 아니라 다음 해 정산 재원입니다. 수입이 늘면 다음 신고에서 추납으로 바뀔 수 있습니다.',
-         st.income >= 75000000
-          ? '연 수입 7,500만 원 이상이면 복식부기·기준경비율 대상이라 실제 세액이 이 계산보다 높아질 수 있습니다.'
-          : '직전 연도 수입이 3,600만 원을 넘으면 다음 해부터 기준경비율로 바뀝니다. 올해 카드·통신·장비 증빙을 모아 두면 간편장부가 유리합니다.'],
-        links);
-      return;
-    }
-    if (st.f.refund < 0) {
-      setNext('tax-due', '5월 추납 ' + won(Math.abs(st.f.refund)),
-        '5월에 ' + won(Math.abs(st.f.refund)) + ' 더 냅니다 — 납부 재원을 미리 준비하세요',
-        '기납부 ' + won(st.f.prepaid) + '보다 최종 세금 ' + won(settled) + '이 큽니다. 수입이 늘었거나 경비율이 낮아진 경우입니다.',
-        ['6월부터 매달 5월분의 1/6씩 따로 모아 두면 5월에 한 번에 내는 부담을 줄일 수 있습니다.',
-         '국민연금·건강보험은 세금과 별도로 소득금액 기준이라, 소득이 늘면 다음 해 보험료도 함께 오릅니다.'],
-        links);
-      return;
-    }
-    setNext('tax-zero', '5월 정산 0원',
-      '미리 낸 3.3%와 최종 세금이 거의 같습니다',
-      '기납부 ' + won(st.f.prepaid) + ' · 최종 세금 ' + won(settled) + '로 5월에 더 낼 것도 돌려받을 것도 없습니다.',
-      ['정산액이 0원이어도 신고는 반드시 해야 합니다. 무신고 가산세가 붙을 수 있습니다.',
-       '내 업종코드와 경비율이 실제와 맞는지 홈택스 지급명세서로 확인하세요.'],
-      links);
-  }
-
-  bindShare();
-  bindQueryInputs([els.income, els.job, els.baseRate, els.overRate, els.dep]);
-  applyQuery();
+  UI.bindShare(function () { return window.__splShareText; }, function () { return {}; }, '수입·경비 정보는 링크에 담지 않습니다.');
   update();
 })();
-
 </script>
 <script>
 /* ───── 결과 이미지 카드 저장 — 순수 canvas(PNG), 외부 라이브러리·CDN 없음 ───── */
