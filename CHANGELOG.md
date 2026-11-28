@@ -2,6 +2,33 @@
 
 더실속(thesilsok.com) 소스 변경 이력입니다. 배포는 Cloudflare Pages `thesilsok` 프로젝트에 대시보드에서 파일을 직접 업로드하는 방식이며, Git 푸시로 자동 배포되지 않습니다.
 
+## 로고 시스템 v2 — 2026-11-29 (Preview만 배포 / 운영 미배포)
+
+브랜치: `logo-silsok-update` (base: `main` = `1bb285e`, V1.1 운영 코드) · Preview: `logo-preview.thesilsok.pages.dev`(`noindex, nofollow` 주입)
+독립 작업: `v1.2-dev`(V1.2 계산기 고도화)와 소스가 겹치지 않도록 운영 기준 `main`에서 분기했습니다. 계산 로직·가이드 13편·운영 URL·컬러 시스템·공식 서비스명 `더실속`은 변경하지 않았습니다.
+
+### 새 로고 시스템 (전부 순수 벡터)
+- `assets/logo-primary.svg` — 메인 가로형. 둥근 사각(스쿼클) 계산기 심볼(액정 바 · 2×2 키패드 · 라운드 체크 · 우하단 사선 에메랄드 레이어) + `Silsok.` 다크(Forest `#142E28`) 워드마크 + 에메랄드(Accent `#00BF84`) 마침표
+- `assets/logo-dark.svg` — 다크 배경용 반전형. 흰색 `Silsok.` 워드마크, 동일 심볼·Accent 마침표
+- `assets/logo-compact.svg` — 사선 레이어·그라디언트를 뺀 단색 Primary `#087F60` 플랫 심볼(16/24/32/48/64px 최적화)
+- `assets/logo-ko.svg` — 한글 보조 로고(심볼 + `더실속.`), 소개 페이지 전용
+- 워드마크는 폰트 텍스트가 아니라 **글리프 윤곽선을 `<path>`로 변환**해 임베드 → 폰트 미설치 기기에서도 동일하게 렌더링. 래스터 이미지·Base64 임베드 없음
+- 접근성: 각 SVG에 `<title aria-label="더실속">`, 사용처 `<img alt="더실속">`
+
+### 파비콘 · PWA · OG
+- `favicon.svg`(16px 그리드에 맞춘 굵기 보정) · `favicon.ico`(16/32/48 멀티사이즈) · `apple-touch-icon.png`(180×180, Mint 배경) · `assets/icon-192.png` · `assets/icon-512.png` · `site.webmanifest` 신설
+- `og-image.png`(1200×630) 새 로고로 재제작
+- 캐시 버스팅 `?v=logo20261129` — 아이콘·로고·OG 이미지 전부 교체(구 로고 캐시 혼재 방지)
+
+### 적용 범위
+- 28개 HTML 전 페이지 Header·Footer 로고 교체(헤더 38px / ≤768px 30px / ≤400px 27px, 헤더 높이 64px)
+- 푸터 브랜드 영역 `Silsok.` + `더실속` 병기, 소개 페이지 상단에 한글 보조 로고 추가
+- `assets/site.css` 헤더·푸터 로고 규칙 갱신(구 27px 체크 아이콘 규칙 제거, about 페이지 `nav-links a` 16px margin 잔재 정리)
+
+### 검증 (로컬 빌드, Chromium)
+- 28개 페이지 × 5뷰포트(360·390·430·768·1280) = **140개 조합 전부 통과**: 가로 넘침(`scrollWidth-clientWidth`) 0, 메뉴 줄바꿈·잘림 없음, 로고 이미지 정상 로드, 콘솔 오류 0
+- 320px 추가 확인: 헤더 로고 103px + 메뉴 178px, 겹침·넘침 없음
+
 ## V1.1 — 2026-11-28
 
 프로덕션 배포: `c973bce3-2b64-4489-8d12-c259bc303d6f` (https://c973bce3.thesilsok.pages.dev, 23:15 KST, 36파일)
