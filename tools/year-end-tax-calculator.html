@@ -541,7 +541,7 @@
     document.getElementById('splCheckVal').textContent = inp.check > 0 ? man(inp.check) + '만 원' : '0원';
     document.getElementById('splPenVal').textContent = inp.pen > 0 ? man(inp.pen) + '만 원' : '0원';
     document.getElementById('splKidsVal').textContent = ['자녀 없음', '자녀 1명', '자녀 2명 이상'][Math.min(inp.kids, 2)];
-    document.getElementById('splCardHint').textContent = '최저사용금액(총급여 25%) = ' + won(inp.gross * 0.25) + '. 이 금액까지는 신용카드로 채우는 것이 유리합니다.';
+    document.getElementById('splCardHint').textContent = '최저사용금액(총급여 25%) = ' + manUnit(inp.gross * 0.25) + '. 이 금액까지는 신용카드로 채우는 것이 유리합니다.';
 
     var r = compute(inp);
 
