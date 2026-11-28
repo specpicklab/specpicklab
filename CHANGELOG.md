@@ -2,6 +2,17 @@
 
 더실속(thesilsok.com) 소스 변경 이력입니다. 배포는 Cloudflare Pages `thesilsok` 프로젝트에 wrangler(Pages:Edit 임시 토큰)로 직접 업로드하는 방식이며, Git 푸시로 자동 배포되지 않습니다.
 
+## V1.2.3 — 2026-11-29 (운영 명의 '더실속 운영팀' + contact@thesilsok.com · Cloudflare Email Routing)
+
+### 공개 명의 전환
+- 사이트 전 페이지 푸터·소개·문의·개인정보처리방침·용어사전·`rss.xml`(`managingEditor`·`webMaster`)에서 개인 실명 `이정현`과 개인 메일 `halo5913@naver.com`을 제거하고 **`더실속 운영팀` / `contact@thesilsok.com`**으로 교체
+- `about.html`의 원가분석 실무 관점 설명은 "원가분석 실무 경력을 가진 운영팀"으로 익명·팀 표현 유지, 소제목 `운영자 및 문의` → `운영팀 및 문의`
+- JSON-LD `author`·`publisher`는 이미 `Organization`(더실속) 표기여서 변경 없음
+
+### 메일
+- `thesilsok.com` Cloudflare Email Routing 활성화: MX 3종(`route1~3.mx.cloudflare.net`), SPF(`v=spf1 include:_spf.mx.cloudflare.net ~all`), DKIM(`cf2024-1._domainkey`) 레코드 반영
+- Destination `beyond5913@gmail.com` 인증 + Routing rule `contact@thesilsok.com` → `beyond5913@gmail.com` 활성화(무료 플랜)
+
 ## V1.2.2 — 2026-11-29 (V1.2 + 로고 시스템 v2 통합 · thesilsok.com 정식 운영 배포)
 
 브랜치: `release/v1.2-logo` (`v1.2-dev` `fc6b637` + `logo-silsok-update` `59e338f` 병합) · Production: Cloudflare Pages `thesilsok`(`--branch=main`) · 도메인 `https://thesilsok.com`
