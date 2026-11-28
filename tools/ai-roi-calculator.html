@@ -655,7 +655,7 @@
       } else {
         var sel = f.querySelector("select");
         if (sel && sel.options[sel.selectedIndex]) {
-          val = clean(sel.options[sel.selectedIndex].text).replace(/\s*\([^)]*\)\s*$/, "");
+          val = clean(sel.options[sel.selectedIndex].text).replace(/\s*\([^)]*\)/g, "").replace(/\s+·\s+.*$/, "").trim();
         }
         if (!val) {
           var radio = f.querySelector('input[type="radio"]:checked');
