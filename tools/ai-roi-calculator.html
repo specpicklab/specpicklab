@@ -331,12 +331,12 @@
     <div class="spl-result">
       <div class="spl-rec-top">
         <div class="spl-rec-name" id="splBestName">추천: Claude Pro</div>
-        <div class="spl-rec-price" id="splBestPrice">월 $20 (약 28,000원)</div>
+        <div class="spl-rec-price" id="splBestPrice">권장 요금 월 $20</div>
       </div>
       <div class="spl-metrics">
-        <div class="spl-metric-box"><div class="spl-metric-k">월 절약 시간 가치</div><div class="spl-metric-v" id="splSavedValue">322,500원</div></div>
-        <div class="spl-metric-box"><div class="spl-metric-k">월 순수익(본전 기준)</div><div class="spl-metric-v good" id="splNetRoi">+294,500원</div></div>
-        <div class="spl-metric-box"><div class="spl-metric-k">본전 회수 기간</div><div class="spl-metric-v" id="splPayback">약 2.6일</div></div>
+        <div class="spl-metric-box"><div class="spl-metric-k">월 절약 시간 가치</div><div class="spl-metric-v" id="splSavedValue">325,875원</div></div>
+        <div class="spl-metric-box"><div class="spl-metric-k">월 순수익(본전 기준)</div><div class="spl-metric-v good" id="splNetRoi">+294,459원</div></div>
+        <div class="spl-metric-box"><div class="spl-metric-k">본전 회수 기간</div><div class="spl-metric-v" id="splPayback">약 2.9일</div></div>
         <div class="spl-metric-box"><div class="spl-metric-k">실제 현금 순이익</div><div class="spl-metric-v" id="splCashNet">−31,416원</div></div>
         <div class="spl-metric-box"><div class="spl-metric-k">본전에 필요한 절약 시간</div><div class="spl-metric-v" id="splBepHours">0.3시간/주</div></div>
       </div>
@@ -352,11 +352,11 @@
       <div class="spl-share-row" id="splShareRow" hidden></div>
       <div class="spl-verify" id="splVerify"></div>
     </div>
-    <div class="spl-scope" role="note" aria-label="계산 포함·제외 항목">
-      <div class="spl-scope-head">계산에 포함한 항목 · 제외한 항목<span>결과를 읽기 전에 이 범위를 먼저 확인하세요</span></div>
+    <div class="spl-scope" role="note" aria-label="적용 기준 및 제외 항목">
+      <div class="spl-scope-head">적용 기준 및 제외 항목<span>결과를 읽기 전에 이 범위를 먼저 확인하세요</span></div>
       <div class="spl-scope-grid">
         <div class="spl-scope-col in">
-          <b>포함</b> <ul>
+          <b>적용 기준</b> <ul>
             <li>구독료 환율·부가세 10%·해외결제 수수료</li>
             <li>추정 생산성 가치(주당 절약 시간 × 시급 × 4.345)</li>
             <li>실제 현금 절감(해지·대체)</li>
@@ -365,12 +365,13 @@
           </ul>
         </div>
         <div class="spl-scope-col out">
-          <b>제외</b> <ul>
+          <b>제외 항목</b> <ul>
             <li>연간 결제 할인·프로모션 가격</li>
             <li>팀·기업 플랜(좌석 단위)</li>
             <li>API 종량제 추가 과금</li>
             <li>학습·적응 기간</li>
             <li>환율 변동에 따른 결제액 차이</li>
+            <li>표시 요금은 2026년 공개 가격표·환율 기준이며, 생산성 가치는 통장에 들어오지 않는 기회비용입니다.</li>
           </ul>
         </div>
       </div>
@@ -395,9 +396,9 @@
 
     <div class="spl-next" id="splNext" data-next-action="ai-plus" data-affiliate-slot="ai-plus">
       <div class="spl-next-head">💡 이 결과라면 다음을 확인해 보세요</div>
-      <span class="spl-next-tag" id="splNextTag">월 순수익 +294500원</span>
-      <h4 id="splNextTitle">본전 회수 2.6일 — 연간 결제하면 15~17% 더 아낍니다</h4>
-      <p id="splNextDesc">월 절약 가치 322500원에서 구독료 28000원을 빼고도 294500원이 남습니다.</p>
+      <span class="spl-next-tag" id="splNextTag">생산성 기준 본전</span>
+      <h4 id="splNextTitle">주 0.3시간을 아껴야 본전입니다</h4>
+      <p id="splNextDesc">아낀 시간을 시급 25,000원으로 환산한 가치 325,875원 기준입니다. 실제 통장 변화는 아닙니다.</p>
       <ul class="spl-next-list" id="splNextList"><li>연간 결제는 월 $20 → 월 $17 수준(연 5만 원 안팎)이지만, 중간에 해지하면 환불이 어렵습니다. 3개월 이상 쓸 자신이 있을 때만 고르세요.</li><li>하루 30회 이하로 짧게 묻는다면 API 종량제가 3~10배 쌉니다. 반복 업무는 API, 대화형 작업은 정액제로 나누는 조합이 실제 지출을 가장 줄입니다.</li></ul>
       <div class="spl-next-links" id="splNextLinks"><a class="spl-next-link" href="#spl-api">API 종량제와 손익분기 비교 →</a><a class="spl-next-link" href="/tools/freelancer-tax-calculator">업무용 구독료를 필요경비로 — 프리랜서 세금 계산 →</a></div>
       <!-- 광고·제휴 카드 삽입 위치: 운영이 시작되면 이 블록의 링크 위에 data-affiliate-card 블록을 추가합니다. -->
@@ -632,7 +633,7 @@
         tips: ['연간 결제는 보통 15~17% 싸지만 중간 해지 환불이 어렵습니다.', '중복 구독(Copilot·Canva Pro·Notion AI)을 먼저 정리하면 현금 절감이 커집니다.'], links: links });
     } else if (r.netTotal >= 0) {
       UI.next({ slot: 'ai-productivity-only', tag: '생산성 기준 본전', title: '주 ' + r.bepHours.toFixed(1) + '시간을 아껴야 본전입니다',
-        desc: '아낀 시간을 시급 ' + W(inp.hourlyWage) + '로 환산한 가치 ' + W(r.productivityValue) + ' 기준입니다. 실제 통장 변화는 아닙니다.',
+        desc: '아낀 시간을 시급 ' + W(inp.hourlyWage) + '으로 환산한 가치 ' + W(r.productivityValue) + ' 기준입니다. 실제 통장 변화는 아닙니다.',
         tips: ['2주간 실제로 아낀 시간을 기록해 보세요. 기록이 없으면 체감만 남습니다.', '하루 30회 이하로 짧게 묻는다면 API 종량제가 3~10배 쌀 수 있습니다.'], links: links });
     } else {
       UI.next({ slot: 'ai-minus', tag: '본전 미달', title: '지금 조건에서는 월 ' + W(Math.abs(r.netTotal)) + ' 손실 — 결제를 미루는 편이 낫습니다',
@@ -640,7 +641,7 @@
         tips: ['주당 절약 시간을 2배로 늘리면 본전을 넘길 수 있습니다.', '이미 다른 AI 구독을 쓰고 있다면 역할이 겹칩니다.'], links: links });
     }
 
-    UI.renderSources('splSourceList', r.sources, TS.policy.meta);
+    UI.renderSources('splSourceList', r.sources, TS.policy.meta, '2026년 환율·부가세 기준');
     UI.renderNotes('splCalcNotes', r.notes);
     window.__splShareText = '[더실속] AI 구독 본전 계산(ROI)\n'
       + plan.name.replace('추천: ', '추천 플랜: ') + ' · 월 비용 ' + W(r.monthlyCost) + '\n'

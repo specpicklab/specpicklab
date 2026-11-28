@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>직장인 연말정산 환급 계산기 — 월세·신용카드·연금저축 세액공제 시뮬레이터 | 더실속 (TheSilsok)</title>
-<meta name="description" content="총급여와 월세, 신용카드·체크카드 사용액, 연금저축·IRP 납입액을 넣으면 2026년 귀속 월세 세액공제(17%·15%), 신용카드 소득공제(총급여 25% 초과분 15%·30%), 연금저축·IRP 세액공제(16.5%·13.2%)를 합산한 <strong>조건부 예상 절세액</strong>과, 기납부세액을 넣으면 <strong>실제 환급/추납액</strong>을 계산합니다.">
+<meta name="description" content="총급여와 월세, 신용카드·체크카드 사용액, 연금저축·IRP 납입액을 넣으면 2026년 귀속 월세 세액공제(17%·15%), 신용카드 소득공제(총급여 25% 초과분 15%·30%), 연금저축·IRP 세액공제(16.5%·13.2%)를 합산한 예상 절세 혜택과, 기납부세액을 넣으면 예상 환급액·추가 납부 예상액을 계산합니다.">
 <link rel="canonical" href="https://thesilsok.com/tools/year-end-tax-calculator">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta name="theme-color" content="#087F60">
@@ -12,7 +12,7 @@
 <meta property="og:site_name" content="더실속 (TheSilsok)">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="직장인 연말정산 환급 계산기 — 월세·카드·연금저축 3중 공제 시뮬레이터">
-<meta property="og:description" content="총급여·월세·카드 사용액·연금저축 납입액을 넣으면 2026년 귀속 3가지 공제를 합산한 예상 환급액을 계산합니다.">
+<meta property="og:description" content="총급여·월세·카드 사용액·연금저축 납입액을 넣으면 2026년 귀속 3가지 공제를 합산한 예상 절세 혜택과, 기납부세액 입력 시 예상 환급액을 계산합니다.">
 <meta property="og:url" content="https://thesilsok.com/tools/year-end-tax-calculator">
 <meta property="og:image" content="https://thesilsok.com/og-image.png">
 <meta property="og:image:type" content="image/png">
@@ -21,7 +21,7 @@
 <meta property="og:image:alt" content="더실속 TheSilsok — 결제 전 10초, 손익 따져보는 생활 계산기">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="직장인 연말정산 환급 계산기 — 월세·카드·연금저축 3중 공제 시뮬레이터">
-<meta name="twitter:description" content="총급여·월세·카드 사용액·연금저축 납입액을 넣으면 2026년 귀속 3가지 공제를 합산한 예상 환급액을 계산합니다.">
+<meta name="twitter:description" content="총급여·월세·카드 사용액·연금저축 납입액을 넣으면 2026년 귀속 3가지 공제를 합산한 예상 절세 혜택과, 기납부세액 입력 시 예상 환급액을 계산합니다.">
 <meta name="twitter:image" content="https://thesilsok.com/og-image.png">
 <meta name="twitter:image:alt" content="더실속 TheSilsok — 결제 전 10초, 손익 따져보는 생활 계산기">
 <style>
@@ -289,7 +289,7 @@
   <section class="spl-calc-wrap" id="splTaxCalc">
     <span class="spl-badge">더실속 계산기 #6</span>
     <h1 class="spl-title">직장인 연말정산 환급 시뮬레이터</h1>
-    <p class="spl-sub">총급여와 <strong>월세</strong>, <strong>신용카드·체크카드 사용액</strong>, <strong>연금저축·IRP 납입액</strong>을 넣으면 2026년 귀속 기준 공제를 합산한 <strong>조건부 예상 절세액</strong>을 계산합니다. 상세 설정에 <strong>기납부세액</strong>을 넣으면 실제 <strong>환급/추납액</strong>까지 확정됩니다. 12월 31일 전에 얼마를 더 넣어야 하는지 바로 확인하세요.</p>
+    <p class="spl-sub">총급여와 <strong>월세</strong>, <strong>신용카드·체크카드 사용액</strong>, <strong>연금저축·IRP 납입액</strong>을 넣으면 2026년 귀속 기준 공제를 합산한 <strong>예상 절세 혜택</strong>을 계산합니다. 상세 설정에 <strong>기납부세액</strong>을 넣으면 <strong>예상 환급액·추가 납부 예상액</strong>까지 확인할 수 있습니다. 12월 31일 전에 얼마를 더 넣어야 하는지 바로 확인하세요.</p>
 
     <div class="spl-quick">
       <span class="spl-quick-label">⚡ 원클릭 프리셋 <span class="spl-quick-note">· 누르면 5개 항목이 한 번에 채워지고 바로 계산됩니다</span></span>
@@ -399,7 +399,7 @@
           <div class="spl-field">
             <div class="spl-label"><span>기납부 소득세 (원천징수영수증)</span><span class="spl-val" id="splWithheldVal">미입력</span></div>
             <input type="text" class="spl-num" id="splWithheld" data-comma inputmode="numeric" autocomplete="off" value="" aria-label="기납부 소득세(원)">
-            <p class="spl-hint">이 값을 넣어야 <strong>실제 환급/추납액</strong>이 계산됩니다. 비우면 조건부 예상 절세액으로만 표시합니다.</p>
+            <p class="spl-hint">이 값을 넣으면 <strong>예상 환급액</strong> 또는 <strong>추가 납부 예상액</strong>이 계산됩니다. 비우면 <strong>예상 절세 혜택</strong>으로만 표시합니다.</p>
           </div>
         </div>
       </div>
@@ -408,17 +408,18 @@
     <div class="spl-result">
       <div class="spl-rec-top">
         <div>
-          <div class="spl-rec-name" id="splWinner">2,900,625원 환급 예상</div>
-          <div class="spl-rec-cap" id="splRecCap">총급여 5,400만 · 월세 840만 · 카드 2,400만 · 연금 600만 원 기준</div>
+          <div class="spl-rec-name" id="splWinner">예상 절세 혜택 3,043,425원</div>
+          <div class="spl-rec-cap" id="splRecCap">총급여 5,400만 원 · 월세 840만 원 · 카드 2,400만 원 · 연금 600만 원 기준</div>
         </div>
         <div class="spl-rec-price refund" id="splRefundBadge">월세 공제율 17%</div>
       </div>
       <div class="spl-metrics">
-        <div class="spl-metric-box"><div class="spl-metric-k">조건부 예상 절세 (지방세 포함)</div><div class="spl-metric-v good" id="splTotal">3,043,425원</div></div>
-        <div class="spl-metric-box"><div class="spl-metric-k">실제 환급/추납 (기납부 입력 시)</div><div class="spl-metric-v" id="splRefundAmount">기납부 입력 시</div></div>
+        <div class="spl-metric-box"><div class="spl-metric-k">예상 절세 혜택 (지방세 포함)</div><div class="spl-metric-v good" id="splTotal">3,043,425원</div></div>
+        <div class="spl-metric-box"><div class="spl-metric-k" id="splRefundLabel">예상 환급액</div><div class="spl-metric-v" id="splRefundAmount">기납부 입력 시</div></div>
         <div class="spl-metric-box"><div class="spl-metric-k">결정세액 (소득세)</div><div class="spl-metric-v" id="splDecided">1,596,000원</div></div>
         <div class="spl-metric-box"><div class="spl-metric-k">카드 소득공제</div><div class="spl-metric-v" id="splCardDed">2,925,000원</div></div>
       </div>
+      <p class="spl-refund-note" id="splRefundNote">실제 환급·납부액은 기납부세액에 따라 달라집니다.</p>
       <div class="spl-tax-grid" id="splStatuses"></div>
       <div class="spl-warn" id="splWarn">계산 중입니다.</div>
       <div class="spl-tax-grid" id="splTaxGrid"></div>
@@ -431,24 +432,28 @@
       <div class="spl-share-row" id="splShareRow" hidden></div>
       <div class="spl-verify" id="splVerify"></div>
     </div>
-    <div class="spl-scope" role="note" aria-label="계산 포함·제외 항목">
-      <div class="spl-scope-head">계산에 포함한 항목 · 제외한 항목<span>결과를 읽기 전에 이 범위를 먼저 확인하세요</span></div>
+    <div class="spl-scope" role="note" aria-label="적용 기준 및 제외 항목">
+      <div class="spl-scope-head">적용 기준 및 제외 항목<span>결과를 읽기 전에 이 범위를 먼저 확인하세요</span></div>
       <div class="spl-scope-grid">
         <div class="spl-scope-col in">
-          <b>포함</b> <ul>
+          <b>적용 기준</b> <ul>
             <li>월세 세액공제 17%·15% (총급여 8,000만 원 이하, 연 1,000만 원 한도)</li>
             <li>신용카드 등 소득공제 (총급여 25% 문턱 · 신용 15% · 체크 30% · 전통시장·대중교통 40%)</li>
             <li>연금저축 600만 원 · IRP 합산 900만 원 세액공제</li>
             <li>표준세액공제 13만 원, 지방소득세 10%</li>
+            <li>기납부세액을 넣지 않으면 <b>예상 절세 혜택</b>, 넣으면 <b>예상 환급액·추가 납부 예상액</b>으로 표시합니다.</li>
+            <li>결정세액·공제액은 소득세 기준, 절세 합계는 지방소득세 10%를 포함한 값입니다.</li>
+            <li>절세 합계는 납부할 세금이 줄어드는 금액이며, 통장에 들어오는 금액은 기납부세액에 따라 달라집니다.</li>
           </ul>
         </div>
         <div class="spl-scope-col out">
-          <b>제외</b> <ul>
+          <b>제외 항목</b> <ul>
             <li>의료비·교육비·기부금·보험료 공제</li>
             <li>자녀세액공제·출산·입양 공제</li>
             <li>주택청약·전세대출 등 기타 소득공제</li>
             <li>2027년 세제개편안(대중교통 우대 폐지 등) — 국회 미의결</li>
             <li>회사 원천징수 방식(80·100·120%) 차이</li>
+            <li>카드 절세액은 다른 소득공제를 반영한 한계세율 가정이라 실제와 다를 수 있습니다.</li>
           </ul>
         </div>
       </div>
@@ -474,9 +479,9 @@
 
     <div class="spl-next" id="splNext" data-next-action="year-end-tax" data-affiliate-slot="year-end-tax">
       <div class="spl-next-head">💡 이 결과라면 다음을 확인해 보세요</div>
-      <span class="spl-next-tag" id="splNextTag">예상 환급 2,900,625원</span>
-      <h4 id="splNextTitle">12월 31일 전에 넣을 수 있는 마지막 300만 원을 확인하세요</h4>
-      <p id="splNextDesc">연금저축·IRP는 12월 31일 납입분까지 인정됩니다. 남은 한도와 카드 사용액을 함께 보세요.</p>
+      <span class="spl-next-tag" id="splNextTag">예상 절세 혜택</span>
+      <h4 id="splNextTitle">기납부세액을 넣으면 예상 환급액을 계산합니다</h4>
+      <p id="splNextDesc">지금 숫자는 "예상 절세 혜택"입니다. 원천징수영수증의 기납부 소득세를 상세 설정에 넣으면 예상 환급액·추가 납부 예상액이 계산됩니다.</p>
       <ul class="spl-next-list" id="splNextList"><li>연금저축·IRP는 12월 31일까지 넣어야 올해 공제됩니다.</li></ul>
       <div class="spl-next-links" id="splNextLinks"><a class="spl-next-link" href="/guides/year-end-tax-refund-checklist">연말정산 환급 체크리스트 →</a><a class="spl-next-link" href="/glossary#g4-deduction">세액공제 vs 소득공제 →</a></div>
       <!-- 광고·제휴 카드 삽입 위치: 운영이 시작되면 이 블록의 링크 위에 data-affiliate-card 블록을 추가합니다. -->
@@ -516,22 +521,22 @@
    · 체크 초과분   = MAX(신용 + 체크 − 총급여 × 25%, 0) − 신용 초과분
 ③ 연금 세액공제   = MIN(연금저축 + IRP, 9,000,000) × 공제율(16.5% 또는 13.2%)
 ④ 카드 절세액     = ② × 한계세율(6.6% / 16.5% / 26.4% / 38.5%, 지방소득세 포함)</div>
-    <p>예상 환급액은 <strong>① + ③ + ④</strong>입니다. 여기서 ①·③은 '세금에서 빼주는 금액'이고 ④는 '줄어든 과세표준에 세율을 곱한 금액'이라는 차이가 있습니다. 지방소득세(소득세의 10%)는 ④에만 포함했으므로, ①·③의 지방소득세 감소분까지 더하면 실제 환급은 계산값보다 10% 안쪽으로 조금 더 늘어날 수 있습니다.</p>
+    <p>절세 합계는 <strong>① + ③ + ④</strong>이고, 세 항목 모두 지방소득세 10%를 포함한 값입니다. 여기서 ①·③은 '세금에서 빼주는 금액', ④는 '줄어든 과세표준에 한계세율을 곱한 금액'이라는 차이가 있습니다. 총급여 5,500만 원 이하에서 월세 70만 원을 12개월 내면 공제액 1,428,000원에 지방소득세분 142,800원이 더해져 <strong>1,570,800원</strong>이 됩니다.</p>
 
     <h3>3. 총급여 구간별 실제 금액</h3>
     <div class="cmp">
       <table class="g-table">
-        <thead><tr><th>총급여</th><th>월세</th><th>신용/체크·현금</th><th>연금·IRP</th><th>월세 공제</th><th>카드 절세</th><th>연금 공제</th><th>합계</th></tr></thead>
+        <thead><tr><th>총급여</th><th>월세</th><th>신용/체크·현금</th><th>연금·IRP</th><th>월세 절세</th><th>카드 절세</th><th>연금·표준 절세</th><th>합계(지방세 포함)</th></tr></thead>
         <tbody>
-          <tr><td>4,200만 원</td><td>55만 × 12</td><td>900 / 600만</td><td>0원</td><td>1,122,000원</td><td>222,750원</td><td>0원</td><td><strong>1,344,750원</strong></td></tr>
-          <tr class="hl"><td>5,400만 원</td><td>70만 × 12</td><td>1,500 / 900만</td><td>600만</td><td>1,428,000원</td><td>482,625원</td><td>990,000원</td><td><strong>2,900,625원</strong></td></tr>
-          <tr><td>6,500만 원</td><td>60만 × 12</td><td>1,000 / 1,000만</td><td>300만</td><td>1,080,000원</td><td>185,625원</td><td>396,000원</td><td><strong>1,661,625원</strong></td></tr>
-          <tr><td>7,500만 원</td><td>90만 × 12</td><td>2,400 / 1,800만</td><td>300만</td><td>1,500,000원</td><td>660,000원</td><td>396,000원</td><td><strong>2,556,000원</strong></td></tr>
-          <tr><td>9,000만 원</td><td>60만 × 12</td><td>2,000 / 1,000만</td><td>900만</td><td><strong>0원</strong></td><td>594,000원</td><td>1,188,000원</td><td><strong>1,782,000원</strong></td></tr>
+          <tr><td>4,200만 원</td><td>55만 × 12</td><td>900 / 600만</td><td>0원</td><td>1,234,200원</td><td>222,750원</td><td>0원</td><td><strong>1,456,950원</strong></td></tr>
+          <tr class="hl"><td>5,400만 원</td><td>70만 × 12</td><td>1,500 / 900만</td><td>600만</td><td>1,570,800원</td><td>482,625원</td><td>990,000원</td><td><strong>3,043,425원</strong></td></tr>
+          <tr><td>6,500만 원</td><td>60만 × 12</td><td>1,000 / 1,000만</td><td>300만</td><td>1,188,000원</td><td>185,625원</td><td>396,000원</td><td><strong>1,769,625원</strong></td></tr>
+          <tr><td>7,500만 원</td><td>90만 × 12</td><td>2,400 / 1,800만</td><td>300만</td><td>1,650,000원</td><td>660,000원</td><td>396,000원</td><td><strong>2,706,000원</strong></td></tr>
+          <tr><td>9,000만 원</td><td>60만 × 12</td><td>2,000 / 1,000만</td><td>900만</td><td><strong>0원</strong></td><td>594,000원</td><td>935,000원</td><td><strong>1,529,000원</strong></td></tr>
         </tbody>
       </table>
     </div>
-    <p>표에서 가장 중요한 줄은 마지막입니다. 총급여 9,000만 원이면 <strong>월세를 아무리 많이 내도 월세 세액공제는 0원</strong>입니다. 총급여 8,000만 원을 넘는 순간 대상에서 빠지기 때문입니다. 반대로 같은 9,000만 원이라도 연금저축·IRP 900만 원을 채우면 118만 8,000원을 돌려받습니다. 소득이 높을수록 월세 대신 연금 쪽에 힘을 실어야 하는 이유입니다.</p>
+    <p>표의 금액은 모두 지방소득세 10%를 포함한 절세액입니다. 가장 중요한 줄은 마지막입니다. 총급여 9,000만 원이면 <strong>월세를 아무리 많이 내도 월세 세액공제는 0원</strong>입니다. 총급여 8,000만 원을 넘는 순간 대상에서 빠지기 때문입니다. 대신 같은 9,000만 원이라도 연금저축·IRP 900만 원을 채우면 연금 공제 79만 2,000원에 표준세액공제 14만 3,000원이 더해져 <strong>93만 5,000원</strong>이 줄어듭니다. 소득이 높을수록 월세 대신 연금 쪽에 힘을 실어야 하는 이유입니다.</p>
     <p>4,200만 원 줄도 눈여겨보세요. 신용카드 900만 원으로는 최저사용금액(1,050만 원)을 채우지 못해 카드 공제가 체크카드분에서만 나옵니다. 이 구간에서는 <strong>신용카드를 25%까지만 채우고 나머지를 체크카드로 쓰는 것</strong>이 정석입니다.</p>
 
     <h3>4. 12월에 할 수 있는 일 3가지</h3>
@@ -686,24 +691,30 @@
     UI.setText('splKidsVal', ['자녀 없음', '자녀 1명', '자녀 2명 이상'][Math.min(inp.kids, 2)]);
     UI.setText('splCardHint', '최저사용금액(총급여 25%) = ' + W(r.minUse) + '. 이 금액까지는 신용카드로 채우는 것이 유리합니다.');
 
-    /* 대표 숫자 */
-    var headline, badgeText, badgeCls;
+    /* 대표 숫자 — 카드 엔진 결과와 표기 규칙을 한 곳에서 맞춘다 */
+    var headline, badgeText, badgeCls, refundLabel, refundValue;
     if (r.refund != null) {
-      headline = (r.refund >= 0 ? '환급 예상 ' : '추납 예상 ') + W(Math.abs(r.refund));
-      badgeText = r.refund >= 0 ? '환급 ' + W(r.refund) : '추납 ' + W(Math.abs(r.refund));
+      headline = (r.refund >= 0 ? '예상 환급액 ' : '추가 납부 예상액 ') + W(Math.abs(r.refund));
+      badgeText = r.refund >= 0 ? '예상 환급 ' + W(r.refund) : '추가 납부 ' + W(Math.abs(r.refund));
       badgeCls = r.refund >= 0 ? 'spl-rec-price refund' : 'spl-rec-price due';
+      refundLabel = r.refund >= 0 ? '예상 환급액' : '추가 납부 예상액';
+      refundValue = (r.refund >= 0 ? '+' : '−') + W(Math.abs(r.refund));
     } else {
-      headline = '조건부 예상 절세 ' + W(r.totalSaving);
+      headline = '예상 절세 혜택 ' + W(r.totalSaving);
       badgeText = r.rentEligible ? '월세 공제율 ' + P(r.rentRate) : '월세 공제 대상 아님';
       badgeCls = 'spl-rec-price ' + (r.rentEligible ? 'refund' : 'due');
+      refundLabel = '예상 환급액';
+      refundValue = '기납부 입력 시';
     }
     UI.setText('splWinner', headline);
-    UI.setText('splRecCap', '총급여 ' + W(r.inputs.gross) + ' · 월세 ' + W(r.rentBase) + ' · 카드 ' + W(r.totalSpend) + ' · 연금 ' + W(r.pensionBase) + ' 기준');
+    UI.setText('splStickyK', r.refund == null ? '예상 연말정산 절세 혜택' : (r.refund >= 0 ? '예상 연말정산 환급액' : '예상 연말정산 추가 납부'));
+    UI.setText('splRecCap', '총급여 ' + UI.shortWon(r.inputs.gross) + ' · 월세 ' + UI.shortWon(r.rentBase) + ' · 카드 ' + UI.shortWon(r.totalSpend) + ' · 연금 ' + UI.shortWon(r.pensionBase) + ' 기준');
     var badge = document.getElementById('splRefundBadge');
     if (badge) { badge.textContent = badgeText; badge.className = badgeCls; }
 
     UI.setText('splTotal', W(r.totalSaving));
-    UI.setText('splRefundAmount', r.refund == null ? '기납부 입력 시' : (r.refund >= 0 ? '+' : '−') + W(Math.abs(r.refund)));
+    UI.setText('splRefundLabel', refundLabel);
+    UI.setText('splRefundAmount', refundValue);
     UI.setText('splDecided', W(r.decided));
     UI.setText('splCardDed', W(r.cardDeduction));
     if (document.getElementById('splRentCredit')) { UI.setText('splRentCredit', W(r.rentCredit)); }
@@ -714,12 +725,9 @@
     var warn = document.getElementById('splWarn');
     var msgs = [];
     if (r.status === 'conditional') {
-      msgs.push('기납부세액을 입력하지 않아 <strong>환급액이 아니라 조건부 예상 절세액</strong>으로 표시합니다. 원천징수영수증의 기납부세액을 넣으면 실제 환급/추납액을 계산합니다.');
+      msgs.push('기납부세액을 넣으면 <strong>예상 환급액</strong>으로 바뀝니다.');
     } else {
-      msgs.push('기납부 소득세 ' + W(inp.withheld) + ' 기준으로 <strong>' + (r.refund >= 0 ? '환급 ' : '추납 ') + W(Math.abs(r.refund)) + '</strong>입니다. 회사 정산 방식에 따라 달라질 수 있습니다.');
-    }
-    if (r.totalSaving > 0) {
-      msgs.push('이번 계산의 절세 합계는 ' + W(r.totalSaving) + '(지방소득세 포함)입니다. 이 금액은 낸 세금이 줄어드는 것이고, 통장 입금액은 기납부세액에 따라 달라집니다.');
+      msgs.push('기납부 소득세 ' + W(inp.withheld) + ' 기준으로 <strong>' + (r.refund >= 0 ? '예상 환급액 ' : '추가 납부 예상액 ') + W(Math.abs(r.refund)) + '</strong>입니다. 회사 정산 방식에 따라 달라질 수 있습니다.');
     }
     if (r.creditLimited > 0) {
       msgs.push('세액공제 요청액 중 ' + W(r.creditLimited) + '은 산출세액을 넘어 반영되지 않았습니다.');
@@ -749,7 +757,7 @@
       { label: '월세 세액공제', total: r.rentSaving, segments: [{ value: r.rentSaving, cls: 'rent', name: '월세' }] },
       { label: '카드 소득공제 절세', total: r.cardSaving, segments: [{ value: r.cardSaving, cls: 'card', name: '카드' }] },
       { label: '연금저축·IRP 세액공제', total: r.pensionSaving + r.standardSaving, segments: [{ value: r.pensionSaving, cls: 'pen', name: '연금' }, { value: r.standardSaving, cls: 'pen', name: '표준' }] },
-      { label: '합계 — 조건부 절세', total: r.totalSaving, cls: 'good', segments: [
+      { label: '합계 — 예상 절세 혜택', total: r.totalSaving, cls: 'good', segments: [
         { value: r.rentSaving, cls: 'rent', name: '월세' },
         { value: r.cardSaving, cls: 'card', name: '카드' },
         { value: r.pensionSaving + r.standardSaving, cls: 'pen', name: '연금·표준' }
@@ -766,14 +774,16 @@
     /* 다음 행동 */
     renderNext(r, inp);
     /* 출처 */
-    UI.renderSources('splSourceList', r.sources, TS.policy.meta);
+    UI.renderSources('splSourceList', r.sources, TS.policy.meta, '2026년 귀속');
     UI.renderNotes('splCalcNotes', r.notes);
 
     /* 공유 */
     window.__splShareText = '[더실속] ' + PAGE_TITLE + '\n'
       + '총급여 ' + W(r.inputs.gross) + ' · 월세 ' + W(r.rentPaid) + ' · 카드 ' + W(r.totalSpend) + ' · 연금 ' + W(r.pensionBase) + '\n'
-      + '조건부 예상 절세 ' + W(r.totalSaving) + ' (월세 ' + W(r.rentSaving) + ' + 카드 ' + W(r.cardSaving) + ' + 연금 ' + W(r.pensionSaving) + ')\n'
-      + (r.refund == null ? '기납부세액 미입력 — 환급액 미확정\n' : '환급/추납 ' + (r.refund >= 0 ? '+' : '−') + W(Math.abs(r.refund)) + '\n')
+      + '예상 절세 혜택 ' + W(r.totalSaving) + ' (월세 ' + W(r.rentSaving) + ' + 카드 ' + W(r.cardSaving) + ' + 연금 ' + W(r.pensionSaving) + ')\n'
+      + (r.refund == null
+        ? '기납부세액 미입력 — 실제 환급·납부액은 기납부세액에 따라 달라집니다\n'
+        : (r.refund >= 0 ? '예상 환급액 ' : '추가 납부 예상액 ') + W(Math.abs(r.refund)) + '\n')
       + location.origin + '/tools/year-end-tax-calculator';
   }
 
@@ -788,9 +798,9 @@
     if (r.status === 'conditional') {
       UI.next({
         slot: 'year-end-refund-unknown',
-        tag: '조건부 추정',
-        title: '기납부세액을 넣으면 실제 환급액을 계산합니다',
-        desc: '지금 숫자는 "절세액"입니다. 원천징수영수증의 기납부 소득세를 상세 설정에 넣으면 환급/추납액이 확정됩니다.',
+        tag: '예상 절세 혜택',
+        title: '기납부세액을 넣으면 예상 환급액을 계산합니다',
+        desc: '지금 숫자는 "예상 절세 혜택"입니다. 원천징수영수증의 기납부 소득세를 상세 설정에 넣으면 예상 환급액·추가 납부 예상액이 계산됩니다.',
         tips: ['원천징수영수증의 <b>기납부세액(소득세)</b>과 지방소득세를 확인하세요.', '회사가 간이세액표 80%·100%·120% 중 무엇으로 떼었는지에 따라 환급액이 달라집니다.'],
         links: links
       });
@@ -809,7 +819,7 @@
     }
     UI.next({
       slot: 'year-end-check',
-      tag: '환급 ' + (r.refund >= 0 ? '+' : '−') + W(Math.abs(r.refund)),
+      tag: (r.refund >= 0 ? '예상 환급액 ' : '추가 납부 예상액 ') + W(Math.abs(r.refund)),
       title: '환급은 미리 낸 세금을 돌려받는 것 — 서류를 12월에 정리하세요',
       desc: '월세 ' + W(r.rentBase) + ' × ' + P(r.rentRate) + ' = ' + W(r.rentCredit) + ', 카드 소득공제 ' + W(r.cardDeduction) + '이 반영됐습니다.',
       tips: ['월세는 주민등록등본·임대차계약서·이체내역 3종이 있어야 인정됩니다.', '카드 소득공제는 총급여 25%까지 신용카드, 초과분은 체크카드·현금영수증이 두 배 유리합니다.'],
@@ -902,7 +912,7 @@
   "applicationCategory": "FinanceApplication",
   "operatingSystem": "Any (웹 브라우저)",
   "inLanguage": "ko-KR",
-  "description": "총급여와 월세, 신용카드·체크카드 사용액, 연금저축·IRP 납입액을 입력하면 2026년 귀속 월세 세액공제, 신용카드 소득공제, 연금저축·IRP 세액공제를 합산한 예상 환급액을 계산합니다.",
+  "description": "총급여와 월세, 신용카드·체크카드 사용액, 연금저축·IRP 납입액을 입력하면 2026년 귀속 월세 세액공제, 신용카드 소득공제, 연금저축·IRP 세액공제를 합산한 예상 절세 혜택을 계산하고, 기납부세액을 넣으면 예상 환급액·추가 납부 예상액을 보여줍니다.",
   "isAccessibleForFree": true,
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
   "publisher": { "@type": "Organization", "name": "더실속 (TheSilsok)", "url": "https://thesilsok.com/" },
@@ -994,6 +1004,7 @@
       var vEl = boxes[i].querySelector(".spl-metric-v");
       var v = txt(vEl);
       if (!k || !v) { continue; }
+      if (/기납부 입력 시|계산 중|미입력/.test(v)) { continue; }   /* 아직 값이 없는 지표는 카드에서 뺀다 */
       var cls = vEl ? String(vEl.className) : "";
       out.push({ k: k, v: v, good: cls.indexOf("good") >= 0, bad: cls.indexOf("bad") >= 0 });
     }
@@ -1048,7 +1059,7 @@
   }
 
   function headColor(head) {
-    if (/유리|절감|환급|더 받|아낍|이득|승리/.test(head)) { return EMERALD_DEEP; }
+    if (/유리|절감|환급|더 받|아낍|이득|승리|혜택|납부/.test(head)) { return EMERALD_DEEP; }
     return NAVY;
   }
 
@@ -1303,7 +1314,7 @@
 
 
 <div id="splSticky" role="region" aria-label="실시간 계산 요약" aria-hidden="true">
-  <div class="spl-sticky-txt"><span class="spl-sticky-k">예상 연말정산 환급액</span><strong class="spl-sticky-v" id="splStickyVal">계산 중…</strong></div>
+  <div class="spl-sticky-txt"><span class="spl-sticky-k" id="splStickyK">예상 연말정산 절세 혜택</span><strong class="spl-sticky-v" id="splStickyVal">계산 중…</strong></div>
   <button type="button" class="spl-sticky-go" id="splStickyGo">상세 결과 보기</button>
 </div>
 <script>

@@ -373,11 +373,11 @@
       <div class="spl-share-row" id="splShareRow" hidden></div>
       <div class="spl-verify" id="splVerify"></div>
     </div>
-    <div class="spl-scope" role="note" aria-label="계산 포함·제외 항목">
-      <div class="spl-scope-head">계산에 포함한 항목 · 제외한 항목<span>결과를 읽기 전에 이 범위를 먼저 확인하세요</span></div>
+    <div class="spl-scope" role="note" aria-label="적용 기준 및 제외 항목">
+      <div class="spl-scope-head">적용 기준 및 제외 항목<span>결과를 읽기 전에 이 범위를 먼저 확인하세요</span></div>
       <div class="spl-scope-grid">
         <div class="spl-scope-col in">
-          <b>포함</b> <ul>
+          <b>적용 기준</b> <ul>
             <li>주택용 저압·고압 기본요금·전력량요금(누진 3단계)</li>
             <li>하계 300/450kWh · 기타·동계 200/400kWh</li>
             <li>1,000kWh 초과 슈퍼유저 요금(하계·동계)</li>
@@ -386,12 +386,12 @@
           </ul>
         </div>
         <div class="spl-scope-col out">
-          <b>제외</b> <ul>
+          <b>제외 항목</b> <ul>
             <li>복지할인·대가족 할인·자동이체 할인</li>
             <li>TV수신료</li>
             <li>아파트 단일계약·공동설비 배분</li>
             <li>검침일이 두 달에 걸칠 때의 일할 계산</li>
-            <li>2027년 1분기 연료비조정단가(미발표)</li>
+            <li>연료비조정단가는 <b>현재 고시된 2026년 4분기(+5.0원/kWh)</b> 기준이고 <b>2027년 1분기 단가는 미발표</b>입니다.</li>
           </ul>
         </div>
       </div>
@@ -419,8 +419,8 @@
     <div class="spl-next" id="splNext" data-next-action="elec-safe" data-affiliate-slot="elec-safe">
       <div class="spl-next-head">💡 이 결과라면 다음을 확인해 보세요</div>
       <span class="spl-next-tag" id="splNextTag">2단계 구간 유지</span>
-      <h4 id="splNextTitle">이번 달은 구간 여유 150kWh — 지금은 추가요금만 확인하면 됩니다</h4>
-      <p id="splNextDesc">추가 후에도 2단계 구간이라 기본요금이 오르지 않고, 추가 1kWh당 실제 비용은 258원 수준입니다.</p>
+      <h4 id="splNextTitle">추가 1kWh당 실제 비용은 260원 — 다음 구간까지 여유를 확인하세요</h4>
+      <p id="splNextDesc">추가 후에도 2단계라 기본요금은 그대로입니다.</p>
       <ul class="spl-next-list" id="splNextList"><li>다음 구간(400kWh)을 넘기면 기본요금이 1,600원에서 7,300원으로 한 번에 오릅니다.</li><li>여유가 150kWh뿐이니, 다른 가전을 함께 켜는 날은 사용 시간을 나눠 구간 밖으로 나가지 않게 하세요.</li></ul>
       <div class="spl-next-links" id="splNextLinks"><a class="spl-next-link" href="#spl-eff">구간 경계에서 벌어지는 일 보기 →</a><a class="spl-next-link" href="#spl-save">가전 운용 체크리스트 →</a></div>
       <!-- 광고·제휴 카드 삽입 위치: 운영이 시작되면 이 블록의 링크 위에 data-affiliate-card 블록을 추가합니다. -->
@@ -760,7 +760,7 @@
         tips: ['부가세·기금까지 포함한 1kWh 한계 비용입니다. 누진 단가만 보면 실제보다 적게 느껴집니다.', '검침일이 계절 경계에 걸치면 일할 계산으로 달라질 수 있습니다.'], links: links });
     }
 
-    UI.renderSources('splSourceList', r.sources, TS.policy.meta);
+    UI.renderSources('splSourceList', r.sources, TS.policy.meta, '2026년(4분기 연료비조정단가 기준)');
     UI.renderNotes('splCalcNotes', r.notes);
     window.__splShareText = '[더실속] 가전제품 누진세 포함 전기세 계산기\n'
       + (inp.customer === 'high' ? '주택용 고압' : '주택용 저압') + ' · ' + ({ other: '기타 계절', summer: '하계', winter: '동계' })[inp.season] + '\n'

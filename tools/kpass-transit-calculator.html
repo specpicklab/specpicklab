@@ -414,7 +414,7 @@
       <div class="spl-rec-top">
         <div>
           <div class="spl-rec-name" id="splWinner">월 15,000원 환급 (연 180,000원)</div>
-          <div class="spl-rec-cap" id="splRecCap">월 7만 5,000원 · 40회 · 수도권 일반 기준</div>
+          <div class="spl-rec-cap" id="splRecCap">월 75,000원 · 40회 · 수도권 일반 기준</div>
         </div>
         <div class="spl-rec-price refund" id="splPickBadge">정률형이 유리</div>
       </div>
@@ -435,11 +435,11 @@
       <div class="spl-share-row" id="splShareRow" hidden></div>
       <div class="spl-verify" id="splVerify"></div>
     </div>
-    <div class="spl-scope" role="note" aria-label="계산 포함·제외 항목">
-      <div class="spl-scope-head">계산에 포함한 항목 · 제외한 항목<span>결과를 읽기 전에 이 범위를 먼저 확인하세요</span></div>
+    <div class="spl-scope" role="note" aria-label="적용 기준 및 제외 항목">
+      <div class="spl-scope-head">적용 기준 및 제외 항목<span>결과를 읽기 전에 이 범위를 먼저 확인하세요</span></div>
       <div class="spl-scope-grid">
         <div class="spl-scope-col in">
-          <b>포함</b> <ul>
+          <b>적용 기준</b> <ul>
             <li>정률형 20·30·50·53.3% (+시차출퇴근 +30%p)</li>
             <li>정액형(모두의카드) 일반형·플러스형 기준금액</li>
             <li>유형(일반·청년·어르신·2자녀·3자녀·저소득)과 권역 4구분</li>
@@ -448,12 +448,13 @@
           </ul>
         </div>
         <div class="spl-scope-col out">
-          <b>제외</b> <ul>
+          <b>제외 항목</b> <ul>
             <li>KTX·SRT·고속·시외버스·공항버스</li>
             <li>카드사·지자체 추가 혜택</li>
             <li>환승·무임 승차 집계 방식</li>
             <li>가입 첫 달 15회 예외 자동 적용</li>
             <li>2027년 사용분 소득공제 폐지 정부안(미의결)</li>
+            <li>기준금액·환급률은 2026년 사업계획 고시 기준이며 지자체별 추가 지원은 다릅니다.</li>
           </ul>
         </div>
       </div>
@@ -480,7 +481,7 @@
     <div class="spl-next" id="splNext" data-next-action="kpass-transit" data-affiliate-slot="kpass-transit">
       <div class="spl-next-head">💡 이 결과라면 다음을 확인해 보세요</div>
       <span class="spl-next-tag" id="splNextTag">정률형 우세</span>
-      <h4 id="splNextTitle">교통비가 7만 7,500원을 넘으면 정액형이 역전합니다</h4>
+      <h4 id="splNextTitle">교통비가 77,500원을 넘으면 정액형이 역전합니다</h4>
       <p id="splNextDesc">두 방식은 자동 비교되지만, 카드사·지자체 추가 혜택은 따로 챙겨야 합니다.</p>
       <ul class="spl-next-list" id="splNextList"><li>월 15회 이상 이용해야 환급됩니다.</li></ul>
       <div class="spl-next-links" id="splNextLinks"><a class="spl-next-link" href="/guides/2027-youth-tax-benefits-guide">2027 청년·교통 혜택 총정리 →</a><a class="spl-next-link" href="/tools/year-end-tax-calculator">연말정산 환급 계산 →</a></div>
@@ -733,7 +734,7 @@
         tips: ['일반형과 플러스형은 고르지 않아도 매달 큰 쪽이 자동 적용됩니다.', '지방·우대지역은 기준금액이 더 낮아 정액형이 유리해집니다.'], links: links });
     }
 
-    UI.renderSources('splSourceList', r.sources, TS.policy.meta);
+    UI.renderSources('splSourceList', r.sources, TS.policy.meta, '2026년 사업계획 기준');
     UI.renderNotes('splCalcNotes', r.notes);
     window.__splShareText = '[더실속] K-패스·모두의카드 환급 계산\n'
       + '월 ' + W(r.totalSpend) + ' · ' + inp.rides + '회 · ' + AREA_LABEL[Number(el.area.value)] + ' ' + TYPE_LABEL[Number(el.type.value)] + '\n'

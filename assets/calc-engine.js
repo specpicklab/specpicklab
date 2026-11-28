@@ -96,6 +96,8 @@
         lastVerifiedAt: e.lastVerifiedAt || P.meta.lastVerifiedAt,
         verificationStatus: e.verificationStatus || 'unverified',
         policyStatus: e.policyStatus || 'effective',
+        effectiveFrom: e.effectiveFrom || null,
+        effectiveTo: e.effectiveTo || null,
         note: e.note || ''
       });
     });

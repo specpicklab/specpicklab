@@ -21,6 +21,21 @@
   function setText(id, text) { var el = $(id); if (el) { el.textContent = text; } }
   function setHtml(id, html) { var el = $(id); if (el) { el.innerHTML = html; } }
   function show(id, on) { var el = $(id); if (el) { el.hidden = !on; } }
+  /** 금액을 읽기 쉬운 단위로 축약한다. 5,400만 원 / 7만 5,000원 / 1억 2,000만 원 */
+  function shortWon(n) {
+    var v = Math.abs(U.num(n));
+    var sign = U.num(n) < 0 ? '-' : '';
+    if (v >= 100000000) {
+      var eok = Math.floor(v / 100000000);
+      var man = Math.round((v % 100000000) / 10000);
+      return sign + eok + '억' + (man > 0 ? '\u00A0' + U.formatNum(man) + '만' : '') + '\u00A0원';
+    }
+    if (v >= 10000) {
+      var man2 = v / 10000;
+      if (Math.abs(man2 - Math.round(man2)) < 1e-9) { return sign + U.formatNum(man2) + '만\u00A0원'; }
+    }
+    return U.formatWon(U.num(n));
+  }
 
   /* ─────────────── 천 단위 콤마 입력 ─────────────── */
   function onlyDigits(s) { return String(s == null ? '' : s).replace(/[^\d]/g, ''); }
@@ -171,7 +186,7 @@
     var cls = s === 'proposed' ? 'warn' : (s === 'expired' ? 'off' : 'ok');
     return '<span class="spl-pill ' + cls + '">' + esc(label) + '</span>';
   }
-  function renderSources(containerId, sources, meta) {
+  function renderSources(containerId, sources, meta, appliedYear) {
     var box = $(containerId);
     if (!box) { return; }
     var last = meta && meta.lastVerifiedAt ? meta.lastVerifiedAt : (sources[0] && sources[0].lastVerifiedAt);
@@ -179,12 +194,16 @@
       var badge = s.verificationStatus === 'verified'
         ? '<span class="spl-pill ok">공식 확인</span>'
         : '<span class="spl-pill warn">추정·미확인</span>';
+      var when = appliedYear || '2026년';
+      var from = s.effectiveFrom ? ' · 시행 ' + String(s.effectiveFrom) : '';
+      var to = s.effectiveTo ? '~' + String(s.effectiveTo) : '';
       return '<li>' + badge + ' ' + esc(s.source)
         + (s.policyStatus ? ' ' + statusPill(s.policyStatus) : '')
+        + '<span class="spl-src-note">적용 ' + esc(when) + from + to + ' · 최종 검증 ' + esc(s.lastVerifiedAt || last) + '</span>'
         + (s.note ? '<span class="spl-src-note">' + esc(s.note) + '</span>' : '')
         + '</li>';
     }).join('');
-    box.innerHTML = '<div class="spl-src-head">최종 검증일 <b>' + esc(last) + '</b> · 값이 <b>추정·미확인</b>인 항목은 공식 원문 확인 전 참고용입니다.</div>'
+    box.innerHTML = '<div class="spl-src-head">적용연도 <b>' + esc(appliedYear || '2026년') + '</b> · 최종 검증일 <b>' + esc(last) + '</b> · 값이 <b>추정·미확인</b>인 항목은 공식 원문 확인 전 참고용입니다.</div>'
       + '<ul class="spl-src-list">' + rows + '</ul>';
   }
   function renderNotes(containerId, notes) {
@@ -223,7 +242,7 @@
 
   root.TSUI = {
     $: $, q: q, qa: qa, esc: esc, setText: setText, setHtml: setHtml, show: show,
-    formatNum: U.formatNum, formatWon: U.formatWon, formatPct: U.formatPct,
+    formatNum: U.formatNum, formatWon: U.formatWon, formatPct: U.formatPct, shortWon: shortWon,
     bindComma: bindComma, fieldValue: fieldValue, setValue: setValue,
     bars: bars, next: next, stats: stats,
     copy: copy, shareUrl: shareUrl, param: param, bindShare: bindShare, showShareRow: showShareRow,

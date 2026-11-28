@@ -400,9 +400,9 @@
       <div class="spl-rec-top">
         <div>
           <div class="spl-rec-name" id="splVerdict">과세 대상 · 관부가세 91,854원</div>
-          <div class="spl-rec-cap" id="splVerdictCap">물품가 $250 + 국제배송 $20 · 면세 한도 $200 초과</div>
+          <div class="spl-rec-cap" id="splVerdictCap">물품가 $250 + 국제배송 $20 · 간이수입신고 기준 $200</div>
         </div>
-        <div class="spl-rec-price due" id="splLimitBadge">한도 $200 초과</div>
+        <div class="spl-rec-price due" id="splLimitBadge">면세 한도 $200 초과</div>
       </div>
       <div class="spl-metrics">
         <div class="spl-metric-box"><div class="spl-metric-k">과세가격(원화)</div><div class="spl-metric-v" id="splTaxable">378,000원</div></div>
@@ -420,11 +420,11 @@
       <div class="spl-share-row" id="splShareRow" hidden></div>
       <div class="spl-verify" id="splVerify"></div>
     </div>
-    <div class="spl-scope" role="note" aria-label="계산 포함·제외 항목">
-      <div class="spl-scope-head">계산에 포함한 항목 · 제외한 항목<span>결과를 읽기 전에 이 범위를 먼저 확인하세요</span></div>
+    <div class="spl-scope" role="note" aria-label="적용 기준 및 제외 항목">
+      <div class="spl-scope-head">적용 기준 및 제외 항목<span>결과를 읽기 전에 이 범위를 먼저 확인하세요</span></div>
       <div class="spl-scope-grid">
         <div class="spl-scope-col in">
-          <b>포함</b> <ul>
+          <b>적용 기준</b> <ul>
             <li>미국발 목록통관 200달러 · 그 외 150달러 기준</li>
             <li>목록통관 배제 품목(건강기능식품 등)은 150달러</li>
             <li>과세가격 = 물품가격 + 국제 배송비·보험료 (수입신고 과세환율)</li>
@@ -433,10 +433,11 @@
           </ul>
         </div>
         <div class="spl-scope-col out">
-          <b>제외</b> <ul>
+          <b>제외 항목</b> <ul>
             <li>개별소비세·주세·교육세·농어촌특별세</li>
             <li>FTA 협정세율·간이세율</li>
             <li>합산과세 판정</li>
+            <li>품목별 관세율은 <b>대표 예시 수치</b>이며 HS 코드·원산지에 따라 실제 세율과 다를 수 있습니다.</li>
             <li>수입신고일 환율 변동</li>
             <li>자가사용 수량 기준(6병 등) 자동 판정</li>
           </ul>
@@ -465,9 +466,9 @@
 
     <div class="spl-next" id="splNext" data-next-action="customs-duty" data-affiliate-slot="customs-duty">
       <div class="spl-next-head">💡 이 결과라면 다음을 확인해 보세요</div>
-      <span class="spl-next-tag" id="splNextTag">한도 $200 초과 · 실효 24.3%</span>
-      <h4 id="splNextTitle">관부가세 91,854원 — 한도 근처라면 주문을 나누는 편이 낫습니다</h4>
-      <p id="splNextDesc">물품가격이 한도를 $50 넘어 넘긴 부분이 아니라 전체 금액에 세금이 붙습니다. 관세 49,140원 + 부가세 42,714원입니다.</p>
+      <span class="spl-next-tag" id="splNextTag">관부가세 91,854원 · 실효 24.3%</span>
+      <h4 id="splNextTitle">한도 근처라면 주문을 나누는 편이 낫습니다</h4>
+      <p id="splNextDesc">한도를 $50 넘어 전체 금액에 세금이 붙습니다. 초과분만 과세되지 않습니다.</p>
       <ul class="spl-next-list" id="splNextList"><li>$199와 $201은 차이가 큽니다. 한도 근처에서는 배송비를 조정하거나 다음 주문으로 넘기세요.</li><li>나눠 사도 같은 날 같은 발송인·수취인이면 합산과세됩니다. 실제로 피하려면 발송일을 분리해야 합니다.</li></ul>
       <div class="spl-next-links" id="splNextLinks"><a class="spl-next-link" href="#spl-limit">면세 기준표·품목별 관세율 →</a><a class="spl-next-link" href="#spl-caution">합산과세 주의사항 →</a></div>
       <!-- 광고·제휴 카드 삽입 위치: 운영이 시작되면 이 블록의 링크 위에 data-affiliate-card 블록을 추가합니다. -->
@@ -759,7 +760,7 @@
         tips: ['$199와 $201은 차이가 큽니다. 배송비를 조정하거나 다음 주문으로 넘기세요.', '나눠 사도 같은 날 같은 발송인·수취인이면 합산과세됩니다.'], links: links });
     }
 
-    UI.renderSources('splSourceList', r.sources, TS.policy.meta);
+    UI.renderSources('splSourceList', r.sources, TS.policy.meta, '2026년 고시환율·세율 기준');
     UI.renderNotes('splCalcNotes', r.notes);
     window.__splShareText = '[더실속] 해외직구 관부가세 계산\n'
       + '물품 $' + N(r.goodsValue) + ' + 배송 $' + N(inp.intlShip) + ' · ' + r.clearance + '\n'

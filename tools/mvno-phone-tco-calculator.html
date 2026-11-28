@@ -419,16 +419,16 @@
     <div class="spl-result">
       <div class="spl-rec-top">
         <div>
-          <div class="spl-rec-name" id="splWinner">자급제 + 알뜰폰이 550,942원 유리</div>
+          <div class="spl-rec-name" id="splWinner">자급제 + 알뜰폰이 486,680원 유리</div>
           <div class="spl-rec-cap">24개월 총지출 비교(TCO) 기준 · 기기값 + 할부이자 + 24개월 요금</div>
         </div>
         <div class="spl-rec-price win" id="splWinnerBadge">자급제+알뜰폰 승</div>
       </div>
       <div class="spl-metrics">
-        <div class="spl-metric-box"><div class="spl-metric-k">자급제+알뜰폰 24개월</div><div class="spl-metric-v" id="splSelfTotal">1,884,802원</div></div>
-        <div class="spl-metric-box"><div class="spl-metric-k">통신사 약정 24개월</div><div class="spl-metric-v" id="splCarrierTotal">2,435,744원</div></div>
-        <div class="spl-metric-box"><div class="spl-metric-k">24개월 절감액</div><div class="spl-metric-v good" id="splSaving">550,942원</div></div>
-        <div class="spl-metric-box"><div class="spl-metric-k">손익분기</div><div class="spl-metric-v" id="splBreakeven">6개월</div></div>
+        <div class="spl-metric-box"><div class="spl-metric-k">자급제+알뜰폰 24개월</div><div class="spl-metric-v" id="splSelfTotal">1,883,320원</div></div>
+        <div class="spl-metric-box"><div class="spl-metric-k">통신사 약정 24개월</div><div class="spl-metric-v" id="splCarrierTotal">2,370,000원</div></div>
+        <div class="spl-metric-box"><div class="spl-metric-k">24개월 절감액</div><div class="spl-metric-v good" id="splSaving">486,680원</div></div>
+        <div class="spl-metric-box"><div class="spl-metric-k">손익분기</div><div class="spl-metric-v" id="splBreakeven">8개월</div></div>
       </div>
       <div class="spl-warn" id="splWarn">계산 중입니다.</div>
       <div class="spl-tools">
@@ -440,11 +440,11 @@
       <div class="spl-share-row" id="splShareRow" hidden></div>
       <div class="spl-verify" id="splVerify"></div>
     </div>
-    <div class="spl-scope" role="note" aria-label="계산 포함·제외 항목">
-      <div class="spl-scope-head">계산에 포함한 항목 · 제외한 항목<span>결과를 읽기 전에 이 범위를 먼저 확인하세요</span></div>
+    <div class="spl-scope" role="note" aria-label="적용 기준 및 제외 항목">
+      <div class="spl-scope-head">적용 기준 및 제외 항목<span>결과를 읽기 전에 이 범위를 먼저 확인하세요</span></div>
       <div class="spl-scope-grid">
         <div class="spl-scope-col in">
-          <b>포함</b> <ul>
+          <b>적용 기준</b> <ul>
             <li>단말기 출고가·자급제 할인·할부이자(연 5.9% 가정)</li>
             <li>알뜰폰 프로모션 요금과 종료 후 요금</li>
             <li>통신사 공시지원금 또는 선택약정 25%</li>
@@ -453,12 +453,13 @@
           </ul>
         </div>
         <div class="spl-scope-col out">
-          <b>제외</b> <ul>
+          <b>제외 항목</b> <ul>
             <li>카드 캐시백·제휴 할인</li>
             <li>보험·부가서비스 요금</li>
             <li>통신사 멤버십·결합 상품의 추가 혜택</li>
             <li>단말기 보상·중고 반납 프로그램</li>
             <li>위약금 산정식(통신사별 상이 — 입력값 사용)</li>
+            <li>할부이자 연 5.9%·요금은 2026년 공개 요금표 기준 예시입니다.</li>
           </ul>
         </div>
       </div>
@@ -483,9 +484,9 @@
 
     <div class="spl-next" id="splNext" data-next-action="mvno-self-win" data-affiliate-slot="mvno-self-win">
       <div class="spl-next-head">💡 이 결과라면 다음을 확인해 보세요</div>
-      <span class="spl-next-tag" id="splNextTag">자급제+알뜰폰 550,942원 유리</span>
-      <h4 id="splNextTitle">24개월 550,942원 절감 — 유심비와 프로모션 종료일을 확인하세요</h4>
-      <p id="splNextDesc">월평균 22,956원씩 아끼는 조건이고, 6개월째부터 누적 지출이 통신사 약정보다 작아집니다.</p>
+      <span class="spl-next-tag" id="splNextTag">24개월 486,680원 유리</span>
+      <h4 id="splNextTitle">누적 지출은 8개월째부터 자급제+알뜰폰이 작아집니다</h4>
+      <p id="splNextDesc">월평균 20,278원씩 아끼는 조건입니다. 프로모션 종료일과 위약금 조건을 확인하세요.</p>
       <ul class="spl-next-list" id="splNextList"><li>알뜰폰 프로모션이 끝나면 월 요금이 <b>13,000원</b> 오릅니다. 6개월째 청구서를 꼭 확인하세요.</li><li>유심 3,000~8,800원, eSIM 개통 수수료가 별도로 붙습니다. 카드 무이자 할부라면 계산기의 할부 이자를 해제해야 실제와 맞습니다.</li></ul>
       <div class="spl-next-links" id="splNextLinks"><a class="spl-next-link" href="#spl-self">자급제폰 구매 체크리스트 →</a><a class="spl-next-link" href="/tools/overseas-tax-calculator">자급제폰을 해외직구한다면 관부가세 계산 →</a></div>
       <!-- 광고·제휴 카드 삽입 위치: 운영이 시작되면 이 블록의 링크 위에 data-affiliate-card 블록을 추가합니다. -->
@@ -515,9 +516,9 @@
       <table class="g-table">
         <thead><tr><th>조건(모두 24개월·할부 연 5.9%)</th><th>자급제+알뜰폰</th><th>통신사 약정</th><th>차액</th><th>손익분기</th></tr></thead>
         <tbody>
-          <tr><td>출고가 135만 · 자급제 5% 할인<br>알뜰폰 6개월 1.2만 → 이후 2.5만<br>통신사 5.5만 · 공시지원금 30만</td><td>1,884,802원</td><td>2,435,744원</td><td>550,942원</td><td>6개월</td></tr>
-          <tr><td>같은 기기·요금, 통신사 선택약정 25%</td><td>1,884,802원</td><td>2,424,528원</td><td>539,726원</td><td>1개월</td></tr>
-          <tr><td>출고가 70만 · 자급제 5% 할인<br>알뜰폰 6개월 1.2만 → 이후 2.5만<br>통신사 4.5만 · 공시지원금 20만</td><td>1,228,638원</td><td>1,611,307원</td><td>382,669원</td><td>5개월</td></tr>
+          <tr><td>출고가 135만 · 자급제 5% 할인<br>알뜰폰 6개월 1.2만 → 이후 2.5만<br>통신사 5.5만 · 공시지원금 30만</td><td>1,883,320원</td><td>2,370,000원</td><td>486,680원</td><td>8개월</td></tr>
+          <tr><td>같은 기기·요금, 통신사 선택약정 25%</td><td>1,883,320원</td><td>2,340,000원</td><td>456,680원</td><td>1개월</td></tr>
+          <tr><td>출고가 70만 · 자급제 5% 할인<br>알뜰폰 6개월 1.2만 → 이후 2.5만<br>통신사 4.5만 · 공시지원금 20만</td><td>1,227,870원</td><td>1,580,000원</td><td>352,130원</td><td>7개월</td></tr>
         </tbody>
       </table>
     </div>
@@ -832,7 +833,7 @@
         links: links });
     }
 
-    UI.renderSources('splSourceList', r.sources, TS.policy.meta);
+    UI.renderSources('splSourceList', r.sources, TS.policy.meta, '2026년 요금표 기준');
     UI.renderNotes('splCalcNotes', r.notes);
     window.__splShareText = '[더실속] 알뜰폰·단말기 총지출 비교\n'
       + '단말기 ' + W(inp.devicePrice) + ' · 자급제 할인 ' + inp.discountRate + '% · ' + inp.months + '개월\n'
