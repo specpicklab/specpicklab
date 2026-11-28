@@ -58,7 +58,7 @@
 
   /* ── 모바일 UX (2026-11-28): 1줄 스와이프 네비 · 44px 터치 · 스티키 요약 바 ── */
   @media (max-width: 768px) {
-    .nav { flex-direction: column; align-items: stretch; gap: 4px; padding: 10px 14px 6px; }
+    .nav { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 4px; padding: 10px 14px 6px; }
     .nav .brand { min-height: 44px; font-size: 20px; }
     .nav-links { display: flex; flex-wrap: nowrap; gap: 8px; overflow-x: auto; overflow-y: hidden;
       margin: 0 -14px; padding: 2px 14px 8px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
