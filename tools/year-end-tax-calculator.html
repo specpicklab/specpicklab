@@ -14,9 +14,16 @@
 <meta property="og:title" content="직장인 연말정산 환급 계산기 — 월세·카드·연금저축 3중 공제 시뮬레이터">
 <meta property="og:description" content="총급여·월세·카드 사용액·연금저축 납입액을 넣으면 2026년 귀속 3가지 공제를 합산한 예상 환급액을 계산합니다.">
 <meta property="og:url" content="https://thesilsok.com/tools/year-end-tax-calculator">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://thesilsok.com/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="더실속 TheSilsok — 결제 전 10초, 손익 따져보는 생활 계산기">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="직장인 연말정산 환급 계산기 — 월세·카드·연금저축 3중 공제 시뮬레이터">
 <meta name="twitter:description" content="총급여·월세·카드 사용액·연금저축 납입액을 넣으면 2026년 귀속 3가지 공제를 합산한 예상 환급액을 계산합니다.">
+<meta name="twitter:image" content="https://thesilsok.com/og-image.png">
+<meta name="twitter:image:alt" content="더실속 TheSilsok — 결제 전 10초, 손익 따져보는 생활 계산기">
 <style>
   body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; background: #f8fafc; color: #0f172a; line-height: 1.7; }
   header { background: #0F172A; border-bottom: 1px solid #1E293B; }
@@ -188,6 +195,67 @@
   .spl-tax-box span { font-size: 14px; font-weight: 800; color: #0f172a; }
 </style>
   <link rel="alternate" type="application/rss+xml" title="더실속 (TheSilsok) RSS" href="https://thesilsok.com/rss.xml">
+<style id="spl-ux-style">
+
+  /* ── 모바일 UX (2026-11-28): 1줄 스와이프 네비 · 44px 터치 · 스티키 요약 바 ── */
+  @media (max-width: 768px) {
+    .nav { flex-direction: column; align-items: stretch; gap: 4px; padding: 10px 14px 6px; }
+    .nav .brand { min-height: 44px; font-size: 20px; }
+    .nav-links { display: flex; flex-wrap: nowrap; gap: 8px; overflow-x: auto; overflow-y: hidden;
+      margin: 0 -14px; padding: 2px 14px 8px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x proximity; scroll-padding-left: 14px; }
+    .nav-links::-webkit-scrollbar { display: none; height: 0; }
+    .nav-links a { flex: 0 0 auto; margin: 0; min-height: 44px; display: inline-flex; align-items: center;
+      padding: 0 14px; border-radius: 999px; border: 1px solid #1E293B; background: #0B1220;
+      color: #E2E8F0; font-size: 13px; line-height: 1.2; white-space: nowrap; scroll-snap-align: start;
+      -webkit-tap-highlight-color: transparent; }
+    .nav-links a:active { background: #10B981; border-color: #10B981; color: #0F172A; }
+    .nav-links a[aria-current="page"] { background: #10B981; border-color: #10B981; color: #0F172A; font-weight: 800; }
+    footer .nav { flex-direction: column; align-items: flex-start; gap: 2px; }
+    footer .nav > div { display: flex; flex-wrap: wrap; gap: 0 4px; }
+    footer .nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px 0 0; }
+    /* 44px 최소 터치 타겟 */
+    .spl-chip, .spl-tool, .spl-next-link, .spl-radio, .btn, button, select,
+    input[type="number"], input[type="text"], .toc a, .foot-links a, .cta a { min-height: 44px; }
+    .spl-chip, .spl-tool, .spl-next-link, .spl-radio, .btn { display: inline-flex; align-items: center; padding-top: 10px; padding-bottom: 10px; }
+    .spl-chip { padding-left: 14px; padding-right: 14px; font-size: 13px; }
+    .spl-tool { font-size: 13px; padding-left: 14px; padding-right: 14px; }
+    .spl-next-link { font-size: 13px; }
+    .toc a { display: inline-flex; align-items: center; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 0 12px; }
+    .foot-links a { display: inline-flex; align-items: center; margin-left: 0; }
+    select, input[type="number"], input[type="text"] { font-size: 16px; }  /* iOS 자동 확대 방지 */
+    input[type="range"] { height: 44px; }
+    input[type="range"]::-webkit-slider-thumb { width: 26px; height: 26px; }
+    body.spl-sticky-on { padding-bottom: 78px; }
+  }
+  /* ── 계산기 퀵 금액 칩 ── */
+  .spl-quickrow { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .spl-quickrow .spl-chip { min-height: 44px; display: inline-flex; align-items: center; padding: 0 13px;
+    font-variant-numeric: tabular-nums; }
+  .spl-quickrow .spl-chip.reset { border-color: #E2E8F0; background: #F8FAFC; color: #475569; }
+  .spl-quickrow .spl-chip:active { background: #D1FAE5; border-color: #10B981; }
+  /* ── 하단 고정 실시간 요약 바 ── */
+  #splSticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: none; }
+  @media (max-width: 768px) {
+    #splSticky { display: flex; align-items: center; gap: 10px;
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+      background: rgba(15, 23, 42, 0.97); color: #FFFFFF; border-top: 1px solid #1E293B;
+      box-shadow: 0 -10px 26px rgba(15, 23, 42, 0.28);
+      transform: translateY(115%); opacity: 0; pointer-events: none;
+      transition: transform .22s ease, opacity .22s ease; }
+    #splSticky.show { transform: translateY(0); opacity: 1; pointer-events: auto; }
+  }
+  #splSticky .spl-sticky-txt { min-width: 0; flex: 1 1 auto; line-height: 1.22; }
+  #splSticky .spl-sticky-k { display: block; font-size: 11px; font-weight: 800; color: #6EE7B7; letter-spacing: .01em; }
+  #splSticky .spl-sticky-v { display: block; font-size: 17px; font-weight: 800; color: #FFFFFF;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #splSticky .spl-sticky-go { flex: 0 0 auto; min-height: 44px; display: inline-flex; align-items: center;
+    padding: 0 15px; border: 0; border-radius: 10px; background: #10B981; color: #0F172A;
+    font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+  #splSticky .spl-sticky-go:active { background: #34D399; }
+</style>
+<!-- spl-ux:2026-11-28 -->
 </head>
 <body>
 <header>
@@ -298,6 +366,7 @@
         <button type="button" class="spl-tool" id="splCopyResult">📋 결과 복사</button>
         <button type="button" class="spl-tool" id="splCopyLink">🔗 공유 링크 복사</button>
         <button type="button" class="spl-tool" id="splSaveImage">📸 결과 이미지 저장</button>
+        <button type="button" class="spl-tool" id="splShareNative">📤 결과 공유하기</button>
       </div>
       <div class="spl-share-row" id="splShareRow" hidden></div>
     </div>
@@ -1319,5 +1388,170 @@
 })();
 </script>
 
+
+<div id="splSticky" role="region" aria-label="실시간 계산 요약" aria-hidden="true">
+  <div class="spl-sticky-txt"><span class="spl-sticky-k">예상 연말정산 환급액</span><strong class="spl-sticky-v" id="splStickyVal">계산 중…</strong></div>
+  <button type="button" class="spl-sticky-go" id="splStickyGo">상세 결과 보기</button>
+</div>
+<script>
+
+  /* ── 금액 입력 퀵 칩: +1만/+5만/+10만/초기화 (터치용) ── */
+  (function () {
+    var K = 10000;
+    function fmt(n) {
+      if (n >= 10000 && n % 10000 === 0) { return '+' + (n / 10000).toLocaleString('ko-KR') + '만'; }
+      return '+' + n.toLocaleString('ko-KR');
+    }
+    function incsFor(step, max) {
+      var base;
+      if (step >= 1000000) { base = 1000000; }
+      else if (step >= 100000) { base = 100000; }
+      else if (step >= 1000) { base = 10000; }
+      else if (step >= 1) { base = 1; }
+      else { return null; }
+      var set = [base, base * 5, base * 10].map(function (v) { return Math.max(v, step); });
+      return set;
+    }
+    function build(inp) {
+      var step = parseFloat(inp.getAttribute('step')) || 1;
+      if (step < 1) { return; }               /* 소수(비율·환율·달러) 입력은 제외 */
+      var field = inp.closest('.spl-field') || inp.parentNode;
+      if (!field) { return; }
+      if (field.querySelector('input[type="range"]')) { return; }         /* 슬라이더가 있는 항목은 슬라이더로 조작 */
+      var next = inp.nextElementSibling;
+      if (next && next.classList && next.classList.contains('spl-presets')) { return; }  /* 이미 절대값 프리셋이 있음 */
+      if (field.querySelector('.spl-quickrow')) { return; }
+      var max = parseFloat(inp.getAttribute('max')) || 0;
+      var incs = incsFor(step, max);
+      if (!incs) { return; }
+      var row = document.createElement('div');
+      row.className = 'spl-quickrow';
+      row.setAttribute('role', 'group');
+      row.setAttribute('aria-label', '금액 빠른 조정');
+      incs.forEach(function (inc) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'spl-chip';
+        b.textContent = fmt(inc);
+        b.addEventListener('click', function () {
+          var v = parseFloat(inp.value) || 0;
+          var nv = Math.round((v + inc) / step) * step;
+          if (max) { nv = Math.min(nv, max); }
+          var min = parseFloat(inp.getAttribute('min'));
+          if (!isNaN(min)) { nv = Math.max(nv, min); }
+          inp.value = Math.round(nv);
+          inp.dispatchEvent(new Event('input', { bubbles: true }));
+          inp.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+        row.appendChild(b);
+      });
+      var reset = document.createElement('button');
+      reset.type = 'button';
+      reset.className = 'spl-chip reset';
+      reset.textContent = '초기화';
+      reset.addEventListener('click', function () {
+        inp.value = inp.getAttribute('value') || inp.defaultValue || inp.value;
+        inp.dispatchEvent(new Event('input', { bubbles: true }));
+        inp.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+      row.appendChild(reset);
+      var hint = field.querySelector('.spl-hint');
+      if (hint && hint.parentNode === field) { field.insertBefore(row, hint); }
+      else { inp.insertAdjacentElement('afterend', row); }
+    }
+    document.querySelectorAll('.spl-field input[type="number"]').forEach(build);
+  })();
+
+</script>
+
+<script>
+/* ── 하단 고정 실시간 요약 바 + 결과 공유 (2026-11-28) ── */
+(function () {
+  var bar = document.getElementById('splSticky');
+  var val = document.getElementById('splStickyVal');
+  var go = document.getElementById('splStickyGo');
+  var result = document.querySelector('.spl-result');
+  var wrap = document.querySelector('.spl-calc-wrap') || result;
+  var head = document.querySelector('.spl-rec-name');
+  var mq = window.matchMedia('(max-width: 768px)');
+  var resultSeen = false, wrapSeen = true;
+
+  function readHead() {
+    if (!head) { return; }
+    var t = (head.textContent || '').replace(/\s+/g, ' ').trim();
+    if (t) { val.textContent = t; }
+  }
+  function paint() {
+    if (!bar) { return; }
+    var on = mq.matches && wrapSeen && !resultSeen;
+    bar.classList.toggle('show', on);
+    bar.setAttribute('aria-hidden', on ? 'false' : 'true');
+    document.body.classList.toggle('spl-sticky-on', on);
+  }
+  readHead();
+  if (head && window.MutationObserver) {
+    new MutationObserver(readHead).observe(head, { childList: true, subtree: true, characterData: true });
+  }
+  if (window.IntersectionObserver) {
+    new IntersectionObserver(function (es) {
+      resultSeen = es[0].isIntersecting; paint();
+    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' }).observe(result);
+    if (wrap && wrap !== result) {
+      new IntersectionObserver(function (es) {
+        wrapSeen = es[0].isIntersecting; paint();
+      }, { threshold: 0.01 }).observe(wrap);
+    }
+  } else {
+    resultSeen = true; paint();
+  }
+  if (go) {
+    go.addEventListener('click', function () {
+      var y = 0;
+      if (result) { y = result.getBoundingClientRect().top + window.pageYOffset - 14; }
+      try { window.scrollTo({ top: y, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, y); }
+    });
+  }
+  if (mq.addEventListener) { mq.addEventListener('change', paint); }
+  else if (mq.addListener) { mq.addListener(paint); }
+  paint();
+
+  /* 결과 공유: 모바일 navigator.share 우선, 미지원 시 클립보드 복사 */
+  var shareBtn = document.getElementById('splShareNative');
+  function note(msg) {
+    var row = document.getElementById('splShareRow');
+    if (!row) { return; }
+    row.hidden = false;
+    row.textContent = msg;
+  }
+  if (shareBtn) {
+    shareBtn.addEventListener('click', function () {
+      var headline = head ? (head.textContent || '').replace(/\s+/g, ' ').trim() : '';
+      var title = document.title;
+      var text = (headline ? headline + ' · ' : '') + title;
+      var url = location.href;
+      if (navigator.share) {
+        navigator.share({ title: title, text: text, url: url }).then(function () {
+          note('📤 공유 창을 열었습니다.');
+        }).catch(function (err) {
+          if (err && err.name === 'AbortError') { return; }
+          note('공유를 열지 못했습니다. 링크를 복사해 주세요: ' + url);
+        });
+        return;
+      }
+      var payload = text + ' ' + url;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(payload).then(function () {
+          note('📎 이 브라우저는 공유 창을 지원하지 않아 결과와 링크를 클립보드에 복사했습니다.');
+        }, function () { window.prompt('복사해서 공유하세요', payload); });
+      } else {
+        window.prompt('복사해서 공유하세요', payload);
+      }
+    });
+  }
+
+  /* 퀵 칩 · 공유 버튼과 무관하게, 첫 입력부터 요약 바가 최신 값 유지 */
+  document.addEventListener('input', function () { readHead(); }, true);
+})();
+</script>
 </body>
 </html>

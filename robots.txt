@@ -1,4 +1,12 @@
 User-agent: *
 Allow: /
 
+# 네이버 검색로봇 (Yeti)
+User-agent: Yeti
+Allow: /
+
+# 네이버 모바일 검색로봇
+User-agent: Yeti-Mobile
+Allow: /
+
 Sitemap: https://thesilsok.com/sitemap.xml

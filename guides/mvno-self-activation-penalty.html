@@ -14,9 +14,16 @@
 <meta property="og:title" content="알뜰폰 셀프 개통 완벽 가이드 — 유심·eSIM 절차와 위약금 조회법">
 <meta property="og:description" content="알뜰폰 셀프 개통 준비물과 유심·eSIM 신청 7단계, 위약금·할부금 조회 4가지 경로, 개통 실패 대응과 72시간 점검 체크리스트를 실제 사례 숫자와 함께 정리했습니다.">
 <meta property="og:url" content="https://thesilsok.com/guides/mvno-self-activation-penalty">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://thesilsok.com/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="더실속 TheSilsok — 결제 전 10초, 손익 따져보는 생활 계산기">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="알뜰폰 셀프 개통 완벽 가이드 — 유심·eSIM 절차와 위약금 조회법">
 <meta name="twitter:description" content="알뜰폰 셀프 개통 준비물과 유심·eSIM 신청 7단계, 위약금·할부금 조회 4가지 경로, 개통 실패 대응과 72시간 점검 체크리스트를 실제 사례 숫자와 함께 정리했습니다.">
+<meta name="twitter:image" content="https://thesilsok.com/og-image.png">
+<meta name="twitter:image:alt" content="더실속 TheSilsok — 결제 전 10초, 손익 따져보는 생활 계산기">
 <style>
   :root { --navy: #0F172A; --navy-2: #1E293B; --emerald: #10B981; --emerald-deep: #059669; --emerald-dark: #065F46; --mint-50: #ECFDF5; --mint-100: #D1FAE5; --mint-200: #A7F3D0; --bg: #F8FAFC; --card: #FFFFFF; --text: #0F172A; --muted: #475569; --border: #E2E8F0; }
   * { box-sizing: border-box; }
@@ -95,6 +102,67 @@
   }
 </style>
   <link rel="alternate" type="application/rss+xml" title="더실속 (TheSilsok) RSS" href="https://thesilsok.com/rss.xml">
+<style id="spl-ux-style">
+
+  /* ── 모바일 UX (2026-11-28): 1줄 스와이프 네비 · 44px 터치 · 스티키 요약 바 ── */
+  @media (max-width: 768px) {
+    .nav { flex-direction: column; align-items: stretch; gap: 4px; padding: 10px 14px 6px; }
+    .nav .brand { min-height: 44px; font-size: 20px; }
+    .nav-links { display: flex; flex-wrap: nowrap; gap: 8px; overflow-x: auto; overflow-y: hidden;
+      margin: 0 -14px; padding: 2px 14px 8px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x proximity; scroll-padding-left: 14px; }
+    .nav-links::-webkit-scrollbar { display: none; height: 0; }
+    .nav-links a { flex: 0 0 auto; margin: 0; min-height: 44px; display: inline-flex; align-items: center;
+      padding: 0 14px; border-radius: 999px; border: 1px solid #1E293B; background: #0B1220;
+      color: #E2E8F0; font-size: 13px; line-height: 1.2; white-space: nowrap; scroll-snap-align: start;
+      -webkit-tap-highlight-color: transparent; }
+    .nav-links a:active { background: #10B981; border-color: #10B981; color: #0F172A; }
+    .nav-links a[aria-current="page"] { background: #10B981; border-color: #10B981; color: #0F172A; font-weight: 800; }
+    footer .nav { flex-direction: column; align-items: flex-start; gap: 2px; }
+    footer .nav > div { display: flex; flex-wrap: wrap; gap: 0 4px; }
+    footer .nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px 0 0; }
+    /* 44px 최소 터치 타겟 */
+    .spl-chip, .spl-tool, .spl-next-link, .spl-radio, .btn, button, select,
+    input[type="number"], input[type="text"], .toc a, .foot-links a, .cta a { min-height: 44px; }
+    .spl-chip, .spl-tool, .spl-next-link, .spl-radio, .btn { display: inline-flex; align-items: center; padding-top: 10px; padding-bottom: 10px; }
+    .spl-chip { padding-left: 14px; padding-right: 14px; font-size: 13px; }
+    .spl-tool { font-size: 13px; padding-left: 14px; padding-right: 14px; }
+    .spl-next-link { font-size: 13px; }
+    .toc a { display: inline-flex; align-items: center; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 0 12px; }
+    .foot-links a { display: inline-flex; align-items: center; margin-left: 0; }
+    select, input[type="number"], input[type="text"] { font-size: 16px; }  /* iOS 자동 확대 방지 */
+    input[type="range"] { height: 44px; }
+    input[type="range"]::-webkit-slider-thumb { width: 26px; height: 26px; }
+    body.spl-sticky-on { padding-bottom: 78px; }
+  }
+  /* ── 계산기 퀵 금액 칩 ── */
+  .spl-quickrow { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .spl-quickrow .spl-chip { min-height: 44px; display: inline-flex; align-items: center; padding: 0 13px;
+    font-variant-numeric: tabular-nums; }
+  .spl-quickrow .spl-chip.reset { border-color: #E2E8F0; background: #F8FAFC; color: #475569; }
+  .spl-quickrow .spl-chip:active { background: #D1FAE5; border-color: #10B981; }
+  /* ── 하단 고정 실시간 요약 바 ── */
+  #splSticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: none; }
+  @media (max-width: 768px) {
+    #splSticky { display: flex; align-items: center; gap: 10px;
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+      background: rgba(15, 23, 42, 0.97); color: #FFFFFF; border-top: 1px solid #1E293B;
+      box-shadow: 0 -10px 26px rgba(15, 23, 42, 0.28);
+      transform: translateY(115%); opacity: 0; pointer-events: none;
+      transition: transform .22s ease, opacity .22s ease; }
+    #splSticky.show { transform: translateY(0); opacity: 1; pointer-events: auto; }
+  }
+  #splSticky .spl-sticky-txt { min-width: 0; flex: 1 1 auto; line-height: 1.22; }
+  #splSticky .spl-sticky-k { display: block; font-size: 11px; font-weight: 800; color: #6EE7B7; letter-spacing: .01em; }
+  #splSticky .spl-sticky-v { display: block; font-size: 17px; font-weight: 800; color: #FFFFFF;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #splSticky .spl-sticky-go { flex: 0 0 auto; min-height: 44px; display: inline-flex; align-items: center;
+    padding: 0 15px; border: 0; border-radius: 10px; background: #10B981; color: #0F172A;
+    font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+  #splSticky .spl-sticky-go:active { background: #34D399; }
+</style>
+<!-- spl-ux:2026-11-28 -->
 </head>
 <body>
 <header>
