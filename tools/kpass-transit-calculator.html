@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K-패스 vs 모두의카드 교통비 환급 계산기 — 2027 대중교통 소득공제 폐지까지 | 더실속 (TheSilsok)</title>
+<meta name="description" content="월 대중교통 이용금액과 횟수, 유형(일반·청년·다자녀·저소득), 거주 권역을 넣으면 K-패스 정률 환급(20~53.3%)과 모두의카드 정액 환급(기준금액 초과분)을 동시에 계산해 실제로 돌려받는 금액을 보여줍니다. 2027년 대중교통 40% 소득공제 폐지 정부안의 연말정산 체감 차이까지 비교합니다.">
+<link rel="canonical" href="https://thesilsok.com/tools/kpass-transit-calculator">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F172A'/%3E%3Cpath d='M8 17l5 5 11-12' fill='none' stroke='%2310B981' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0F172A">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="더실속 (TheSilsok)">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="K-패스 vs 모두의카드 교통비 환급 계산기 — 2027 소득공제 폐지까지">
+<meta property="og:description" content="정률형과 정액형 환급을 동시에 계산하고, 2027년 대중교통 40% 소득공제 폐지 정부안의 체감 차이까지 보여줍니다.">
+<meta property="og:url" content="https://thesilsok.com/tools/kpass-transit-calculator">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="K-패스 vs 모두의카드 교통비 환급 계산기 — 2027 소득공제 폐지까지">
+<meta name="twitter:description" content="월 교통비·횟수·유형을 넣으면 정률형·정액형 환급액과 유리한 쪽을 바로 계산합니다.">
+<style>
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; background: #f8fafc; color: #0f172a; line-height: 1.7; }
+  header { background: #0F172A; border-bottom: 1px solid #1E293B; }
+  footer { background: #FFFFFF; border-top: 1px solid #E2E8F0; padding: 24px 20px; font-size: 13px; color: #475569; }
+  .nav { max-width: 960px; margin: 0 auto; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .nav .brand { display: inline-flex; align-items: center; gap: 8px; margin-left: 0; font-size: 21px; font-weight: 800; color: #FFFFFF; text-decoration: none; letter-spacing: -0.02em; }
+  .brand-mark { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 25px; height: 25px; border-radius: 8px; background: #10B981; color: #0F172A; font-size: 13px; font-weight: 900; line-height: 1; }
+  .brand-mark::after { content: "₩"; position: absolute; right: -5px; bottom: -6px; width: 15px; height: 15px; border-radius: 50%; background: #0F172A; color: #10B981; border: 1px solid #10B981; font-size: 8.5px; line-height: 13px; text-align: center; font-weight: 800; }
+  .brand-en { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: #10B981; margin-left: 4px; vertical-align: 3px; }
+  .nav a { color: #1E293B; text-decoration: none; margin-left: 16px; font-size: 14px; font-weight: 600; }
+  header .nav a { color: #CBD5E1; }
+  header .nav a:hover { color: #10B981; }
+  .nav-links { display: flex; flex-wrap: wrap; gap: 2px 0; }
+  .page { max-width: 820px; margin: 0 auto; padding: 28px 20px 60px; }
+  .spl-calc-wrap {
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    margin-bottom: 28px;
+  }
+  .spl-calc-wrap * { box-sizing: border-box; }
+  .spl-badge { display: inline-block; padding: 4px 10px; font-size: 12px; font-weight: 700; color: #059669; background: #ECFDF5; border-radius: 999px; margin-bottom: 10px; }
+  .spl-title { margin: 0 0 6px; font-size: 24px; font-weight: 800; line-height: 1.35; }
+  .spl-sub { margin: 0 0 20px; font-size: 14px; color: #4b5563; }
+  .spl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
+  @media (max-width: 600px) { .spl-grid { grid-template-columns: 1fr; } }
+  .spl-wide { grid-column: 1 / -1; }
+  .spl-field { background: #f9fafb; padding: 14px; border-radius: 12px; border: 1px solid #f1f5f9; }
+  .spl-label { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13px; font-weight: 700; margin-bottom: 8px; color: #374151; }
+  .spl-val { color: #059669; font-weight: 800; white-space: nowrap; }
+  .spl-field input[type="range"] { width: 100%; accent-color: #059669; cursor: pointer; margin: 0; }
+  .spl-num { width: 100%; margin-top: 8px; padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; font-family: inherit; background: #fff; color: #0f172a; }
+  .spl-select { width: 100%; padding: 9px 11px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; background: #fff; font-family: inherit; }
+  .spl-hint { margin: 8px 0 0; font-size: 12px; color: #6b7280; line-height: 1.5; }
+  .spl-presets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .spl-chip { border: 1px solid #A7F3D0; background: #fff; color: #065F46; font-size: 12.5px; font-weight: 700; padding: 6px 11px; border-radius: 999px; cursor: pointer; font-family: inherit; line-height: 1.4; }
+  .spl-chip:hover { background: #ECFDF5; }
+  .spl-chip.active { background: #059669; color: #fff; border-color: #059669; }
+  .spl-quick { border: 1px solid #A7F3D0; background: linear-gradient(135deg, #ECFDF5 0%, #F0FDF4 100%); border-radius: 14px; padding: 12px 14px 13px; margin: 0 0 18px; }
+  .spl-quick-label { display: block; font-size: 12px; font-weight: 800; color: #065F46; margin-bottom: 9px; }
+  .spl-quick-label .spl-quick-note { font-weight: 600; color: #10B981; }
+  .spl-quick .spl-presets { margin-top: 0; }
+  .spl-quick .spl-chip { background: #fff; }
+  .spl-quick .spl-chip.active { background: #059669; }
+  .spl-chip-sub { font-weight: 600; opacity: .72; font-size: 11.5px; }
+  .spl-radios { display: flex; gap: 8px; flex-wrap: wrap; }
+  .spl-radio { flex: 1 1 140px; display: flex; align-items: center; gap: 8px; padding: 11px 12px; border: 1px solid #d1d5db; border-radius: 10px; background: #fff; font-size: 13.5px; font-weight: 600; cursor: pointer; line-height: 1.4; }
+  .spl-radio input { accent-color: #059669; margin: 0; }
+  .spl-result { background: linear-gradient(135deg, #ECFDF5 0%, #F0FDF4 100%); border: 1px solid #A7F3D0; border-radius: 14px; padding: 18px; }
+  .spl-rec-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .spl-rec-name { font-size: 24px; font-weight: 800; color: #0F172A; line-height: 1.3; }
+  .spl-rec-cap { font-size: 12.5px; color: #065F46; font-weight: 600; margin-top: 4px; }
+  .spl-rec-price { font-size: 14px; font-weight: 800; color: #065F46; background: #fff; padding: 6px 12px; border-radius: 999px; border: 1px solid #A7F3D0; white-space: nowrap; }
+  .spl-rec-price.refund { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+  .spl-rec-price.due { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
+  .spl-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; }
+  @media (max-width: 700px) { .spl-metrics { grid-template-columns: repeat(2, 1fr); } }
+  .spl-metric-box { background: #ffffff; padding: 11px 8px; border-radius: 10px; text-align: center; }
+  .spl-metric-k { font-size: 11.5px; color: #6b7280; margin-bottom: 4px; line-height: 1.35; }
+  .spl-metric-v { font-size: 16px; font-weight: 800; color: #111827; }
+  .spl-metric-v.good { color: #059669; }
+  .spl-metric-v.bad { color: #b91c1c; }
+  .spl-warn { margin-top: 12px; padding: 12px 14px; border-radius: 10px; font-size: 13.5px; line-height: 1.6; border: 1px solid #e2e8f0; background: #fff; color: #374151; }
+  .spl-warn.caution { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+  .spl-warn.safe { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+  .spl-warn.danger { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+  .spl-sub-title { font-size: 14px; font-weight: 800; margin: 22px 0 2px; color: #111827; }
+  .spl-table { width: 100%; border-collapse: collapse; margin-top: 18px; font-size: 13.5px; }
+  .spl-table th, .spl-table td { padding: 9px 8px; border-bottom: 1px solid #e5e7eb; text-align: left; }
+  .spl-table th { color: #4b5563; font-weight: 700; background: #f9fafb; }
+  .spl-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .spl-table tr.total-row td { font-weight: 800; background: #F0FDF4; border-bottom: none; }
+  .spl-table td.best { color: #065f46; font-weight: 800; }
+  .spl-foot { font-size: 12px; color: #6b7280; margin: 12px 0 0; line-height: 1.6; }
+  .guide { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 26px; }
+  .guide h2 { font-size: 20px; margin-top: 28px; line-height: 1.4; }
+  .guide h2:first-child { margin-top: 0; }
+  .guide h3 { font-size: 16px; margin: 20px 0 8px; }
+  .guide p, .guide li { font-size: 14.5px; }
+  .guide ul, .guide ol { padding-left: 22px; }
+  .guide li { margin-bottom: 6px; }
+  .guide .cmp { overflow-x: auto; margin: 14px 0; }
+  .guide .g-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .guide .g-table th, .guide .g-table td { border: 1px solid #e5e7eb; padding: 8px 10px; text-align: center; line-height: 1.5; }
+  .guide .g-table th { background: #f9fafb; color: #4b5563; font-weight: 700; }
+  .guide .g-table td:first-child, .guide .g-table th:first-child { text-align: left; }
+  .guide .note { font-size: 12.5px; color: #6b7280; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 14px; margin-top: 22px; }
+  .guide .formula { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; background: #0f172a; color: #e2e8f0; padding: 12px 14px; border-radius: 10px; overflow-x: auto; margin: 12px 0; white-space: pre; }
+  .spl-inline-link { color: #059669; font-weight: 700; text-decoration: none; }
+
+  /* ── v2: 결과 공유 · 비교 막대 · 다음 행동 가이드 ── */
+  .spl-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .spl-tool { display: inline-flex; align-items: center; gap: 5px; border: 1px solid #A7F3D0; background: #fff; color: #065F46; font-size: 12.5px; font-weight: 700; padding: 8px 13px; border-radius: 999px; cursor: pointer; font-family: inherit; line-height: 1.2; transition: background .15s, color .15s, border-color .15s; }
+  .spl-tool:hover { background: #ECFDF5; }
+  .spl-tool.done { background: #D1FAE5; border-color: #10B981; color: #065F46; }
+  .spl-tool:focus-visible { outline: 2px solid #10B981; outline-offset: 2px; }
+  .spl-share-row { margin-top: 9px; font-size: 11.5px; color: #4b5563; line-height: 1.55; word-break: break-all; }
+  .spl-share-row a { color: #059669; font-weight: 700; text-decoration: none; }
+  .spl-chart { margin-top: 16px; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 15px 4px; }
+  .spl-chart-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px; font-size: 12.5px; font-weight: 800; color: #374151; margin-bottom: 11px; }
+  .spl-chart-head em { font-style: normal; font-weight: 600; font-size: 11.5px; color: #6b7280; }
+  .spl-bar { margin-bottom: 13px; }
+  .spl-bar-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 12.5px; font-weight: 700; color: #475569; margin-bottom: 5px; line-height: 1.4; }
+  .spl-bar-top b { font-size: 13.5px; font-weight: 800; color: #111827; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .spl-bar-top b.good { color: #047857; }
+  .spl-bar-top b.bad { color: #b91c1c; }
+  .spl-bar-track { display: flex; width: 100%; height: 16px; background: #f1f5f9; border-radius: 999px; overflow: hidden; }
+  .spl-bar-seg { height: 100%; transition: width .45s cubic-bezier(.4,0,.2,1); }
+  .spl-bar-seg + .spl-bar-seg { box-shadow: inset 1px 0 0 rgba(255,255,255,.75); }
+  .spl-bar-seg.t1 { background: #6EE7B7; }
+  .spl-bar-seg.t2 { background: #10B981; }
+  .spl-bar-seg.t3 { background: #dc2626; }
+  .spl-bar-seg.rest { background: #cbd5e1; }
+  .spl-bar-seg.win { background: linear-gradient(90deg, #34d399, #059669); }
+  .spl-bar-seg.lose { background: #cbd5e1; }
+  .spl-bar-seg.cost { background: #cbd5e1; }
+  .spl-bar-seg.value { background: linear-gradient(90deg, #34d399, #059669); }
+  .spl-bar-seg.paid { background: #cbd5e1; }
+  .spl-bar-seg.tax { background: #10B981; }
+  .spl-bar-seg.goods { background: #10B981; }
+  .spl-bar-seg.ship { background: #6EE7B7; }
+  .spl-bar-seg.duty { background: #f59e0b; }
+  .spl-bar-seg.vat { background: #dc2626; }
+  .spl-bar-note { font-size: 11.5px; color: #6b7280; margin: 4px 0 6px; line-height: 1.55; }
+  .spl-bar-note strong { color: #374151; }
+  .spl-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: -2px 0 10px; font-size: 11.5px; font-weight: 600; color: #4b5563; }
+  .spl-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+  .spl-next { margin-top: 16px; border: 1px solid #A7F3D0; background: linear-gradient(135deg, #ffffff 0%, #ECFDF5 100%); border-radius: 14px; padding: 15px 16px 16px; }
+  .spl-next-head { font-size: 13px; font-weight: 800; color: #065F46; margin-bottom: 9px; }
+  .spl-next-tag { display: inline-block; font-size: 11px; font-weight: 700; color: #10B981; background: #ECFDF5; border-radius: 999px; padding: 2px 8px; margin-bottom: 7px; }
+  .spl-next h4 { margin: 0 0 5px; font-size: 15px; line-height: 1.45; color: #111827; }
+  .spl-next p { margin: 0 0 9px; font-size: 13px; color: #4b5563; line-height: 1.65; }
+  .spl-next-list { margin: 0 0 12px; padding-left: 17px; font-size: 12.5px; color: #475569; line-height: 1.65; }
+  .spl-next-list li { margin-bottom: 4px; }
+  .spl-next-list b { color: #0F172A; }
+  .spl-next-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .spl-next-link { display: inline-flex; align-items: center; font-size: 12px; font-weight: 700; padding: 7px 12px; border-radius: 999px; border: 1px solid #A7F3D0; background: #fff; color: #065F46; text-decoration: none; line-height: 1.3; }
+  .spl-next-link:hover { border-color: #A7F3D0; background: #ECFDF5; }
+  @media (max-width: 430px) {
+    .spl-tool, .spl-next-link { font-size: 12px; padding: 7px 11px; }
+    .spl-chart { padding: 12px 12px 2px; }
+    .spl-bar-top { font-size: 12px; }
+    .spl-bar-top b { font-size: 13px; }
+  }
+  @media (max-width: 380px) {
+    .spl-calc-wrap { padding: 18px 14px; }
+    .spl-table { table-layout: fixed; width: 100%; font-size: 12px; }
+    .spl-table th, .spl-table td { padding: 7px 3px; word-break: break-all; }
+    .spl-metrics { gap: 6px; }
+    .spl-metric-v { font-size: 15px; }
+    .spl-meter-k, .spl-metric-k { font-size: 11px; }
+  }
+  /* ── 6호: 연말정산 계산기 전용 막대 색 ── */
+  .spl-bar-seg.rent { background: #6EE7B7; }
+  .spl-bar-seg.card { background: #10B981; }
+  .spl-bar-seg.pen { background: #059669; }
+  .spl-flow { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 13.5px; }
+  .spl-flow th, .spl-flow td { padding: 9px 8px; border-bottom: 1px solid #e5e7eb; text-align: left; }
+  .spl-flow th { color: #4b5563; font-weight: 700; background: #f9fafb; }
+  .spl-flow .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .spl-flow tr.sub td:first-child { color: #64748b; padding-left: 16px; }
+  .spl-flow tr.plus td { color: #047857; font-weight: 700; }
+  .spl-flow tr.total-row td { font-weight: 800; background: #F0FDF4; border-bottom: none; }
+  .spl-tax-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 14px 0 4px; }
+  .spl-tax-box { border: 1px solid #e2e8f0; border-radius: 10px; padding: 11px 12px; background: #fff; }
+  .spl-tax-box b { display: block; font-size: 11.5px; color: #64748b; font-weight: 700; margin-bottom: 3px; }
+  .spl-tax-box span { font-size: 14px; font-weight: 800; color: #0f172a; }
+
+  /* ── 8호: 교통비 환급 비교 막대 색 ── */
+  .spl-bar-seg.rate { background: #6EE7B7; }
+  .spl-bar-seg.flat { background: #059669; }
+  .spl-bar-seg.best { background: linear-gradient(90deg, #34d399, #059669); }
+</style>
+<link rel="alternate" type="application/rss+xml" title="더실속 (TheSilsok) RSS" href="https://thesilsok.com/rss.xml">
+</head>
+<body>
+<header>
+  <nav class="nav">
+    <a class="brand" href="/" aria-label="더실속(TheSilsok) 홈"><span class="brand-mark" aria-hidden="true">✓</span><span>더실속<span class="brand-en">TheSilsok</span></span></a>
+    <div class="nav-links"><a href="/tools/kpass-transit-calculator">교통비 환급</a><a href="/tools/salary-2027-calculator">2027 연봉</a><a href="/tools/year-end-tax-calculator">연말정산</a><a href="/tools/freelancer-tax-calculator">프리랜서 세금</a><a href="/tools/mvno-phone-tco-calculator">알뜰폰 TCO</a><a href="/tools/ac-electricity-calculator">전기세</a><a href="/tools/ai-roi-calculator">AI ROI</a><a href="/tools/overseas-tax-calculator">해외직구 세금</a><a href="/glossary">용어사전</a></div>
+  </nav>
+</header>
+
+<main class="page">
+  <section class="spl-calc-wrap" id="splTransitCalc">
+    <span class="spl-badge">더실속 계산기 #8</span>
+    <h1 class="spl-title">K-패스 vs 모두의카드 &amp; 2027 대중교통 공제 비교기</h1>
+    <p class="spl-sub">월 대중교통 이용금액과 횟수, 유형, 거주 권역을 넣으면 <strong>K-패스 정률형 환급</strong>과 <strong>모두의카드 정액형 환급</strong>을 동시에 계산합니다. 실제로는 두 방식 중 <strong>큰 금액이 자동 적용</strong>되므로, 어느 쪽이 유리한지와 <strong>2027년 대중교통 40% 소득공제 폐지(정부안)</strong>로 연말정산이 얼마나 달라지는지까지 한 번에 확인하세요.</p>
+
+    <div class="spl-quick">
+      <span class="spl-quick-label">⚡ 원클릭 프리셋 <span class="spl-quick-note">· 누르면 7개 항목이 한 번에 채워지고 바로 계산됩니다</span></span>
+      <div class="spl-presets" id="splQuickPresets">
+        <button type="button" class="spl-chip" data-p="a">🚇 수도권 일반 직장인 <span class="spl-chip-sub">월 7.5만 · 40회</span></button>
+        <button type="button" class="spl-chip" data-p="b">🚌 광역버스·GTX 통근 <span class="spl-chip-sub">월 12.5만 · 44회</span></button>
+        <button type="button" class="spl-chip" data-p="c">🌱 청년 + 시차출퇴근 <span class="spl-chip-sub">월 6.5만 · 40회</span></button>
+      </div>
+    </div>
+
+    <div class="spl-grid">
+      <div class="spl-field">
+        <div class="spl-label"><span>월 대중교통 이용금액</span><span class="spl-val" id="splSpendVal">7만 5,000원</span></div>
+        <input type="number" class="spl-num" id="splSpend" min="0" max="1000000" step="1000" value="75000" inputmode="numeric" aria-label="월 대중교통 이용금액(원)" style="margin-top:0">
+        <div class="spl-presets" id="splSpendPresets">
+          <button type="button" class="spl-chip" data-s="50000">5만</button>
+          <button type="button" class="spl-chip active" data-s="75000">7.5만</button>
+          <button type="button" class="spl-chip" data-s="100000">10만</button>
+          <button type="button" class="spl-chip" data-s="150000">15만</button>
+        </div>
+        <p class="spl-hint">버스·지하철·광역철도·공항철도 요금 합계입니다. KTX·SRT·시외·고속버스처럼 따로 표를 사는 수단은 빠집니다.</p>
+      </div>
+
+      <div class="spl-field">
+        <div class="spl-label"><span>월 이용 횟수</span><span class="spl-val" id="splRidesVal">40회</span></div>
+        <input type="number" class="spl-num" id="splRides" min="0" max="300" step="1" value="40" inputmode="numeric" aria-label="월 대중교통 이용 횟수" style="margin-top:0">
+        <div class="spl-presets" id="splRidesPresets">
+          <button type="button" class="spl-chip" data-r="10">10회</button>
+          <button type="button" class="spl-chip" data-r="15">15회</button>
+          <button type="button" class="spl-chip active" data-r="40">40회</button>
+          <button type="button" class="spl-chip" data-r="60">60회</button>
+        </div>
+        <p class="spl-hint"><strong>월 15회 이상</strong>이어야 정률·정액 모두 환급됩니다. 환승을 포함한 한 번의 이동이 1회입니다.</p>
+      </div>
+
+      <div class="spl-field">
+        <div class="spl-label"><span>이용자 유형</span><span class="spl-val" id="splTypeVal">일반 (20%)</span></div>
+        <select class="spl-select" id="splType">
+          <option value="0" selected>일반 · 20% / 기준 62,000원</option>
+          <option value="1">청년 만 19~34세 · 30% / 기준 55,000원</option>
+          <option value="2">어르신 만 65세 이상 · 30% / 기준 55,000원</option>
+          <option value="3">2자녀 가구 · 30% / 기준 55,000원</option>
+          <option value="4">3자녀 이상 · 50% / 기준 45,000원</option>
+          <option value="5">저소득(수급·차상위) · 53.3% / 기준 45,000원</option>
+        </select>
+        <p class="spl-hint">다자녀·저소득·어르신 자격은 등록·검증 후 적용됩니다. 등록 전에는 일반 기준으로 계산됩니다.</p>
+      </div>
+
+      <div class="spl-field">
+        <div class="spl-label"><span>거주 권역 (주민등록지)</span><span class="spl-val" id="splAreaVal">수도권</span></div>
+        <select class="spl-select" id="splArea">
+          <option value="0" selected>수도권 (서울·경기·인천)</option>
+          <option value="1">일반 지방권 (그 외 시·도)</option>
+          <option value="2">우대지원 지역</option>
+          <option value="3">특별지원 지역</option>
+        </select>
+        <p class="spl-hint">지방은 기준금액이 낮아 정액형 환급이 더 커집니다. 우대·특별지원 지역 목록은 모두의카드 누리집에서 확인하세요.</p>
+      </div>
+
+      <div class="spl-field">
+        <div class="spl-label"><span>1회 3,000원 이상 수단 (월)</span><span class="spl-val" id="splExpVal">0원</span></div>
+        <input type="number" class="spl-num" id="splExp" min="0" max="1000000" step="1000" value="0" inputmode="numeric" aria-label="1회 3,000원 이상 수단 월 이용금액(원)" style="margin-top:0">
+        <p class="spl-hint">광역버스·GTX처럼 한 번에 3,000원 이상 내는 이용분입니다. 이 금액은 <strong>일반형</strong> 계산에서 빠지고 <strong>플러스형</strong>에만 들어갑니다.</p>
+      </div>
+
+      <div class="spl-field">
+        <div class="spl-label"><span>시차출퇴근 시간대 이용</span><span class="spl-val" id="splFlexVal">없음</span></div>
+        <select class="spl-select" id="splFlex">
+          <option value="0" selected>없음 (그 외 시간대만)</option>
+          <option value="1">일부 · 이용금액의 50% 가정</option>
+          <option value="2">대부분 · 이용금액의 100% 가정</option>
+        </select>
+        <p class="spl-hint">승차 기준 5:30~6:30, 9~10시, 16~17시, 19~20시입니다. 이 시간대 이용분은 정률 환급률이 <strong>+30%p</strong> 오릅니다(일반 20%→50%).</p>
+      </div>
+
+      <div class="spl-field">
+        <div class="spl-label"><span>결제수단</span><span class="spl-val" id="splPayVal">신용카드</span></div>
+        <select class="spl-select" id="splPay">
+          <option value="0" selected>신용카드 (공제율 15%)</option>
+          <option value="1">체크카드·선불카드 (공제율 30%)</option>
+        </select>
+        <p class="spl-hint">2027년 소득공제 변화를 계산할 때 쓰입니다. 정부안대로면 대중교통 40% 우대공제가 사라지고 결제수단 공제율을 따릅니다.</p>
+      </div>
+
+      <div class="spl-field">
+        <div class="spl-label"><span>연 총급여 (소득공제 계산용)</span><span class="spl-val" id="splGrossVal">5,000만 원</span></div>
+        <input type="number" class="spl-num" id="splGross" min="0" max="300000000" step="1000000" value="50000000" inputmode="numeric" aria-label="연 총급여(원)" style="margin-top:0">
+        <div class="spl-presets" id="splGrossPresets">
+          <button type="button" class="spl-chip" data-g="30000000">3,000만</button>
+          <button type="button" class="spl-chip active" data-g="50000000">5,000만</button>
+          <button type="button" class="spl-chip" data-g="70000000">7,000만</button>
+          <button type="button" class="spl-chip" data-g="100000000">1억</button>
+        </div>
+        <p class="spl-hint">연말정산 체감 차이는 <strong>한계세율</strong>로 갈립니다. 총급여의 25% 문턱을 이미 넘겼다고 가정한 계산입니다.</p>
+      </div>
+    </div>
+
+    <div class="spl-result">
+      <div class="spl-rec-top">
+        <div>
+          <div class="spl-rec-name" id="splWinner">월 15,000원 환급 (연 180,000원)</div>
+          <div class="spl-rec-cap" id="splRecCap">월 7만 5,000원 · 40회 · 수도권 일반 기준</div>
+        </div>
+        <div class="spl-rec-price refund" id="splPickBadge">정률형이 유리</div>
+      </div>
+      <div class="spl-metrics">
+        <div class="spl-metric-box"><div class="spl-metric-k">① K-패스 정률형</div><div class="spl-metric-v" id="splRateRefund">15,000원</div></div>
+        <div class="spl-metric-box"><div class="spl-metric-k">② 모두의카드 정액형</div><div class="spl-metric-v" id="splFlatRefund">13,000원</div></div>
+        <div class="spl-metric-box"><div class="spl-metric-k">③ 실제 지급 (월)</div><div class="spl-metric-v good" id="splBestRefund">15,000원</div></div>
+        <div class="spl-metric-box"><div class="spl-metric-k">연 환급액</div><div class="spl-metric-v good" id="splYearRefund">180,000원</div></div>
+      </div>
+      <div class="spl-warn" id="splWarn">계산 중입니다.</div>
+      <div class="spl-tax-grid" id="splTaxGrid"></div>
+      <div class="spl-tools">
+        <button type="button" class="spl-tool" id="splCopyResult">📋 결과 복사</button>
+        <button type="button" class="spl-tool" id="splCopyLink">🔗 공유 링크 복사</button>
+        <button type="button" class="spl-tool" id="splSaveImage">📸 결과 이미지 저장</button>
+      </div>
+      <div class="spl-share-row" id="splShareRow" hidden></div>
+    </div>
+
+    <div class="spl-chart" id="splChart">
+      <div class="spl-chart-head">📊 정률형 vs 정액형, 어느 쪽이 큰가<em>입력값을 바꾸면 바로 반영됩니다</em></div>
+      <div class="spl-legend">
+        <span><i style="background:#10B981"></i>실제 지급</span>
+        <span><i style="background:#6EE7B7"></i>정률형(K-패스)</span>
+        <span><i style="background:#059669"></i>정액형(모두의카드)</span></div>
+      <div id="splChartBars"></div>
+      <p class="spl-bar-note" id="splChartNote"></p>
+    </div>
+
+    <div class="spl-next" id="splNext" data-next-action="kpass-transit" data-affiliate-slot="kpass-transit">
+      <div class="spl-next-head">💡 이 결과라면 다음을 확인해 보세요</div>
+      <span class="spl-next-tag" id="splNextTag">정률형 우세</span>
+      <h4 id="splNextTitle">교통비가 7만 7,500원을 넘으면 정액형이 역전합니다</h4>
+      <p id="splNextDesc">두 방식은 자동 비교되지만, 카드사·지자체 추가 혜택은 따로 챙겨야 합니다.</p>
+      <ul class="spl-next-list" id="splNextList"><li>월 15회 이상 이용해야 환급됩니다.</li></ul>
+      <div class="spl-next-links" id="splNextLinks"><a class="spl-next-link" href="/guides/2027-youth-tax-benefits-guide">2027 청년·교통 혜택 총정리 →</a><a class="spl-next-link" href="/tools/year-end-tax-calculator">연말정산 환급 계산 →</a></div>
+      <!-- 광고·제휴 카드 삽입 위치: 운영이 시작되면 이 블록의 링크 위에 data-affiliate-card 블록을 추가합니다. -->
+    </div>
+
+    <div class="spl-sub-title">계산 과정</div>
+    <table class="spl-flow" id="splFlowTable">
+      <thead><tr><th>단계</th><th class="num">금액</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="spl-foot">2026년 11월 28일 기준. 모두의카드(옛 K-패스) 환급 기준은 국토교통부·한국교통안전공단 안내(2026년 10월 1일부터 적용되는 기준금액)를 따랐습니다. 시차출퇴근 시간대 +30%p는 2026년 12월 이용분까지 운영되고 2027년 예산안에 유지가 반영됐지만, 예산 확정 전이라 <strong>2027년 적용은 확정이 아닙니다</strong>. 대중교통 40% 소득공제 폐지는 2026년 세제개편안(정부안, 국회 심의 중) 내용입니다. 지자체 추가 환급과 카드사 할인은 반영하지 않았고, 실제 환급은 통행 단위로 계산돼 원 단위가 조금 다를 수 있습니다.</p>
+  </section>
+
+  <article class="guide">
+    <h2>정률형과 정액형, 내 교통비에서는 어느 쪽이 이길까</h2>
+    <p>2026년 10월부터 대중교통 환급은 두 갈래로 나뉘었습니다. 기존 <strong>K-패스 정률형</strong>은 쓴 금액의 20~53.3%를 돌려주고, 새로 생긴 <strong>모두의카드 정액형</strong>은 정해진 <strong>기준금액을 넘는 금액을 전액</strong> 돌려줍니다. 이용자가 고르는 것이 아니라, 매달 세 가지 계산(정률형·정액형 일반형·정액형 플러스형)을 모두 해서 <strong>가장 큰 금액 하나가 자동 지급</strong>됩니다. 그래서 중요한 것은 "어느 카드가 좋은가"가 아니라 "내 교통비에서 어느 계산이 이기는가"입니다.</p>
+    <p>정률형이 유리한 구간은 교통비가 적을 때입니다. 기준금액(수도권 일반 62,000원)을 넘지 못하면 정액형은 0원이지만, 정률형은 20%를 그대로 받습니다. 반대로 교통비가 커질수록 정액형이 빠르게 앞섭니다. 수도권 일반·신용카드 기준 손익분기는 <strong>월 77,500원</strong>입니다. 이 금액을 넘으면 정액형이, 밑돌면 정률형이 이깁니다.</p>
+
+    <h3>1. 2026년 10월 기준 환급률·기준금액 (확정)</h3>
+    <div class="cmp">
+      <table class="g-table">
+        <thead><tr><th>이용자 유형</th><th class="num">정률형 환급률</th><th class="num">정액형 일반형</th><th class="num">정액형 플러스형</th><th>비고</th></tr></thead>
+        <tbody>
+          <tr class="hl"><td>일반</td><td class="num">20%</td><td class="num">62,000원</td><td class="num">100,000원</td><td>수도권 기준</td></tr>
+          <tr><td>청년(만 19~34세)</td><td class="num">30%</td><td class="num">55,000원</td><td class="num">90,000원</td><td>생년월일 자동 판정</td></tr>
+          <tr><td>어르신(만 65세 이상)</td><td class="num">30%</td><td class="num">55,000원</td><td class="num">90,000원</td><td>2026년 신설</td></tr>
+          <tr><td>2자녀 가구</td><td class="num">30%</td><td class="num">55,000원</td><td class="num">90,000원</td><td>자격 등록 필요</td></tr>
+          <tr><td>3자녀 이상</td><td class="num">50%</td><td class="num">45,000원</td><td class="num">80,000원</td><td>자격 등록 필요</td></tr>
+          <tr><td>저소득(수급·차상위)</td><td class="num">53.3%</td><td class="num">45,000원</td><td class="num">80,000원</td><td>자격 등록 필요</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>기준금액은 사는 곳에 따라 달라집니다. 일반 지방권은 수도권보다 7,000원 낮고, 우대지원 지역은 12,000원, 특별지원 지역은 17,000원 낮습니다(일반·일반형 기준 55,000·50,000·45,000원). 같은 교통비를 써도 지방에서 정액형이 더 유리한 이유입니다.</p>
+
+    <h3 id="g8-formula">2. 계산 공식</h3>
+    <div class="formula">① 정률형        = 월 이용금액 × 환급률
+                  · 시차출퇴근 시간대 이용분은 환급률 +30%p (일반 20% → 50%)
+② 정액형 일반형 = MAX(0, (월 이용금액 − 1회 3,000원 이상 이용금액) − 일반형 기준금액)
+③ 정액형 플러스형 = MAX(0, 월 이용금액 − 플러스형 기준금액)
+④ 실제 지급      = MAX(①, ②, ③)   ← 월 15회 이상일 때만
+⑤ 연 환급액      = ④ × 12</div>
+    <p>④가 핵심입니다. 정액형은 일반형과 플러스형을 <strong>둘 다 계산해 큰 값</strong>을 씁니다. 광역버스·GTX를 타면 1회 요금이 3,000원을 넘어 일반형 계산에서는 그 금액이 빠지므로, 플러스형(기준금액이 더 높지만 전액 반영)이 이기는 구조입니다. 15회 미만이면 ①②③이 모두 0원이 되니, 한 달에 15번 이상 타는지부터 확인하세요.</p>
+
+    <h3>3. 월 교통비별 실제 환급액 (수도권 일반)</h3>
+    <div class="cmp">
+      <table class="g-table">
+        <thead><tr><th class="num">월 교통비</th><th class="num">정률형 20%</th><th class="num">정액형 일반형</th><th class="num">실제 지급</th><th class="num">연 환급액</th></tr></thead>
+        <tbody>
+          <tr><td class="num">50,000원</td><td class="num">10,000원</td><td class="num">0원</td><td class="num">10,000원</td><td class="num">120,000원</td></tr>
+          <tr><td class="num">62,000원</td><td class="num">12,400원</td><td class="num">0원</td><td class="num">12,400원</td><td class="num">148,800원</td></tr>
+          <tr class="hl"><td class="num">77,500원</td><td class="num">15,500원</td><td class="num">15,500원</td><td class="num">15,500원</td><td class="num">186,000원</td></tr>
+          <tr><td class="num">100,000원</td><td class="num">20,000원</td><td class="num">38,000원</td><td class="num">38,000원</td><td class="num">456,000원</td></tr>
+          <tr><td class="num">150,000원</td><td class="num">30,000원</td><td class="num">88,000원</td><td class="num">88,000원</td><td class="num">1,056,000원</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>77,500원 줄이 손익분기입니다. 이보다 적게 쓰면 정률형, 많게 쓰면 정액형이 이깁니다. 월 15만 원을 쓰는 사람은 정액형으로 <strong>연 105만 원</strong>을 돌려받습니다. 반대로 월 5만 원만 쓰는 사람은 정액형이 0원이라 정률형 10,000원이 전부입니다. 교통비가 적다면 정액형 기준금액을 채우려고 억지로 탈 필요가 없습니다.</p>
+
+    <h3>4. 2027년에 달라지는 것 (정부안, 확정 아님)</h3>
+    <ol>
+      <li><strong>대중교통 40% 소득공제가 사라집니다</strong> — 2026년 세제개편안(정부안)은 신용카드 소득공제에서 대중교통 40% 우대공제를 없애고 결제수단 공제율(신용 15%·체크 30%)로 일원화합니다. 적용 시점은 2027년 1월 1일 이후 사용분이라, 2026년에 쓴 교통비는 2027년 초 연말정산에서 지금처럼 40%로 공제됩니다. 이 계산기 ④ 항목이 그 차이를 보여줍니다.</li>
+      <li><strong>시차출퇴근 +30%p는 예산에 달려 있습니다</strong> — 현재 이 혜택은 2026년 12월 이용분까지 운영됩니다. 2027년 예산안에 유지가 반영됐지만 예산이 확정돼야 2027년에도 적용되므로, 계산기에서는 '일부·대부분'을 켜고 끄며 양쪽을 견줘 보세요.</li>
+      <li><strong>저소득·다자녀는 자격 등록이 먼저입니다</strong> — 환급률과 기준금액이 좋아지는 대신 자격 검증을 거쳐야 합니다. 등록 전에는 일반 기준으로 계산되므로, 해당된다면 카드사 앱에서 자격 등록 상태를 확인하세요.</li>
+    </ol>
+    <p>소득공제가 사라진다고 교통비 지원이 줄어드는 것은 아닙니다. 정부는 대중교통 지원을 <strong>세금이 아니라 재정지원(환급)으로 옮기는</strong> 방향을 잡았습니다. 근로소득자만 받던 공제를 모든 국민이 받는 환급으로 바꾸는 취지이므로, 소득이 낮아 공제를 못 받던 사람은 오히려 유리해질 수 있습니다.</p>
+
+    <h3>5. 자주 묻는 질문</h3>
+    <div class="faq">
+      <p><strong>Q. 정률형과 정액형 중 제가 고르나요?</strong><br>A. 아닙니다. 매달 두 방식을 모두 계산해 가장 큰 금액이 자동 적용됩니다. 이 계산기는 어느 쪽이 이기는지 미리 보여주는 도구입니다.</p>
+      <p><strong>Q. 15회를 못 채우면 어떻게 되나요?</strong><br>A. 그 달은 환급이 0원입니다. 15회는 환승을 포함한 이동 횟수 기준이라, 지하철에서 버스로 한 번 갈아타면 2회가 아니라 1회로 계산되는 경우가 많습니다. 실제 적립 횟수는 카드사 앱의 적립 내역에서 확인하세요.</p>
+      <p><strong>Q. 광역버스·GTX를 타면 무조건 플러스형이 유리한가요?</strong><br>A. 아닙니다. 플러스형은 기준금액이 일반형보다 38,000원 높아서, 3,000원 이상 이용분이 적으면 일반형이 이길 수 있습니다. 두 계산을 모두 해 봐야 합니다.</p>
+      <p><strong>Q. 대중교통 소득공제가 없어지면 연말정산에서 얼마나 손해인가요?</strong><br>A. 연 교통비 120만 원(월 10만 원)을 신용카드로 냈다면 공제액이 48만 원에서 18만 원으로 30만 원 줄고, 한계세율 16.5%(지방세 포함) 기준 세금은 약 4만 9,500원 늘어납니다. 체크카드라면 30%가 적용돼 감소폭이 12만 원, 세금은 약 2만 원 수준입니다.</p>
+    </div>
+
+    <p class="note">기준일 2026년 11월 28일. K-패스·모두의카드 환급률과 기준금액은 국토교통부·한국교통안전공단 안내(2026년 10월 1일 적용 기준)를 따랐습니다. 시차출퇴근 시간대 +30%p는 2026년 12월 이용분까지 운영되며 2027년 적용은 예산 확정 전입니다. 대중교통 40% 소득공제 폐지·추가공제 한도 조정은 2026년 세제개편안(정부안, 국회 심의 중)으로 확정된 법이 아닙니다. 지자체 추가 환급, 카드사 할인, 청소년(만 13~18세) 대상 확대분은 반영하지 않았습니다.</p>
+  </article>
+</main>
+
+<footer>
+  <div class="nav">
+    <span>© 2026 더실속 (TheSilsok)</span>
+    <div class="nav-links"><a href="/about">소개</a><a href="/glossary">용어사전</a><a href="/privacy">개인정보처리방침</a><a href="/terms">이용약관</a><a href="/contact">문의</a></div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  /* 정률형 환급률 / 기준금액(수도권·일반 지방권·우대지원·특별지원) */
+  var TYPES = [
+    { rate: 0.20, tier: 0, name: '일반' },
+    { rate: 0.30, tier: 1, name: '청년' },
+    { rate: 0.30, tier: 1, name: '어르신' },
+    { rate: 0.30, tier: 1, name: '2자녀' },
+    { rate: 0.50, tier: 2, name: '3자녀 이상' },
+    { rate: 0.533, tier: 2, name: '저소득' }
+  ];
+  var BASE = [
+    [[62000, 100000], [55000, 90000], [45000, 80000]],
+    [[55000, 95000], [50000, 85000], [40000, 75000]],
+    [[50000, 90000], [45000, 80000], [35000, 70000]],
+    [[45000, 85000], [40000, 75000], [30000, 65000]]
+  ];
+  var AREA = ['수도권', '일반 지방권', '우대지원', '특별지원'];
+  var FLEX_LABEL = ['없음', '일부(50%)', '대부분(100%)'];
+
+  var els = {
+    spend: document.getElementById('splSpend'),
+    rides: document.getElementById('splRides'),
+    type: document.getElementById('splType'),
+    area: document.getElementById('splArea'),
+    exp: document.getElementById('splExp'),
+    flex: document.getElementById('splFlex'),
+    pay: document.getElementById('splPay'),
+    gross: document.getElementById('splGross')
+  };
+
+  function clamp(v, lo, hi) {
+    var n = Number(v);
+    if (!isFinite(n)) { n = lo; }
+    if (n < lo) { n = lo; }
+    if (n > hi) { n = hi; }
+    return n;
+  }
+  function group(n) {
+    var v = Math.round(Math.abs(n));
+    var s = String(v), out = '', c = 0;
+    for (var i = s.length - 1; i >= 0; i--) {
+      out = s.charAt(i) + out;
+      c++;
+      if (c % 3 === 0 && i > 0) { out = ',' + out; }
+    }
+    return (n < 0 ? '-' : '') + out;
+  }
+  function won(n) { return group(n) + '원'; }
+  function man(n) { return (n / 10000).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function manUnit(n) { return n > 0 ? man(n) + '만 원' : '0원'; }
+  function pct(r) { return (Math.round(r * 1000) / 10).toFixed(1).replace('.0', '') + '%'; }
+
+  /* 카드 소득공제 체감 차이용 한계세율 */
+  var BRACKETS = [
+    [14000000, 0.06], [50000000, 0.15], [88000000, 0.24], [150000000, 0.35],
+    [300000000, 0.38], [500000000, 0.40], [1000000000, 0.42], [Infinity, 0.45]
+  ];
+  function wageDeduction(g) {
+    if (g <= 5000000) { return g * 0.7; }
+    if (g <= 15000000) { return 3500000 + (g - 5000000) * 0.4; }
+    if (g <= 45000000) { return 7500000 + (g - 15000000) * 0.15; }
+    if (g <= 100000000) { return 12000000 + (g - 45000000) * 0.05; }
+    return 14750000 + (g - 100000000) * 0.02;
+  }
+  function marginalRate(gross) {
+    var pension = 0;
+    if (gross > 0) {
+      var monthly = Math.min(Math.max(gross / 12, 410000), 6590000);
+      pension = monthly * 0.0475 * 12;
+    }
+    var base = Math.max(0, gross - wageDeduction(gross) - 1500000 - pension);
+    for (var i = 0; i < BRACKETS.length; i++) {
+      if (base <= BRACKETS[i][0]) { return BRACKETS[i][1]; }
+    }
+    return 0.45;
+  }
+
+  function compute(inp) {
+    var t = TYPES[inp.type] || TYPES[0];
+    var base = BASE[inp.area][t.tier];
+    var flexShare = inp.flex === 0 ? 0 : (inp.flex === 1 ? 0.5 : 1);
+    var rateNormal = t.rate;
+    var rateFlex = Math.min(t.rate + 0.30, 1);
+    var blended = rateNormal * (1 - flexShare) + rateFlex * flexShare;
+    var eligible = inp.rides >= 15 && inp.spend > 0;
+
+    var rateRefund = eligible ? inp.spend * blended : 0;
+    var flatGeneral = eligible ? Math.max(0, (inp.spend - inp.exp) - base[0]) : 0;
+    var flatPlus = eligible ? Math.max(0, inp.spend - base[1]) : 0;
+    var flatRefund = Math.max(flatGeneral, flatPlus);
+    var best = Math.max(rateRefund, flatRefund);
+    var flatKind = flatPlus > flatGeneral ? '플러스형' : '일반형';
+
+    /* 2027 소득공제 폐지 정부안 체감 차이 */
+    var payRate = inp.pay === 0 ? 0.15 : 0.30;
+    var yearly = inp.spend * 12;
+    var dedNow = yearly * 0.40;
+    var dedNext = yearly * payRate;
+    var mr = marginalRate(inp.gross);
+    var taxNow = dedNow * mr * 1.1;
+    var taxNext = dedNext * mr * 1.1;
+
+    return {
+      type: t, base: base, flexShare: flexShare, rateNormal: rateNormal, rateFlex: rateFlex,
+      blended: blended, eligible: eligible, rateRefund: rateRefund, flatGeneral: flatGeneral,
+      flatPlus: flatPlus, flatRefund: flatRefund, flatKind: flatKind, best: best,
+      yearlyBest: best * 12, dedNow: dedNow, dedNext: dedNext, taxNow: taxNow, taxNext: taxNext,
+      taxLoss: taxNow - taxNext, mr: mr, payRate: payRate
+    };
+  }
+
+  function readInputs() {
+    return {
+      spend: clamp(els.spend.value, 0, 1000000),
+      rides: clamp(els.rides.value, 0, 300),
+      type: Number(els.type.value) || 0,
+      area: Number(els.area.value) || 0,
+      exp: clamp(els.exp.value, 0, 1000000),
+      flex: Number(els.flex.value) || 0,
+      pay: Number(els.pay.value) || 0,
+      gross: clamp(els.gross.value, 0, 300000000)
+    };
+  }
+
+  function update() {
+    var inp = readInputs();
+    els.spend.value = inp.spend;
+    els.rides.value = inp.rides;
+    els.exp.value = inp.exp;
+    els.gross.value = inp.gross;
+
+    var r = compute(inp);
+
+    document.getElementById('splSpendVal').textContent = inp.spend > 0 ? group(inp.spend) + '원' : '0원';
+    document.getElementById('splRidesVal').textContent = inp.rides + '회';
+    document.getElementById('splTypeVal').textContent = r.type.name + ' (' + pct(r.type.rate) + ')';
+    document.getElementById('splAreaVal').textContent = AREA[inp.area];
+    document.getElementById('splExpVal').textContent = inp.exp > 0 ? group(inp.exp) + '원' : '0원';
+    document.getElementById('splFlexVal').textContent = FLEX_LABEL[inp.flex];
+    document.getElementById('splPayVal').textContent = inp.pay === 0 ? '신용카드' : '체크카드·선불카드';
+    document.getElementById('splGrossVal').textContent = inp.gross > 0 ? man(inp.gross) + '만 원' : '0원';
+
+    document.getElementById('splRateRefund').textContent = won(r.rateRefund);
+    document.getElementById('splFlatRefund').textContent = won(r.flatRefund);
+    document.getElementById('splBestRefund').textContent = won(r.best);
+    document.getElementById('splYearRefund').textContent = won(r.yearlyBest);
+
+    var name = document.getElementById('splWinner');
+    if (!r.eligible) {
+      name.textContent = inp.spend <= 0 ? '교통비를 입력하면 환급액이 계산됩니다' : '15회 미만 — 이번 달 환급 0원';
+    } else {
+      name.textContent = '월 ' + won(r.best) + ' 환급 (연 ' + won(r.yearlyBest) + ')';
+    }
+
+    var badge = document.getElementById('splPickBadge');
+    if (!r.eligible) {
+      badge.textContent = '15회 이상 이용 필요';
+      badge.className = 'spl-rec-price due';
+    } else if (r.rateRefund > r.flatRefund) {
+      badge.textContent = '정률형이 유리 (+' + won(r.rateRefund - r.flatRefund) + ')';
+      badge.className = 'spl-rec-price refund';
+    } else if (r.flatRefund > r.rateRefund) {
+      badge.textContent = '정액형 ' + r.flatKind + ' 유리 (+' + won(r.flatRefund - r.rateRefund) + ')';
+      badge.className = 'spl-rec-price refund';
+    } else {
+      badge.textContent = '두 방식 동일';
+      badge.className = 'spl-rec-price';
+    }
+
+    document.getElementById('splRecCap').textContent =
+      '월 ' + group(inp.spend) + '원 · ' + inp.rides + '회 · ' + AREA[inp.area] + ' ' + r.type.name
+      + ' · 일반형 기준 ' + won(r.base[0]);
+
+    /* 진단 */
+    var msg = [];
+    if (!r.eligible) {
+      msg.push(inp.rides < 15
+        ? '<strong>월 이용 횟수가 15회 미만</strong>이라 정률형·정액형 모두 환급이 0원입니다. 환승 포함 1회 기준으로 세어 보세요.'
+        : '월 이용금액을 입력하면 환급액이 계산됩니다.');
+    } else {
+      msg.push('정률형 <strong>' + won(r.rateRefund) + '</strong>, 정액형 <strong>' + won(r.flatRefund) + '</strong>(' + r.flatKind + ') 중 큰 금액이 지급됩니다. 실제 지급액은 <strong>' + won(r.best) + '</strong>입니다.');
+      var breakEven = (r.type.rate < 1) ? r.base[0] / (1 - r.type.rate) : 0;
+      msg.push('정률형과 정액형 일반형이 같아지는 손익분기 교통비는 월 <strong>' + won(breakEven) + '</strong>입니다. 이보다 많이 쓰면 정액형이 유리해집니다.');
+      if (r.flatPlus > 0) {
+        msg.push('1회 3,000원 이상 이용분이 있어 플러스형 기준(' + won(r.base[1]) + ')으로도 계산했습니다.');
+      }
+      if (inp.exp > inp.spend) {
+        msg.push('1회 3,000원 이상 수단 금액이 전체 이용금액보다 큽니다. 일반형 계산에서는 0원으로 처리했습니다.');
+      }
+    }
+    var warn = document.getElementById('splWarn');
+    warn.className = 'spl-warn ' + (r.best > 0 ? 'safe' : 'caution');
+    warn.innerHTML = msg.join(' ');
+
+    /* 요약 박스 */
+    document.getElementById('splTaxGrid').innerHTML =
+      '<div class="spl-tax-box"><b>적용 환급률 (시차 반영)</b><span>' + pct(r.blended) + '</span></div>' +
+      '<div class="spl-tax-box"><b>일반형 기준금액</b><span>' + won(r.base[0]) + '</span></div>' +
+      '<div class="spl-tax-box"><b>플러스형 기준금액</b><span>' + won(r.base[1]) + '</span></div>' +
+      '<div class="spl-tax-box"><b>2027 소득공제 감소 (연)</b><span>' + won(r.taxLoss) + '</span></div>';
+
+    /* 계산 과정 */
+    var rows = [
+      ['① 월 이용금액', inp.spend],
+      ['적용 환급률 (기본 ' + pct(r.type.rate) + (r.flexShare > 0 ? ' + 시차 ' + pct(r.rateFlex) + ' 혼합' : '') + ')', null, pct(r.blended)],
+      ['① 정률형 환급액', r.rateRefund],
+      ['② 일반형: (' + won(inp.spend) + ' − ' + won(inp.exp) + ') − ' + won(r.base[0]), r.flatGeneral],
+      ['② 플러스형: ' + won(inp.spend) + ' − ' + won(r.base[1]), r.flatPlus],
+      ['③ 실제 지급 (월, 15회 이상)', r.best],
+      ['연 환급액 (× 12)', r.yearlyBest],
+      ['2026년 대중교통 소득공제 (40%)', r.dedNow],
+      ['2027년 정부안 소득공제 (' + pct(r.payRate) + ')', r.dedNext],
+      ['연말정산 체감 차이 (한계세율 ' + pct(r.mr * 1.1) + ')', -r.taxLoss]
+    ];
+    var html = '';
+    for (var i = 0; i < rows.length; i++) {
+      var val = rows[i][2] !== undefined && rows[i][2] !== null ? rows[i][2]
+        : (rows[i][1] < 0 ? '-' + won(Math.abs(rows[i][1])) : won(rows[i][1]));
+      var cls = (i === 5) ? ' class="total-row"' : (i === 2 || i === 3 || i === 4 ? ' class="sub"' : (i === 9 ? ' class="plus"' : ''));
+      html += '<tr' + cls + '><td>' + rows[i][0] + '</td><td class="num">' + val + '</td></tr>';
+    }
+    document.querySelector('#splFlowTable tbody').innerHTML = html;
+
+    SHARE.text = '[더실속] K-패스 vs 모두의카드 교통비 환급\n'
+      + '월 ' + won(inp.spend) + ' · ' + inp.rides + '회 · ' + AREA[inp.area] + ' ' + r.type.name + '\n'
+      + '정률형 ' + won(r.rateRefund) + ' vs 정액형 ' + won(r.flatRefund) + ' → 실제 지급 ' + won(r.best) + '\n'
+      + '연 환급 ' + won(r.yearlyBest) + ' · 2027 소득공제 감소(연) ' + won(r.taxLoss) + '\n'
+      + buildShareUrl();
+
+    renderChart(r, inp);
+    renderNext(r, inp);
+  }
+
+  /* ───── 결과 복사 · 공유 링크 ───── */
+  var SHARE = { text: '' };
+
+  function shareBaseUrl() { return location.origin.replace(/\/$/, '') + location.pathname; }
+
+  function flash(btn, label) {
+    if (!btn) { return; }
+    if (!btn.getAttribute('data-label')) { btn.setAttribute('data-label', btn.textContent); }
+    btn.textContent = label;
+    if (btn.className.indexOf('done') < 0) { btn.className += ' done'; }
+    clearTimeout(btn.__timer);
+    btn.__timer = setTimeout(function () {
+      btn.textContent = btn.getAttribute('data-label');
+      btn.className = btn.className.replace(/\s*done/g, '');
+    }, 2000);
+  }
+
+  function copyText(text, btn, label) {
+    function ok() { flash(btn, label); }
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.left = '-1000px';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        var done = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (done) { ok(); } else { window.prompt('아래 내용을 복사하세요', text); }
+      } catch (e) {
+        window.prompt('아래 내용을 복사하세요', text);
+      }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  function showShareRow(url) {
+    var row = document.getElementById('splShareRow');
+    if (!row) { return; }
+    row.hidden = false;
+    row.innerHTML = '공유 링크: <a href="' + url.replace(/"/g, '&quot;') + '">' + url + '</a>';
+  }
+
+  function shareParams() {
+    var p = new URLSearchParams();
+    p.set('s', els.spend.value);
+    p.set('c', els.rides.value);
+    p.set('t', els.type.value);
+    p.set('a', els.area.value);
+    p.set('e', els.exp.value);
+    p.set('f', els.flex.value);
+    p.set('y', els.pay.value);
+    p.set('g', els.gross.value);
+    return p;
+  }
+
+  function buildShareUrl() {
+    var q = shareParams().toString();
+    return shareBaseUrl() + (q ? '?' + q : '');
+  }
+
+  function bindShare() {
+    var copyBtn = document.getElementById('splCopyResult');
+    var linkBtn = document.getElementById('splCopyLink');
+    if (copyBtn) { copyBtn.addEventListener('click', function () { copyText(SHARE.text, copyBtn, '✓ 복사됨'); }); }
+    if (linkBtn) {
+      linkBtn.addEventListener('click', function () {
+        var url = buildShareUrl();
+        showShareRow(url);
+        copyText(url, linkBtn, '✓ 링크 복사됨');
+        var q = shareParams().toString();
+        if (window.history && history.replaceState) {
+          try { history.replaceState(null, '', location.pathname + (q ? '?' + q : '')); } catch (e) {}
+        }
+      });
+    }
+  }
+
+  function applyQuery() {
+    var p = new URLSearchParams(location.search);
+    if (!p.toString()) { return; }
+    var map = [['s', els.spend], ['c', els.rides], ['e', els.exp], ['g', els.gross]];
+    for (var i = 0; i < map.length; i++) {
+      if (!p.has(map[i][0])) { continue; }
+      var n = Number(p.get(map[i][0]));
+      if (isFinite(n)) { map[i][1].value = n; }
+    }
+    var map2 = [['t', els.type, 5], ['a', els.area, 3], ['f', els.flex, 2], ['y', els.pay, 1]];
+    for (var j = 0; j < map2.length; j++) {
+      if (!p.has(map2[j][0])) { continue; }
+      var v = Number(p.get(map2[j][0]));
+      if (v >= 0 && v <= map2[j][2]) { map2[j][1].value = String(v); }
+    }
+  }
+
+  function barRow(label, total, segs, max, cls) {
+    var html = '<div class="spl-bar"><div class="spl-bar-top"><span>' + label + '</span><b class="' + (cls || '') + '">' + won(total) + '</b></div><div class="spl-bar-track">';
+    for (var i = 0; i < segs.length; i++) {
+      var w = max > 0 ? (segs[i].v / max) * 100 : 0;
+      if (w <= 0) { continue; }
+      html += '<div class="spl-bar-seg ' + segs[i].c + '" style="width:' + w.toFixed(2) + '%" title="' + segs[i].n + ' · ' + won(segs[i].v) + '"></div>';
+    }
+    return html + '</div></div>';
+  }
+
+  function renderChart(r, inp) {
+    var max = Math.max(r.rateRefund, r.flatRefund, r.best, 1);
+    document.getElementById('splChartBars').innerHTML =
+      barRow('① K-패스 정률형 (' + pct(r.blended) + ')', r.rateRefund, [{ c: 'rate', v: r.rateRefund, n: '정률형' }], max) +
+      barRow('② 모두의카드 정액형 (' + r.flatKind + ')', r.flatRefund, [{ c: 'flat', v: r.flatRefund, n: '정액형' }], max) +
+      barRow('③ 실제 지급 — 큰 금액 자동 적용', r.best, [{ c: 'best', v: r.best, n: '실제 지급' }], max, 'good');
+
+    var note = document.getElementById('splChartNote');
+    var diff = Math.abs(r.rateRefund - r.flatRefund);
+    if (r.best <= 0) {
+      note.innerHTML = '월 15회 이상 이용해야 환급이 시작됩니다. 횟수 조건을 먼저 채워 보세요.';
+    } else if (diff < 1) {
+      note.innerHTML = '두 방식 금액이 같습니다. 이 근처가 손익분기라 교통비가 조금만 달라져도 유리한 쪽이 바뀝니다.';
+    } else if (r.flatRefund > r.rateRefund) {
+      note.innerHTML = '정액형이 <strong>' + won(diff) + '</strong> 더 많습니다. 교통비가 손익분기(' + won(r.base[0] / (1 - r.type.rate)) + ')를 넘었기 때문입니다.';
+    } else {
+      note.innerHTML = '정률형이 <strong>' + won(diff) + '</strong> 더 많습니다. 교통비가 아직 정액형 기준금액을 충분히 넘지 못했습니다.';
+    }
+  }
+
+  function setNext(tag, title, desc, tips, links) {
+    document.getElementById('splNextTag').textContent = tag;
+    document.getElementById('splNextTitle').textContent = title;
+    document.getElementById('splNextDesc').textContent = desc;
+    var html = '', i;
+    for (i = 0; i < tips.length; i++) { html += '<li>' + tips[i] + '</li>'; }
+    document.getElementById('splNextList').innerHTML = html;
+    var lh = '';
+    for (i = 0; i < links.length; i++) {
+      lh += '<a class="spl-next-link" href="' + links[i][1] + '">' + links[i][0] + ' →</a>';
+    }
+    document.getElementById('splNextLinks').innerHTML = lh;
+  }
+
+  function renderNext(r, inp) {
+    var links = [
+      ['2027 청년·교통 혜택 총정리', '/guides/2027-youth-tax-benefits-guide'],
+      ['연말정산 환급 계산기', '/tools/year-end-tax-calculator'],
+      ['2027 월급명세서 변경', '/guides/2027-salary-insurance-changes']
+    ];
+    if (inp.rides > 0 && inp.rides < 15) {
+      setNext('15회 미만 — 환급 0원',
+        '이번 달은 ' + (15 - inp.rides) + '회만 더 타면 환급 대상입니다',
+        '월 15회 이상이어야 정률·정액 모두 환급됩니다. 환승을 포함한 이동 1회가 1회로 계산됩니다.',
+        ['집→회사 왕복이면 평일 20일 기준 40회로 조건을 넘깁니다. 대중교통을 안 탄 날이 많았다면 다음 달에 채워 보세요.',
+         '카드사를 바꾸면 적립이 끊길 수 있으니, 환급 카드는 한 장으로 유지하는 편이 안전합니다.'],
+        links);
+      return;
+    }
+    if (r.flatRefund > r.rateRefund) {
+      setNext('정액형 ' + r.flatKind + ' 우세',
+        '교통비가 손익분기 ' + won(r.base[0] / (1 - r.type.rate)) + '를 넘어 정액형이 유리합니다',
+        '정액형은 기준금액(' + won(r.base[0]) + ') 초과분을 전액 돌려줍니다. 월 ' + won(r.best) + ', 연 ' + won(r.yearlyBest) + '입니다.',
+        ['원래 K-패스 정률형만 알고 있었다면, 이제는 큰 금액이 자동 적용되므로 따로 신청할 것이 없습니다.',
+         '지자체 추가 환급(경기·인천 등)은 별도이니 사는 곳 시·도 안내를 함께 확인하세요.'],
+        links);
+      return;
+    }
+    setNext('정률형 우세',
+      '지금 교통비에서는 정률형이 ' + won(r.rateRefund - r.flatRefund) + ' 더 유리합니다',
+      '정액형 기준금액(' + won(r.base[0]) + ')까지 ' + won(Math.max(0, r.base[0] - inp.spend)) + ' 남았습니다. 이 선을 넘으면 정액형으로 역전됩니다.',
+      ['교통비가 적을수록 정률형이 유리합니다. 억지로 채우기보다 실제 이용 패턴대로 두는 편이 낫습니다.',
+       '2027년 소득공제가 폐지되면 연 ' + won(r.taxLoss) + '만큼 세금 부담이 늘어납니다.'],
+      links);
+  }
+
+  /* 프리셋 */
+  var PRESETS = {
+    a: { s: 75000, c: 40, t: 0, a: 0, e: 0, f: 0, y: 0, g: 50000000 },
+    b: { s: 125000, c: 44, t: 0, a: 0, e: 90000, f: 0, y: 0, g: 50000000 },
+    c: { s: 65000, c: 40, t: 1, a: 0, e: 0, f: 1, y: 0, g: 36000000 }
+  };
+
+  var quickBox = document.getElementById('splQuickPresets');
+  function clearQuick() {
+    if (!quickBox) { return; }
+    var b = quickBox.getElementsByTagName('button');
+    for (var i = 0; i < b.length; i++) { b[i].className = 'spl-chip'; }
+  }
+  if (quickBox) {
+    quickBox.addEventListener('click', function (e) {
+      var el = e.target;
+      while (el && el !== quickBox && el.tagName !== 'BUTTON') { el = el.parentNode; }
+      if (!el || el.tagName !== 'BUTTON') { return; }
+      var v = PRESETS[el.getAttribute('data-p')];
+      if (!v) { return; }
+      clearQuick();
+      el.className = 'spl-chip active';
+      els.spend.value = v.s;
+      els.rides.value = v.c;
+      els.type.value = String(v.t);
+      els.area.value = String(v.a);
+      els.exp.value = v.e;
+      els.flex.value = String(v.f);
+      els.pay.value = String(v.y);
+      els.gross.value = v.g;
+      syncChips();
+      update();
+    });
+  }
+
+  function syncChips() {
+    function mark(boxId, attr, value) {
+      var box = document.getElementById(boxId);
+      if (!box) { return; }
+      var b = box.getElementsByTagName('button');
+      for (var i = 0; i < b.length; i++) {
+        b[i].className = Number(b[i].getAttribute(attr)) === Number(value) ? 'spl-chip active' : 'spl-chip';
+      }
+    }
+    mark('splSpendPresets', 'data-s', els.spend.value);
+    mark('splRidesPresets', 'data-r', els.rides.value);
+    mark('splGrossPresets', 'data-g', els.gross.value);
+  }
+
+  document.getElementById('splSpendPresets').addEventListener('click', function (ev) {
+    var el = ev.target;
+    if (!el || el.tagName !== 'BUTTON') { return; }
+    els.spend.value = el.getAttribute('data-s');
+    clearQuick(); syncChips(); update();
+  });
+  document.getElementById('splRidesPresets').addEventListener('click', function (ev) {
+    var el = ev.target;
+    if (!el || el.tagName !== 'BUTTON') { return; }
+    els.rides.value = el.getAttribute('data-r');
+    clearQuick(); syncChips(); update();
+  });
+  document.getElementById('splGrossPresets').addEventListener('click', function (ev) {
+    var el = ev.target;
+    if (!el || el.tagName !== 'BUTTON') { return; }
+    els.gross.value = el.getAttribute('data-g');
+    clearQuick(); syncChips(); update();
+  });
+
+  var inputs = [els.spend, els.rides, els.exp, els.gross];
+  for (var i = 0; i < inputs.length; i++) {
+    inputs[i].addEventListener('input', function () { clearQuick(); syncChips(); update(); });
+  }
+  var selects = [els.type, els.area, els.flex, els.pay];
+  for (var j = 0; j < selects.length; j++) {
+    selects[j].addEventListener('change', function () { clearQuick(); update(); });
+  }
+
+  bindShare();
+  applyQuery();
+  syncChips();
+  update();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "K-패스 vs 모두의카드 교통비 환급 계산기",
+  "url": "https://thesilsok.com/tools/kpass-transit-calculator",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any (웹 브라우저)",
+  "inLanguage": "ko-KR",
+  "description": "월 대중교통 이용금액·횟수·유형·거주 권역을 입력하면 K-패스 정률형 환급과 모두의카드 정액형 환급을 동시에 계산하고, 2027년 대중교통 40% 소득공제 폐지 정부안의 연말정산 차이까지 보여줍니다.",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "publisher": { "@type": "Organization", "name": "더실속 (TheSilsok)", "url": "https://thesilsok.com/" },
+  "featureList": [
+    "K-패스 정률형 환급(일반 20%·청년 30%·3자녀 50%·저소득 53.3%) 계산",
+    "모두의카드 정액형 환급(기준금액 초과분) 일반형·플러스형 동시 계산",
+    "월 15회 이상 조건과 시차출퇴근 +30%p 반영",
+    "2027년 대중교통 40% 소득공제 폐지 정부안 체감 차이 계산"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "K-패스 정률형과 모두의카드 정액형 중 제가 고르나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 매달 정률형과 정액형(일반형·플러스형)을 모두 계산해 가장 큰 금액이 자동 적용됩니다. 이 계산기는 어느 쪽이 이기는지 미리 보여주는 도구입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "월 15회를 못 채우면 환급을 못 받나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "그 달은 환급이 0원입니다. 15회는 환승을 포함한 이동 횟수 기준이고, 실제 적립 횟수는 카드사 앱의 적립 내역에서 확인할 수 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "광역버스나 GTX를 타면 무조건 플러스형이 유리한가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 플러스형은 기준금액이 일반형보다 38,000원 높아서, 3,000원 이상 이용분이 적으면 일반형이 이길 수 있습니다. 두 계산을 모두 해 봐야 합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "대중교통 40% 소득공제가 폐지되면 연말정산에서 얼마나 손해인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "연 교통비 120만 원을 신용카드로 냈다면 공제액이 48만 원에서 18만 원으로 30만 원 줄고, 한계세율 16.5%(지방세 포함) 기준 세금은 약 4만 9,500원 늘어납니다. 체크카드라면 30%가 적용돼 감소폭이 12만 원, 세금은 약 2만 원 수준입니다. 이 변경은 2026년 세제개편안 정부안으로 국회 심의 중입니다." }
+    }
+  ]
+}
+</script>
+
+<script>
+/* ───── 결과 이미지 카드 저장 — 순수 canvas(PNG), 외부 라이브러리·CDN 없음 ───── */
+(function () {
+  var SLUG = "kpass-transit";
+  var TOOL = "교통비 환급";
+  var FONT = '"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Nanum Gothic",sans-serif';
+  var NAVY = "#0F172A", NAVY2 = "#1E293B", EMERALD = "#10B981", EMERALD_DEEP = "#059669";
+  var EMERALD_DARK = "#065F46", MINT = "#ECFDF5", MINT_LINE = "#A7F3D0";
+  var MUTED = "#64748B", SLATE = "#334155", LINE = "#E2E8F0", RED = "#DC2626";
+  var W = 800, H = 520, S = 2;
+
+  function clean(v) { return String(v == null ? "" : v).replace(/\s+/g, " ").trim(); }
+  function txt(el) { return el ? clean(el.textContent) : ""; }
+  function q(sel) { return document.querySelector(sel); }
+  function fit(ctx, str, maxW) {
+    if (ctx.measureText(str).width <= maxW) { return str; }
+    var s = str;
+    while (s.length > 1 && ctx.measureText(s + "…").width > maxW) { s = s.slice(0, -1); }
+    return s + "…";
+  }
+  function rr(ctx, x, y, w, h, r) {
+    var m = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + m, y);
+    ctx.lineTo(x + w - m, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + m);
+    ctx.lineTo(x + w, y + h - m);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - m, y + h);
+    ctx.lineTo(x + m, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - m);
+    ctx.lineTo(x, y + m);
+    ctx.quadraticCurveTo(x, y, x + m, y);
+    ctx.closePath();
+  }
+
+  function metricList() {
+    var out = [], boxes = document.querySelectorAll(".spl-metric-box"), i;
+    for (i = 0; i < boxes.length && out.length < 4; i++) {
+      var k = txt(boxes[i].querySelector(".spl-metric-k"));
+      var vEl = boxes[i].querySelector(".spl-metric-v");
+      var v = txt(vEl);
+      if (!k || !v) { continue; }
+      var cls = vEl ? String(vEl.className) : "";
+      out.push({ k: k, v: v, good: cls.indexOf("good") >= 0, bad: cls.indexOf("bad") >= 0 });
+    }
+    return out;
+  }
+
+  function condList() {
+    var out = [], fields = document.querySelectorAll(".spl-field"), i;
+    for (i = 0; i < fields.length && out.length < 6; i++) {
+      var f = fields[i];
+      var labEl = f.querySelector(".spl-label span");
+      if (!labEl) { continue; }
+      var label = txt(labEl);
+      if (!label) { continue; }
+      var val = "";
+      var valEl = f.querySelector(".spl-val");
+      if (valEl) {
+        val = txt(valEl);
+      } else {
+        var sel = f.querySelector("select");
+        if (sel && sel.options[sel.selectedIndex]) {
+          val = clean(sel.options[sel.selectedIndex].text).replace(/\s*\([^)]*\)\s*$/, "");
+        }
+      }
+      if (val) { out.push([label, val]); }
+    }
+    return out;
+  }
+
+  function data() {
+    return {
+      head: txt(q(".spl-rec-name")) || "계산 결과",
+      badge: txt(q(".spl-rec-price")),
+      cap: txt(q(".spl-rec-cap")),
+      metrics: metricList(),
+      conds: condList()
+    };
+  }
+
+  function headColor(head) {
+    if (/유리|절감|환급|더 받|아낍|이득|승리|증가/.test(head)) { return EMERALD_DEEP; }
+    return NAVY;
+  }
+
+  function render() {
+    var d = data();
+    var c = document.createElement("canvas");
+    c.width = W * S; c.height = H * S;
+    var ctx = c.getContext("2d");
+    ctx.scale(S, S);
+    ctx.textBaseline = "alphabetic";
+
+    ctx.fillStyle = "#F8FAFC";
+    ctx.fillRect(0, 0, W, H);
+
+    var g = ctx.createLinearGradient(0, 0, W, 96);
+    g.addColorStop(0, NAVY); g.addColorStop(1, NAVY2);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, 96);
+
+    ctx.fillStyle = EMERALD;
+    rr(ctx, 40, 28, 30, 30, 9);
+    ctx.fill();
+    ctx.strokeStyle = NAVY; ctx.lineWidth = 3.4;
+    ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.beginPath();
+    ctx.moveTo(48.5, 43.5); ctx.lineTo(53.5, 48.5); ctx.lineTo(62, 38.5);
+    ctx.stroke();
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#FFFFFF"; ctx.font = "800 21px " + FONT;
+    ctx.fillText("더실속", 82, 47);
+    var bw = ctx.measureText("더실속").width;
+    ctx.fillStyle = EMERALD; ctx.font = "700 10px " + FONT;
+    ctx.fillText("TheSilsok", 82 + bw + 7, 45);
+    ctx.fillStyle = "#94A3B8"; ctx.font = "500 11px " + FONT;
+    ctx.fillText("2027 개편안 미리보기 리포트", 82, 67);
+
+    var now = new Date();
+    var stamp = now.getFullYear() + "." + ("0" + (now.getMonth() + 1)).slice(-2) + "." + ("0" + now.getDate()).slice(-2);
+    ctx.textAlign = "right";
+    ctx.fillStyle = EMERALD; ctx.font = "700 11.5px " + FONT;
+    ctx.fillText("thesilsok.com", 760, 44);
+    ctx.fillStyle = "#94A3B8"; ctx.font = "500 11px " + FONT;
+    ctx.fillText(TOOL + " · " + stamp, 760, 64);
+    ctx.textAlign = "left";
+
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillRect(0, 96, W, H - 96 - 46);
+
+    ctx.fillStyle = EMERALD_DEEP; ctx.font = "800 11px " + FONT;
+    ctx.fillText("핵심 결과", 40, 130);
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#94A3B8"; ctx.font = "600 11px " + FONT;
+    ctx.fillText(fit(ctx, TOOL, 360), 760, 130);
+    ctx.textAlign = "left";
+
+    var size = 28, head = d.head;
+    ctx.font = "800 " + size + "px " + FONT;
+    while (size > 18 && ctx.measureText(head).width > 720) {
+      size -= 2;
+      ctx.font = "800 " + size + "px " + FONT;
+    }
+    ctx.fillStyle = headColor(head);
+    ctx.fillText(fit(ctx, head, 720), 40, 172);
+
+    var chipText = d.badge || "";
+    var chipEnd = 40;
+    if (chipText) {
+      ctx.font = "800 12.5px " + FONT;
+      var tw = ctx.measureText(chipText).width;
+      var cw = Math.min(tw + 26, 340);
+      ctx.fillStyle = MINT;
+      rr(ctx, 40, 188, cw, 28, 14);
+      ctx.fill();
+      ctx.strokeStyle = MINT_LINE; ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.fillStyle = EMERALD_DARK;
+      ctx.fillText(fit(ctx, chipText, cw - 24), 53, 207);
+      chipEnd = 40 + cw + 14;
+    }
+    if (d.cap && chipEnd < 700) {
+      ctx.fillStyle = MUTED; ctx.font = "500 11px " + FONT;
+      ctx.fillText(fit(ctx, d.cap, 760 - chipEnd), chipEnd, 207);
+    } else if (d.cap) {
+      ctx.fillStyle = MUTED; ctx.font = "500 10.5px " + FONT;
+      ctx.fillText(fit(ctx, d.cap, 720), 40, 232);
+    }
+
+    var ms = d.metrics, i;
+    var mTop = d.cap && chipEnd >= 700 ? 244 : 226;
+    if (ms.length) {
+      var gap = 10;
+      var bwid = (720 - gap * (ms.length - 1)) / ms.length;
+      for (i = 0; i < ms.length; i++) {
+        var bx = 40 + i * (bwid + gap);
+        ctx.fillStyle = ms[i].good ? MINT : "#F8FAFC";
+        rr(ctx, bx, mTop, bwid, 64, 10);
+        ctx.fill();
+        ctx.strokeStyle = ms[i].good ? MINT_LINE : LINE;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.fillStyle = MUTED; ctx.font = "600 10.5px " + FONT;
+        ctx.fillText(fit(ctx, ms[i].k, bwid - 20), bx + 11, mTop + 22);
+        ctx.fillStyle = ms[i].good ? EMERALD_DEEP : (ms[i].bad ? RED : NAVY);
+        ctx.font = "800 16px " + FONT;
+        ctx.fillText(fit(ctx, ms[i].v, bwid - 20), bx + 11, mTop + 48);
+      }
+    }
+    var afterMetrics = ms.length ? mTop + 64 : 232;
+
+    var conds = d.conds, boxTop = afterMetrics + 18, boxH = 0, bottom = afterMetrics;
+    var rows = conds.length ? Math.ceil(Math.min(conds.length, 6) / 2) : 0;
+    if (rows) {
+      boxH = 44 + rows * 21 + 6;
+      ctx.fillStyle = "#F8FAFC";
+      rr(ctx, 40, boxTop, 720, boxH, 12);
+      ctx.fill();
+      ctx.strokeStyle = LINE; ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.fillStyle = "#475569"; ctx.font = "800 11px " + FONT;
+      ctx.fillText("입력 조건", 56, boxTop + 22);
+      var colW = 348;
+      for (i = 0; i < Math.min(conds.length, 6); i++) {
+        var col = i % 2, row = Math.floor(i / 2);
+        var cx = 56 + col * (colW + 8);
+        var cy = boxTop + 44 + row * 21;
+        ctx.fillStyle = "#94A3B8"; ctx.font = "600 11px " + FONT;
+        var lab = fit(ctx, conds[i][0], colW * 0.55);
+        ctx.fillText(lab, cx, cy);
+        var used = ctx.measureText(lab).width;
+        ctx.fillStyle = SLATE; ctx.font = "700 11px " + FONT;
+        ctx.fillText(fit(ctx, conds[i][1], colW - used - 8), cx + used + 6, cy);
+      }
+      bottom = boxTop + boxH;
+    }
+
+    if (bottom + 24 < H - 46) {
+      ctx.fillStyle = "#94A3B8"; ctx.font = "500 10.5px " + FONT;
+      ctx.fillText(fit(ctx, "모두의카드 기준금액·환급률은 2026년 10월 기준입니다. 실제 환급은 이용내역 단위로 계산됩니다.", 720), 40, bottom + 22);
+    }
+
+    ctx.fillStyle = NAVY;
+    ctx.fillRect(0, H - 46, W, 46);
+    ctx.fillStyle = EMERALD; ctx.font = "800 12px " + FONT;
+    ctx.fillText("thesilsok.com", 40, H - 17);
+    var ww = ctx.measureText("thesilsok.com").width;
+    ctx.fillStyle = "#CBD5E1"; ctx.font = "700 12px " + FONT;
+    ctx.fillText("· 더실속(TheSilsok)", 40 + ww + 6, H - 17);
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#64748B"; ctx.font = "600 10.5px " + FONT;
+    ctx.fillText("계산 결과 이미지", 760, H - 17);
+    ctx.textAlign = "left";
+
+    return c;
+  }
+
+  function fileName() { return "thesilsok-" + SLUG + "-result.png"; }
+
+  function viaDataUrl(canvas, name) {
+    var url;
+    try {
+      url = canvas.toDataURL("image/png");
+    } catch (e) {
+      window.SPL_CARD_ERROR = "toDataURL:" + e;
+      return false;
+    }
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    a.rel = "noopener";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    return true;
+  }
+
+  function download(canvas, name) {
+    setLast(canvas);
+    if (typeof canvas.toBlob !== "function") { return viaDataUrl(canvas, name); }
+    canvas.toBlob(function (blob) {
+      if (!blob) { viaDataUrl(canvas, name); return; }
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = name;
+      a.rel = "noopener";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+    }, "image/png");
+    return true;
+  }
+
+  var LAST = null;
+  function setLast(c) { LAST = c; window.SPL_CARD_LAST = c; }
+
+  function flash(btn, label) {
+    if (!btn) { return; }
+    if (!btn.getAttribute("data-label")) { btn.setAttribute("data-label", btn.textContent); }
+    btn.textContent = label;
+    if (btn.className.indexOf("done") < 0) { btn.className += " done"; }
+    clearTimeout(btn.__cardTimer);
+    btn.__cardTimer = setTimeout(function () {
+      btn.textContent = btn.getAttribute("data-label");
+      btn.className = btn.className.replace(/\s*done/g, "");
+    }, 2400);
+  }
+
+  function save(ev) {
+    if (ev && ev.preventDefault) { ev.preventDefault(); }
+    var btn = document.getElementById("splSaveImage");
+    window.SPL_CARD_ERROR = "";
+    try {
+      var canvas = render();
+      download(canvas, fileName());
+      window.SPL_CARD_STATE = "saved";
+      flash(btn, "✓ 이미지 저장됨");
+    } catch (e) {
+      window.SPL_CARD_ERROR = String(e && e.message ? e.message : e);
+      window.SPL_CARD_STATE = "error";
+      flash(btn, "⚠ 저장 실패");
+    }
+  }
+
+  function bind() {
+    var btn = document.getElementById("splSaveImage");
+    if (!btn) { return; }
+    btn.addEventListener("click", save);
+  }
+
+  window.SPL_CARD = { data: data, render: render, save: save, fileName: fileName, download: download };
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bind);
+  } else {
+    bind();
+  }
+})();
+</script>
+
+</body>
+</html>
