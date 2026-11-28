@@ -66,6 +66,16 @@
   .foot-links a { color: var(--navy-2); text-decoration: none; margin-right: 14px; font-weight: 600; }
   .foot-links a:hover { color: var(--emerald-deep); }
   .foot-note { margin: 0; font-size: 12.5px; color: #64748B; line-height: 1.65; }
+  .badge-saving { display: inline-flex; align-items: center; font-size: 12.5px; font-weight: 800; color: var(--emerald-dark); background: var(--mint-50); border: 1px solid var(--mint-200); padding: 4px 10px; border-radius: 8px; margin: 0 0 10px; line-height: 1.3; }
+  .situ { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-bottom: 34px; }
+  .situ-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+  .situ-card h3 { margin: 0 0 4px; font-size: 16px; }
+  .situ-card .who { font-size: 13px; color: var(--muted); margin: 0 0 12px; }
+  .situ-card ul { list-style: none; margin: 0; padding: 0; }
+  .situ-card li { font-size: 13.5px; margin-bottom: 7px; line-height: 1.5; }
+  .situ-card li::before { content: "·"; color: var(--emerald); font-weight: 900; margin-right: 6px; }
+  .situ-card a { color: var(--emerald-deep); font-weight: 700; text-decoration: none; }
+  .situ-card a:hover { text-decoration: underline; }
   @media (max-width: 560px) {
     .hero { padding: 28px 20px; }
     .hero h1 { font-size: 25px; }
@@ -105,12 +115,54 @@
     </ul>
   </section>
 
+  <h2 class="section-title">상황별 절약 큐레이션</h2>
+  <p class="section-desc">내 상황에서 바로 쓸 수 있는 계산기와 가이드만 골랐습니다. 항목을 누르면 해당 계산기·가이드로 이동합니다.</p>
+  <div class="situ">
+    <div class="situ-card">
+      <h3>🏠 자취 · 1인 가구</h3>
+      <p class="who">고정비 비중이 큰 1인 가구</p>
+      <ul>
+        <li><a href="/tools/ac-electricity-calculator">전기세 계산기</a> — 2단계 안쪽으로 쓰는지 확인</li>
+        <li><a href="/tools/mvno-phone-tco-calculator">알뜰폰 TCO</a> — 자급제와 약정 비교</li>
+        <li><a href="/guides/ai-subscription-audit">구독 다이어트 가이드</a> — 겹치는 AI 구독 정리</li>
+      </ul>
+    </div>
+    <div class="situ-card">
+      <h3>💍 신혼 · 2인 가구</h3>
+      <p class="who">사용량과 회선이 함께 느는 시기</p>
+      <ul>
+        <li><a href="/guides/electricity-saving-cashback">누진 구간 관리</a> — 400kWh 절벽 피하기</li>
+        <li><a href="/tools/mvno-phone-tco-calculator">통신비 2회선 절감</a> — 두 회선 TCO 합산</li>
+        <li><a href="/guides/electricity-saving-cashback#g2-cashback">에너지캐시백 신청</a> — 1kWh당 30~100원</li>
+      </ul>
+    </div>
+    <div class="situ-card">
+      <h3>💼 직장인 · 프리랜서</h3>
+      <p class="who">소득과 세금을 직접 챙겨야 할 때</p>
+      <ul>
+        <li><a href="/tools/freelancer-tax-calculator">3.3% 종소세 환급 계산기</a> — 5월 정산 미리보기</li>
+        <li><a href="/tools/ai-roi-calculator">AI 구독 ROI</a> — 업무용 구독 본전 계산</li>
+        <li><a href="/tools/mvno-phone-tco-calculator">자급제 TCO</a> — 업무용 회선 교체 판단</li>
+      </ul>
+    </div>
+    <div class="situ-card">
+      <h3>🛍️ 스마트 소비 · 직구</h3>
+      <p class="who">해외 결제와 기기 구매가 잦은 경우</p>
+      <ul>
+        <li><a href="/tools/overseas-tax-calculator">해외직구 관부가세 계산기</a> — $150·$200 한도 판정</li>
+        <li><a href="/guides/overseas-shopping-duty-free">면세 한도 가이드</a> — 합산과세 피하는 법</li>
+        <li><a href="/guides/mvno-switching-checklist#g1-usim">유심·eSIM 체크</a> — 직구 기기 개통 준비</li>
+      </ul>
+    </div>
+  </div>
+
   <h2 class="section-title">지금 바로 쓸 수 있는 계산기</h2>
   <p class="section-desc">값을 직접 넣어보면 결과가 바로 나옵니다. 결제·계약 전에 10초만 투자하세요.</p>
   <div class="grid">
     <article class="card">
       <div>
         <span class="tag">통신 · 고정비</span>
+        <span class="badge-saving">예시 24개월 55만 원 절감</span>
         <h3>자급제폰 + 알뜰폰 vs 통신사 약정 24개월 총유지비(TCO) 비교기</h3>
         <p>기기값과 요금제, 공시지원금·선택약정 25%, 할부 이자까지 24개월 총유지비로 환산해 어느 쪽이 얼마나 유리한지와 손익분기 개월을 계산합니다.</p>
       </div>
@@ -120,6 +172,7 @@
     <article class="card">
       <div>
         <span class="tag">가전 · 생활</span>
+        <span class="badge-saving">3구간 회피 시 연 최대 9만 원 절감</span>
         <h3>가전제품 누진세 포함 전기세 계산기</h3>
         <p>소비전력(W)과 하루 사용 시간을 입력하면 주택용 누진 구간을 반영한 실제 월간 전기요금 상승분을 계산합니다.</p>
       </div>
@@ -129,6 +182,7 @@
     <article class="card">
       <div>
         <span class="tag">AI · 생산성</span>
+        <span class="badge-saving">중복 1개 해지 시 연 34만 원 절감</span>
         <h3>AI 유료 구독 가성비 &amp; ROI 계산기</h3>
         <p>주간 사용 시간과 시급을 기준으로 ChatGPT Plus, Claude Pro, Gemini Advanced 중 본전을 뽑는 최적 플랜을 계산합니다.</p>
       </div>
@@ -138,6 +192,7 @@
     <article class="card">
       <div>
         <span class="tag">세무 · 급여</span>
+        <span class="badge-saving">환급 예시 약 46만 원</span>
         <h3>프리랜서(3.3%) vs 직장인 실수령액 &amp; 종소세 환급 계산기</h3>
         <p>같은 소득에서 3.3% 원천징수 프리랜서와 4대보험 직장인의 실수령액을 비교하고, 단순경비율을 반영한 5월 종합소득세 환급·추납액까지 계산합니다.</p>
       </div>
@@ -147,6 +202,7 @@
     <article class="card">
       <div>
         <span class="tag">소비 · 절약</span>
+        <span class="badge-saving">한도 조정 시 건당 9만 원대 절감</span>
         <h3>해외직구 관부가세 &amp; 총 결제액 계산기</h3>
         <p>미국 $200·기타 국가 $150 면세 한도와 품목별 관세율, 배송비·환율·카드 수수료를 반영해 관부가세와 총 원화 결제액을 계산합니다.</p>
       </div>
@@ -180,6 +236,7 @@
     <article class="card">
       <div>
         <span class="tag">통신 · 고정비</span>
+        <span class="badge-saving">예시 24개월 55만 원 절감</span>
         <h3>알뜰폰·자급제 갈아타기 실전 체크리스트</h3>
         <p>유심·eSIM 선택, 번호이동 순서, 선택약정·공시지원금 위약금 계산과 24개월 총유지비 비교법을 표와 체크리스트로 정리했습니다.</p>
       </div>
@@ -189,6 +246,7 @@
     <article class="card">
       <div>
         <span class="tag">전기 · 생활</span>
+        <span class="badge-saving">3구간 회피 시 연 최대 9만 원 절감</span>
         <h3>누진세 3구간 피하는 법 &amp; 에너지캐시백</h3>
         <p>400kWh 절벽에서 1kWh에 6,780원이 붙는 구조와, 가전 운용법, 한전 에너지캐시백(1kWh당 30~100원) 신청 방법을 담았습니다.</p>
       </div>
@@ -198,6 +256,7 @@
     <article class="card">
       <div>
         <span class="tag">AI · 생산성</span>
+        <span class="badge-saving">중복 2개 정리 시 연 67만 원 절감</span>
         <h3>AI 유료 구독, 중복 없이 남기는 기준</h3>
         <p>ChatGPT·Claude·Gemini·Cursor의 겹치는 기능을 구분하고, 3단계 감사 절차로 남길 1~2개를 고르는 방법입니다.</p>
       </div>
@@ -207,6 +266,7 @@
     <article class="card">
       <div>
         <span class="tag">세무 · 급여</span>
+        <span class="badge-saving">환급 예시 약 46만 원</span>
         <h3>프리랜서 3.3%, 5월에 돌려받는 법</h3>
         <p>원천징수의 정체, 단순경비율·기준경비율·장부 선택 기준, 환급을 키우는 공제 항목과 5월 신고 절차를 순서대로 안내합니다.</p>
       </div>
@@ -216,6 +276,7 @@
     <article class="card">
       <div>
         <span class="tag">소비 · 절약</span>
+        <span class="badge-saving">한도 초과 시 세금 9만 원대</span>
         <h3>해외직구 면세 한도와 합산과세 피하는 법</h3>
         <p>미국 $200·그 외 $150의 근거, 목록통관과 일반통관 차이, 관부가세 계산과 한도 근처에서 세금을 피하는 요령을 정리했습니다.</p>
       </div>
