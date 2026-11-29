@@ -29,14 +29,22 @@ function lacks(name, obj, keys) {
 console.log('■ GA4 계측 개인정보 차단 테스트');
 
 /* ── 1. 이벤트 정의 ─────────────────────────────────────── */
-eq('이벤트 6종만 허용', analytics.EVENTS && Object.keys(analytics.EVENTS).sort(), [
-  'calculation_completed', 'calculator_view', 'guide_clicked',
+eq('이벤트 7종만 허용', analytics.EVENTS && Object.keys(analytics.EVENTS).sort(), [
+  'calculation_completed', 'calculator_view', 'family_link_click', 'guide_clicked',
   'preset_selected', 'related_calculator_clicked', 'result_shared'
 ]);
 eq('계산기 8종', analytics.CALCULATORS.length, 8);
 eq('가이드 17편', analytics.GUIDES.length, 17);
 ok('알 수 없는 이벤트는 차단', analytics.sanitize('user_salary_submitted', { salary: '54000000' }) === null);
 ok('이벤트 이름 오타도 차단', analytics.sanitize('calculator_veiw', { page_type: 'calculator' }) === null);
+eq('패밀리 링크 클릭은 상수 3개만', analytics.sanitize('family_link_click', {
+  from_site: 'thesilsok', to_site: 'silsokplus', placement: 'footer',
+  url: 'https://silsokplus.com/?q=연봉', email: 'beyond5913@gmail.com'
+}), { from_site: 'thesilsok', to_site: 'silsokplus', placement: 'footer' });
+ok('패밀리 링크 허용값 밖 사이트명 차단', (() => {
+  const r = analytics.sanitize('family_link_click', { from_site: 'thesilsok', to_site: 'evil.example' });
+  return !r || r.to_site === undefined;
+})());
 
 /* ── 2. 민감한 파라미터 이름 차단 ───────────────────────── */
 const leaky = analytics.sanitize('calculation_completed', {
@@ -187,6 +195,7 @@ if (!jsdomPkg) {
       <button id="splSaveImage">이미지 저장</button>
       <a href="/guides/year-end-tax-refund-checklist">가이드</a>
       <a href="/tools/mvno-phone-tco-calculator">계산기</a>
+      <a id="splFamilyLink" href="https://silsokplus.com" target="_blank" rel="noopener noreferrer" data-family-link="silsokplus"><b>Silsok+ 실속플러스</b><span>일상에 실속을 더하다.</span></a>
     </div></body></html>`, { url: 'https://thesilsok.com/tools/salary-2027-calculator?annual=54000000' });
   const { window } = dom;
   const sent2 = [];
@@ -220,6 +229,10 @@ if (!jsdomPkg) {
   links[1].click();
   eq('가이드 클릭 → guide_clicked', byName('guide_clicked')[0] && byName('guide_clicked')[0][2], { page_type: 'calculator', calculator: 'salary-2027', guide: 'year-end-tax-refund-checklist' });
   eq('계산기 클릭 → related_calculator_clicked', byName('related_calculator_clicked')[0] && byName('related_calculator_clicked')[0][2], { page_type: 'calculator', calculator: 'salary-2027', target: 'mvno-phone-tco' });
+  window.document.getElementById('splFamilyLink').click();
+  eq('패밀리 링크 클릭 → family_link_click(상수만)', byName('family_link_click')[0] && byName('family_link_click')[0][2], { from_site: 'thesilsok', to_site: 'silsokplus', placement: 'footer' });
+  ok('패밀리 링크 클릭이 다른 이벤트를 늘리지 않음', byName('guide_clicked').length === 1 && byName('related_calculator_clicked').length === 1);
+  lacks('패밀리 링크 이벤트에 URL·문구가 없다', JSON.stringify(byName('family_link_click')), ['https://', '일상에', 'silsokplus.com']);
   lacks('DOM 이벤트 전체에 금액 없음', JSON.stringify(sent2), ['61000000', '800,000', '54000000']);
 }
 

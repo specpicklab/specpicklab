@@ -49,6 +49,9 @@ copyDir(SRC, OUT);
 
 fs.writeFileSync(path.join(OUT, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
 
+/* Preview에만 응답 헤더 noindex를 건다(저장소 원본에는 _headers가 없다 → 운영 무영향). */
+fs.writeFileSync(path.join(OUT, '_headers'), '/*\n  X-Robots-Tag: noindex, nofollow\n');
+
 const files = [];
 (function walk(dir) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {

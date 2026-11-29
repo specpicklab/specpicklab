@@ -21,6 +21,7 @@
  *   result_shared            {page_type, calculator, method}
  *   related_calculator_clicked {page_type, calculator, target}
  *   guide_clicked            {page_type, calculator, guide}
+ *   family_link_click        {from_site, to_site, placement}
  */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {
@@ -64,8 +65,12 @@
     preset_selected: ['page_type', 'calculator', 'preset'],
     result_shared: ['page_type', 'calculator', 'method'],
     related_calculator_clicked: ['page_type', 'calculator', 'target'],
-    guide_clicked: ['page_type', 'calculator', 'guide']
+    guide_clicked: ['page_type', 'calculator', 'guide'],
+    family_link_click: ['from_site', 'to_site', 'placement']
   };
+
+  /* 패밀리 사이트 이동은 상수 두 값만 쓴다(자유 입력 없음). */
+  var FAMILY_SITES = ['thesilsok', 'silsokplus'];
 
   var ALLOWED_VALUES = {
     page_type: PAGE_TYPES,
@@ -73,14 +78,17 @@
     preset: ['a', 'b', 'c', 'd', 'default', 'reset', 'quick', 'custom', 'other'],
     calculator: CALCULATORS,
     guide: GUIDES,
-    target: CALCULATORS
+    target: CALCULATORS,
+    from_site: FAMILY_SITES,
+    to_site: FAMILY_SITES,
+    placement: ['footer']
   };
 
   /* 이름에 이런 단어가 들어간 파라미터는 이벤트 정의에 있어도 버린다. */
   var SENSITIVE_NAME = /(salary|income|wage|rent|tax|price|amount|fee|cost|spend|debt|loan|deposit|asset|money|won|budget|age|birth|phone|email|name|addr|device|subsid|value|query|search)/i;
 
   /* 위 정규식에 걸리는 단어가 들어 있지만 값이 고정 목록으로만 검증되는 키. */
-  var SAFE_KEYS = { page_type: 1, calculator: 1, guide: 1, target: 1, method: 1, preset: 1, inputs_changed: 1 };
+  var SAFE_KEYS = { page_type: 1, calculator: 1, guide: 1, target: 1, method: 1, preset: 1, inputs_changed: 1, from_site: 1, to_site: 1, placement: 1 };
 
   /* 값 자체가 금액·식별번호로 보이면 버린다(4자리 이상 숫자). */
   var NUMERIC_VALUE = /^[\d,.\-+ ]+$/;
@@ -259,6 +267,16 @@
           track('preset_selected', p2);
           return;
         }
+        var family = el.closest('[data-family-link]');
+        if (family) {
+          // 패밀리 사이트 이동 — 상수 값만 보낸다(사용자 입력·URL 파라미터 없음)
+          track('family_link_click', {
+            from_site: 'thesilsok',
+            to_site: 'silsokplus',
+            placement: family.getAttribute('data-family-placement') || 'footer'
+          });
+          return;
+        }
         var link = el.closest('a[href]');
         if (!link) { return; }
         var href = link.getAttribute('href') || '';
@@ -282,7 +300,7 @@
     }
 
     return {
-      version: '1.3.0',
+      version: '1.3.1',
       measurementId: id || '',
       enabled: validId(id),
       events: Object.keys(EVENTS),
