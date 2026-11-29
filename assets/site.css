@@ -156,6 +156,16 @@ footer.site-foot {
 .site-foot .sf-col a:hover { color: var(--brand); }
 .site-foot .sf-note { margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 12px; color: #6B7280; line-height: 1.7; }
 .site-foot .sf-copy { margin: 8px 0 0; font-size: 12px; color: #6B7280; }
+/* 패밀리 사이트 텍스트 링크 (한 줄, 장식 최소) */
+.site-foot .sf-family { margin: 12px 0 0; font-size: 12.5px; line-height: 1.6; }
+.site-foot .sf-family a { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; max-width: 100%; color: var(--ink-2); text-decoration: none; }
+.site-foot .sf-family a b { font-weight: 800; color: var(--dark); }
+.site-foot .sf-family .sf-family-slogan { color: #6B7280; }
+.site-foot .sf-family .sf-family-go { color: var(--brand); font-weight: 700; }
+.site-foot .sf-family a:hover b,
+.site-foot .sf-family a:hover .sf-family-slogan,
+.site-foot .sf-family a:hover .sf-family-go { color: var(--brand); }
+.site-foot .sf-family a:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 4px; }
 
 /* 소개 페이지 — 한글 보조 로고 */
 .about-brand-logo { display: block; width: auto; height: 46px; margin: 2px 0 18px; }

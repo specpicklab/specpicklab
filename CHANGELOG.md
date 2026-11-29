@@ -2,6 +2,23 @@
 
 더실속(thesilsok.com) 소스 변경 이력입니다. 배포는 Cloudflare Pages `thesilsok` 프로젝트에 wrangler(Pages:Edit 임시 토큰)로 직접 업로드하는 방식이며, Git 푸시로 자동 배포되지 않습니다.
 
+## Phase 1 (Preview 전용) — 2026-11-29 (패밀리 Footer 링크 · family_link_click 계측)
+
+브랜치: `phase1-family-footer` · **Preview 배포만** `family-preview.thesilsok.pages.dev` (Production/`thesilsok.com` 무변경)
+
+### 패밀리 사이트 링크
+- 32개 HTML 전체 Footer(`footer.site-foot`) `sf-note`와 `sf-copy` 사이에 한 줄 텍스트 링크 추가 — `Silsok+ 실속플러스` + `일상에 실속을 더하다.` + `→`, `https://silsokplus.com` (`target="_blank" rel="noopener noreferrer" data-family-link="silsokplus"`)
+- `assets/site.css`: `.sf-family` 규칙 추가(기존 에메랄드 `--brand` 토큰만 사용, 새 색·폰트 없음, 360/390/1280에서 줄바꿈·겉침 0)
+
+### GA4 계측(기존 개인정보 보호형 모듈 재사용)
+- `assets/analytics.js` v1.3.1: 화이트리스트에 `family_link_click {from_site, to_site, placement}` 추가 — 값은 상수(`thesilsok`/`silsokplus`/`footer`)만 허용, 사용자 입력·URL 파라미터·문구는 전송하지 않음. GA4 ID가 비어 있으면 기존과 동일하게 안전 noop
+- `tests/analytics.test.mjs`: 이벤트 7종·상수 화이트리스트·jsdom 클릭 3건 추가 (57/57 통과)
+
+### Preview 빌드
+- `tests/build-preview.mjs`: dist에만 `_headers`(`X-Robots-Tag: noindex, nofollow`)를 생성 — 저장소 원본에는 `_headers`가 없어 운영 수집에 영향 없음
+
+검증: Golden 224/224 · jsdom 47/47 · SEO 672/672 · UI 157/157 · analytics 57/57 · Preview 360/390/1280 Footer 겉침·잘림·가로넘침 0
+
 ## V1.2.3 — 2026-11-29 (운영 명의 '더실속 운영팀' + contact@thesilsok.com · Cloudflare Email Routing)
 
 ### 공개 명의 전환
