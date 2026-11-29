@@ -1,0 +1,4 @@
+# Preview 빌드 산출물·로컬 검증 캐시
+.preview-dist/
+.wrangler/
+node_modules/

@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SRC = path.resolve(HERE, '..');
 const OUT = path.resolve(process.argv[2] || path.join(SRC, '.preview-dist'));
-const SKIP = new Set(['.git', '.github', 'tests', 'node_modules', 'dist', '.preview-dist', 'CALCULATION_SPEC.md', 'CHANGELOG.md', 'ROADMAP.md']);
+const SKIP = new Set(['.git', '.github', 'tests', 'node_modules', 'dist', '.preview-dist', 'CALCULATION_SPEC.md', 'CHANGELOG.md', 'ROADMAP.md', 'SEO_AUDIT_V1.3.md']);
 const NOINDEX = '<meta name="robots" content="noindex, nofollow">';
 
 fs.rmSync(OUT, { recursive: true, force: true });
