@@ -2,137 +2,157 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://thesilsok.com/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://thesilsok.com/tools/mvno-phone-tco-calculator</loc>
-    <lastmod>2026-11-28</lastmod>
-    <priority>0.9</priority>
-  </url>
-  <url>
     <loc>https://thesilsok.com/tools/ac-electricity-calculator</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://thesilsok.com/tools/ai-roi-calculator</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://thesilsok.com/tools/freelancer-tax-calculator</loc>
-    <lastmod>2026-11-28</lastmod>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://thesilsok.com/tools/overseas-tax-calculator</loc>
-    <lastmod>2026-11-28</lastmod>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://thesilsok.com/tools/year-end-tax-calculator</loc>
-    <lastmod>2026-11-28</lastmod>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://thesilsok.com/tools/salary-2027-calculator</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://thesilsok.com/tools/kpass-transit-calculator</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://thesilsok.com/guides/mvno-switching-checklist</loc>
-    <lastmod>2026-11-28</lastmod>
-    <priority>0.8</priority>
+    <loc>https://thesilsok.com/tools/mvno-phone-tco-calculator</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://thesilsok.com/guides/electricity-saving-cashback</loc>
-    <lastmod>2026-11-28</lastmod>
-    <priority>0.8</priority>
+    <loc>https://thesilsok.com/tools/overseas-tax-calculator</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://thesilsok.com/guides/ai-subscription-audit</loc>
-    <lastmod>2026-11-28</lastmod>
-    <priority>0.8</priority>
+    <loc>https://thesilsok.com/tools/salary-2027-calculator</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://thesilsok.com/guides/freelancer-may-tax-refund</loc>
-    <lastmod>2026-11-28</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://thesilsok.com/guides/overseas-shopping-duty-free</loc>
-    <lastmod>2026-11-28</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://thesilsok.com/guides/mvno-self-activation-penalty</loc>
-    <lastmod>2026-11-28</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://thesilsok.com/guides/seasonal-electricity-tier-guide</loc>
-    <lastmod>2026-11-28</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://thesilsok.com/guides/ai-subscription-cost-cutting</loc>
-    <lastmod>2026-11-28</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://thesilsok.com/guides/hometax-simple-expense-refund</loc>
-    <lastmod>2026-11-28</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://thesilsok.com/guides/pccc-customs-clearance-cases</loc>
-    <lastmod>2026-11-28</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://thesilsok.com/guides/year-end-tax-refund-checklist</loc>
-    <lastmod>2026-11-28</lastmod>
-    <priority>0.8</priority>
+    <loc>https://thesilsok.com/tools/year-end-tax-calculator</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://thesilsok.com/guides/2027-salary-insurance-changes</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thesilsok.com/guides/2027-salary-take-home-table</loc>
+    <lastmod>2026-11-29</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://thesilsok.com/guides/2027-youth-tax-benefits-guide</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thesilsok.com/guides/ai-subscription-audit</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thesilsok.com/guides/ai-subscription-cost-cutting</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thesilsok.com/guides/electricity-saving-cashback</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thesilsok.com/guides/freelancer-may-tax-refund</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thesilsok.com/guides/hometax-simple-expense-refund</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thesilsok.com/guides/mvno-self-activation-penalty</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thesilsok.com/guides/mvno-switching-checklist</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thesilsok.com/guides/overseas-shopping-duty-free</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thesilsok.com/guides/pccc-customs-clearance-cases</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thesilsok.com/guides/pension-irp-tax-credit-2026</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thesilsok.com/guides/rent-tax-credit-card-ratio-2026</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thesilsok.com/guides/seasonal-electricity-tier-guide</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thesilsok.com/guides/selfbuy-mvno-vs-carrier-tco-24</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thesilsok.com/guides/year-end-tax-refund-checklist</loc>
+    <lastmod>2026-11-29</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://thesilsok.com/glossary</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://thesilsok.com/about</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://thesilsok.com/contact</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://thesilsok.com/privacy</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://thesilsok.com/terms</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <priority>0.3</priority>
   </url>
 </urlset>
