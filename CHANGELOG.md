@@ -2,6 +2,21 @@
 
 더실속(thesilsok.com) 소스 변경 이력입니다. 배포는 Cloudflare Pages `thesilsok` 프로젝트에 wrangler(Pages:Edit 임시 토큰)로 직접 업로드하는 방식이며, Git 푸시로 자동 배포되지 않습니다.
 
+## Phase 1 (운영 반영) — 2026-11-29 (패밀리 Footer 링크 + 이미지 사이트맵)
+
+브랜치 `phase1-family-footer`를 `main`에 병합해 **Production(`thesilsok.com`)**에 반영.
+
+### 패밀리 Footer 링크 (운영)
+- 32개 HTML Footer에 `Silsok+ 실속플러스 → https://silsokplus.com` (`data-family-link="silsokplus"`, Preview의 `noindex` 메타·헤더는 dist에만 있어 운영 HTML에는 없음)
+- `assets/analytics.js` v1.3.1 `family_link_click` 화이트리스트 이벤트
+
+### 이미지 사이트맵 (Google 이미지 검색)
+- `sitemap.xml`: `xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"` 선언 + 31개 `<url>` 전부에 `<image:image><image:loc>https://thesilsok.com/og-image.png</image:loc><image:title>…</image:title></image:image>` 추가(제목은 각 페이지 og:title 기준, ' | 더실속' 접미 제거)
+- SEO 672/672 유지(<loc> 31건, lastmod 31건 그대로)
+
+### 운영 설정
+- Cloudflare Scrape Shield **Email Address Obfuscation OFF** — 원본 HTML에 `contact@thesilsok.com` 평문 노출
+
 ## Phase 1 (Preview 전용) — 2026-11-29 (패밀리 Footer 링크 · family_link_click 계측)
 
 브랜치: `phase1-family-footer` · **Preview 배포만** `family-preview.thesilsok.pages.dev` (Production/`thesilsok.com` 무변경)
