@@ -287,6 +287,55 @@ for (const slug of SLUGS) {
   check('프리랜서 · 추가 납부 배지', clean(p.doc.querySelector('.spl-rec-price').textContent).indexOf('5월 추가 납부') === 0, p.doc.querySelector('.spl-rec-price').textContent);
 }
 
+/* ───────────── 7. 해외주식 v2 — 슬라이더·2열 요약·실효세율 전수 정합성 ───────────── */
+{
+  const IDS = ['splRealizedVal', 'splTaxBig', 'splNetBig', 'splDeduction', 'splEffRate',
+    'splCallout', 'splScaleMin', 'splScaleMid', 'splScaleMax'];
+  const stDoc = new JSDOM(read('overseas-stock-tax-calculator')).window.document;
+  const p = live('overseas-stock-tax-calculator');
+  const q = (d, id) => clean((d.getElementById(id) || {}).textContent);
+  for (const id of IDS) {
+    check('해외주식 v2 · ' + id + ' 초기 HTML = 실행 후', q(stDoc, id) === q(p.doc, id),
+      { static: q(stDoc, id), live: q(p.doc, id) });
+  }
+  const sw = (d, id) => String((d.getElementById(id) || {}).style ? d.getElementById(id).style.width : '');
+  check('해외주식 v2 · 비율 막대 초기 HTML = 실행 후',
+    sw(stDoc, 'splRatioNet') + '/' + sw(stDoc, 'splRatioTax') === sw(p.doc, 'splRatioNet') + '/' + sw(p.doc, 'splRatioTax'),
+    { static: sw(stDoc, 'splRatioNet') + '/' + sw(stDoc, 'splRatioTax'), live: sw(p.doc, 'splRatioNet') + '/' + sw(p.doc, 'splRatioTax') });
+  check('해외주식 v2 · 슬라이더 초기값 = 기본 실현손익',
+    p.doc.getElementById('splRealizedRange').value, '30000000');
+  check('해외주식 v2 · 안내 박스 초기 = 공제 초과분',
+    q(p.doc, 'splCallout') === '기본공제 초과분 27,500,000원에 대해 세금이 발생합니다.', q(p.doc, 'splCallout'));
+
+  /* 슬라이더 · 금액 칩 · 직접 입력 → 화면·요약·실효세율·PNG 모두 같이 움직인다 */
+  p.set('splRealizedRange', '10000000');
+  check('해외주식 v2 · 슬라이더 → 입력값 동기화',
+    clean(p.doc.getElementById('splRealized').value), '10,000,000');
+  check('해외주식 v2 · 슬라이더 → 납부세액/세후/실효세율',
+    [clean(p.doc.getElementById('splTaxBig').textContent), clean(p.doc.getElementById('splNetBig').textContent),
+      clean(p.doc.getElementById('splEffRate').textContent)].join('|'), '1,650,000원|8,350,000원|16.50%');
+  check('해외주식 v2 · 슬라이더 → 비율 막대',
+    sw(p.doc, 'splRatioNet') + '/' + sw(p.doc, 'splRatioTax'), '83.5%/16.5%');
+  const png = (p.png() || []).join(' ');
+  check('해외주식 v2 · 슬라이더 이동 후 PNG에 새 세액', hasAmount(png, '1650000'), { png: png.slice(0, 160) });
+  const copy = await p.copy();
+  check('해외주식 v2 · 슬라이더 이동 후 복사 텍스트 일치', hasAmount(copy, '1650000'), { copy });
+
+  p.set('splRealized', '60,000,000');
+  check('해외주식 v2 · 직접 입력 → 슬라이더 상한 확장',
+    p.doc.getElementById('splRealizedRange').max, '60000000');
+  check('해외주식 v2 · 직접 입력 → 눈금 갱신',
+    clean(p.doc.getElementById('splScaleMid').textContent) + '/' + clean(p.doc.getElementById('splScaleMax').textContent),
+    '3,000만원/6,000만원');
+  const chipBtn = p.doc.querySelector('#splQuickPresets [data-realized="50000000"]');
+  chipBtn.click();
+  check('해외주식 v2 · 칩 클릭 → 입력값·슬라이더',
+    clean(p.doc.getElementById('splRealized').value) + '/' + p.doc.getElementById('splRealizedRange').value,
+    '50,000,000/50000000');
+  check('해외주식 v2 · 칩 클릭 → 활성 칩 1개',
+    p.doc.querySelectorAll('#splQuickPresets .spl-chip.active').length, 1);
+}
+
 /* ───────────── 결과 ───────────── */
 console.log('--------------------------------------------------');
 console.log('UI 정합성 통과 ' + pass + ' / ' + (pass + fails.length));

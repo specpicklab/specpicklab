@@ -1,5 +1,5 @@
 /**
- * 더실속 V1.2 — 계산기 상호작용 시나리오 테스트 (jsdom, 47건)
+ * 더실속 V1.2 — 계산기 상호작용 시나리오 테스트 (jsdom, 110건)
  * ------------------------------------------------------------------
  * 실행: node tests/dom.test.mjs
  * 각 페이지를 불러와 입력을 바꿨을 때 결과가 기대대로 바뀌는지 확인한다.
@@ -234,6 +234,76 @@ function click(window, id) {
   check('해외주식 기본 과세표준', text('splBaseV'), '27,500,000원');
   check('해외주식 기본 지방소득세', text('splLocalTaxV'), '550,000원');
   check('해외주식 기본 절세 효과', text('splSimSaving'), '1,100,000원');
+
+  /* ── v2: 슬라이더 · 금액 칩 · 직접 입력 상호 동기화 + 요약 카드 ── */
+  const range = window.document.getElementById('splRealizedRange');
+  const segNet = window.document.getElementById('splRatioNet');
+  const segTax = window.document.getElementById('splRatioTax');
+  const chip = (v) => window.document.querySelector('#splQuickPresets [data-realized="' + v + '"]');
+  const activeChips = () => Array.prototype.filter.call(
+    window.document.getElementById('splQuickPresets').getElementsByTagName('button'),
+    (b) => b.className.indexOf('active') >= 0).map((b) => b.getAttribute('data-realized'));
+
+  check('슬라이더 기본 상한 3,000만', range.max, '30000000');
+  check('슬라이더 초기 위치 = 실현손익', range.value, '30000000');
+  check('슬라이더 눈금 시작 0원', text('splScaleMin'), '0원');
+  check('슬라이더 눈금 가운데 1,500만원', text('splScaleMid'), '1,500만원');
+  check('슬라이더 눈금 끝 3,000만원', text('splScaleMax'), '3,000만원');
+  check('요약 예상 납부세액', text('splTaxBig'), '6,050,000원');
+  check('요약 세후 실현수익', text('splNetBig'), '23,950,000원');
+  check('요약 기본공제 표기', text('splDeduction'), '250만 원');
+  check('요약 실효세율 20.17%', text('splEffRate'), '20.17%');
+  check('비율 막대 세후 수익 폭', segNet.style.width, '79.83%');
+  check('비율 막대 납부세액 폭', segTax.style.width, '20.17%');
+  check('공제 초과 안내 문구', text('splCallout'), '기본공제 초과분 27,500,000원에 대해 세금이 발생합니다.');
+  check('기본값 칩 3,000만 하나만 활성', activeChips().join(','), '30000000');
+
+  /* 슬라이더를 1,000만 원으로 → 입력값·요약·막대·칩 동기화 */
+  set(window, 'splRealizedRange', '10000000');
+  check('슬라이더 이동 → 실현손익 입력값', window.document.getElementById('splRealized').value, '10,000,000');
+  check('슬라이더 이동 → 납부세액 1,650,000', text('splTaxBig'), '1,650,000원');
+  check('슬라이더 이동 → 세후 수익 8,350,000', text('splNetBig'), '8,350,000원');
+  check('슬라이더 이동 → 실효세율 16.50%', text('splEffRate'), '16.50%');
+  check('슬라이더 이동 → 막대 83.50/16.50', segNet.style.width + '/' + segTax.style.width, '83.5%/16.5%');
+  check('슬라이더 이동 → 칩 1,000만 활성', activeChips().join(','), '10000000');
+  check('슬라이더 이동 → 공제 초과분 7,500,000', text('splCallout'), '기본공제 초과분 7,500,000원에 대해 세금이 발생합니다.');
+
+  /* 직접 입력이 슬라이더 상한을 늘린다 */
+  set(window, 'splRealized', '60,000,000');
+  check('직접 입력 6,000만 → 슬라이더 상한 확장', range.max, '60000000');
+  check('직접 입력 6,000만 → 슬라이더 위치', range.value, '60000000');
+  check('직접 입력 6,000만 → 눈금 끝 6,000만원', text('splScaleMax'), '6,000만원');
+  check('직접 입력 6,000만 → 눈금 가운데 3,000만원', text('splScaleMid'), '3,000만원');
+  check('직접 입력 6,000만 → 활성 칩 없음', activeChips().length, 0);
+
+  /* 칩이 슬라이더를 확장·이동시킨다 */
+  chip('50000000').click();
+  check('칩 5,000만 → 실현손익', window.document.getElementById('splRealized').value, '50,000,000');
+  check('칩 5,000만 → 슬라이더 상한 5,000만', range.max, '50000000');
+  check('칩 5,000만 → 슬라이더 위치', range.value, '50000000');
+  check('칩 5,000만 → 눈금 끝 5,000만원', text('splScaleMax'), '5,000만원');
+
+  /* 250만 원 이하 → 비과세 요약 */
+  chip('2500000').click();
+  check('칩 250만 → 납부세액 0원', text('splTaxBig'), '0원');
+  check('칩 250만 → 세후 수익 = 실현손익', text('splNetBig'), '2,500,000원');
+  check('칩 250만 → 실효세율 0.00%', text('splEffRate'), '0.00%');
+  check('칩 250만 → 비과세 안내', text('splCallout'), '기본공제 250만 원 이하라 납부할 세금이 없습니다.');
+  check('칩 250만 → 안내 박스 safe', text('splCallout') !== '' && window.document.getElementById('splCallout').className.indexOf('safe') >= 0, true);
+  check('칩 250만 → 막대 100% 세후 수익', segNet.style.width + '/' + segTax.style.width, '100%/0%');
+  check('칩 250만 → 슬라이더 기본 상한 복귀', range.max, '30000000');
+
+  /* 순손실 */
+  set(window, 'splRealized', '-5,000,000');
+  check('순손실 → 슬라이더 위치 0', range.value, '0');
+  check('순손실 → 납부세액 0원', text('splTaxBig'), '0원');
+  check('순손실 → 세후 수익 음수 표시', text('splNetBig'), '-5,000,000원');
+  check('순손실 → 실효세율 0.00%', text('splEffRate'), '0.00%');
+  check('순손실 → 막대 비움', segNet.style.width + '/' + segTax.style.width, '0%/0%');
+  check('순손실 → 안내 문구', text('splCallout'), '올해는 순손실이라 납부할 세금이 없습니다. 손실은 같은 해 이익과만 통산됩니다.');
+
+  set(window, 'splRealized', '30,000,000');
+  check('복귀 후 칩 3,000만 활성', activeChips().join(','), '30000000');
 
   set(window, 'splRealized', '2,500,000');
   check('250만 원 이하 비과세 표시', text('splWinner'), '납부할 세금이 없습니다');

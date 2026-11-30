@@ -868,7 +868,9 @@
       var localTax = floorTo(incomeTax * localRate, 1);
       return {
         profit: profit, taxBase: base, incomeTax: incomeTax, localTax: localTax,
-        totalTax: incomeTax + localTax, noTax: incomeTax + localTax === 0
+        totalTax: incomeTax + localTax, noTax: incomeTax + localTax === 0,
+        /* 세후 실현수익 = 실현손익 − 총 예상 납부세액 (요약 카드 표시용) */
+        netAfterTax: profit - incomeTax - localTax
       };
     }
 
@@ -925,6 +927,7 @@
       taxBase: before.taxBase, incomeRate: incomeRate, localRate: localRate,
       incomeTax: before.incomeTax, localTax: before.localTax, totalTax: before.totalTax,
       noTax: before.noTax, effectiveRate: effectiveRate,
+      netAfterTax: before.netAfterTax, excess: Math.max(0, realized - deduction),
       extra: extra, after: after, saving: saving,
       warnings: warnings, notes: notes, lines: lines,
       sources: sourceList([

@@ -235,7 +235,32 @@ ok('이벤트 6종 정의', ['calculator_view', 'calculation_completed', 'preset
   'result_shared', 'related_calculator_clicked', 'guide_clicked'].every((e) => an.indexOf(e) >= 0));
 ok('HTML에 하드코딩된 GA ID 없음', pages.every((p) => !/G-[A-Z0-9]{8,}/.test(read(p))));
 
-/* ── 8. 결과 PNG 카드 기준일 ──────────────────────────── */
+/* ── 8. 해외주식 v2 UI — 슬라이더·2열 요약 접근성·구성 ──── */
+group('해외주식 v2 UI');
+{
+  const rel = 'tools/overseas-stock-tax-calculator.html';
+  const h = read(rel);
+  ok(rel + ' 슬라이더 존재', /<input type="range" id="splRealizedRange"[^>]*>/.test(h));
+  ok(rel + ' 슬라이더 aria-label·aria-valuetext',
+    /id="splRealizedRange"[^>]*aria-label="[^"]+"/.test(h) && /id="splRealizedRange"[^>]*aria-valuetext="[^"]+"/.test(h));
+  ok(rel + ' 슬라이더 눈금 0/가운데/최대',
+    ['splScaleMin', 'splScaleMid', 'splScaleMax'].every((id) => h.indexOf('id="' + id + '"') >= 0));
+  const chips = ['0', '2500000', '5000000', '10000000', '20000000', '30000000', '50000000'];
+  ok(rel + ' 금액 칩 0원·250만~5,000만 7종', chips.every((v) => h.indexOf('data-realized="' + v + '"') >= 0),
+    chips.filter((v) => h.indexOf('data-realized="' + v + '"') < 0).join(','));
+  ok(rel + ' 2열 요약(예상 납부세액·세후 실현수익)', h.indexOf('id="splTaxBig"') >= 0 && h.indexOf('id="splNetBig"') >= 0);
+  ok(rel + ' 비율 막대 + 범례 점', /id="splRatioBar"[^>]*role="img"/.test(h)
+    && h.indexOf('class="lg-net"') >= 0 && h.indexOf('class="lg-tax"') >= 0);
+  ok(rel + ' 기본공제·실효세율 행', h.indexOf('id="splDeduction"') >= 0 && h.indexOf('id="splEffRate"') >= 0
+    && h.indexOf('실효세율') >= 0);
+  ok(rel + ' 공제 초과 안내 박스', /id="splCallout"/.test(h) && h.indexOf('기본공제 초과분') >= 0);
+  const ids = [...h.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+  ok(rel + ' 중복 id 없음', new Set(ids).size === ids.length,
+    ids.filter((v, i, a) => a.indexOf(v) !== i).join(','));
+  ok(rel + ' 결과 이미지 카드 지표 4칸 유지', (h.match(/class="spl-metric-v"/g) || []).length === 4);
+}
+
+/* ── 9. 결과 PNG 카드 기준일 ──────────────────────────── */
 group('결과 이미지 카드');
 for (const rel of tools) {
   const h = read(rel);

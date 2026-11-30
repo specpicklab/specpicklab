@@ -235,6 +235,19 @@ if (!jsdomPkg) {
   ok('패밀리 링크 클릭이 다른 이벤트를 늘리지 않음', byName('guide_clicked').length === 1 && byName('related_calculator_clicked').length === 1);
   lacks('패밀리 링크 이벤트에 URL·문구가 없다', JSON.stringify(byName('family_link_click')), ['https://', '일상에', 'silsokplus.com']);
   lacks('DOM 이벤트 전체에 금액 없음', JSON.stringify(sent2), ['61000000', '800,000', '54000000']);
+
+  /* v2 슬라이더: 드래그해도 금액·비율은 전송되지 않고 입력 개수만 집계된다 */
+  const slider = window.document.createElement('input');
+  slider.type = 'range';
+  slider.id = 'splRangeProbe';
+  slider.value = '10000000';
+  window.document.querySelector('.spl-calc-wrap').appendChild(slider);
+  slider.dispatchEvent(new window.Event('input', { bubbles: true }));
+  await new Promise((r) => setTimeout(r, 800));
+  const done2 = byName('calculation_completed');
+  eq('슬라이더 입력도 개수만 전송', done2[done2.length - 1] && done2[done2.length - 1][2],
+    { page_type: 'calculator', calculator: 'salary-2027', inputs_changed: '2' });
+  lacks('슬라이더 금액 미전송', JSON.stringify(sent2), ['10000000', '10,000,000', 'splRangeProbe']);
 }
 
 /* ── 결과 ───────────────────────────────────────────────── */
