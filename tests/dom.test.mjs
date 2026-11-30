@@ -230,10 +230,10 @@ function click(window, id) {
 {
   const { window, text, errors } = load('overseas-stock-tax-calculator');
   check('해외주식 초기 오류 없음', errors.length, 0);
-  check('해외주식 기본 예상 세액 6,050,000원', text('splWinner'), '예상 양도소득세 6,050,000원');
-  check('해외주식 기본 과세표준', text('splBaseV'), '27,500,000원');
-  check('해외주식 기본 지방소득세', text('splLocalTaxV'), '550,000원');
-  check('해외주식 기본 절세 효과', text('splSimSaving'), '1,100,000원');
+  check('해외주식 기본 예상 세액 550,000원', text('splWinner'), '예상 양도소득세 550,000원');
+  check('해외주식 기본 과세표준', text('splBaseV'), '2,500,000원');
+  check('해외주식 기본 지방소득세', text('splLocalTaxV'), '50,000원');
+  check('해외주식 기본 절세 효과', text('splSimSaving'), '550,000원');
 
   /* ── v2: 슬라이더 · 금액 칩 · 직접 입력 상호 동기화 + 요약 카드 ── */
   const range = window.document.getElementById('splRealizedRange');
@@ -245,18 +245,18 @@ function click(window, id) {
     (b) => b.className.indexOf('active') >= 0).map((b) => b.getAttribute('data-realized'));
 
   check('슬라이더 기본 상한 3,000만', range.max, '30000000');
-  check('슬라이더 초기 위치 = 실현손익', range.value, '30000000');
+  check('슬라이더 초기 위치 = 실현손익', range.value, '5000000');
   check('슬라이더 눈금 시작 0원', text('splScaleMin'), '0원');
   check('슬라이더 눈금 가운데 1,500만원', text('splScaleMid'), '1,500만원');
   check('슬라이더 눈금 끝 3,000만원', text('splScaleMax'), '3,000만원');
-  check('요약 예상 납부세액', text('splTaxBig'), '6,050,000원');
-  check('요약 세후 실현수익', text('splNetBig'), '23,950,000원');
+  check('요약 예상 납부세액', text('splTaxBig'), '550,000원');
+  check('요약 세후 실현수익', text('splNetBig'), '4,450,000원');
   check('요약 기본공제 표기', text('splDeduction'), '250만 원');
-  check('요약 실효세율 20.17%', text('splEffRate'), '20.17%');
-  check('비율 막대 세후 수익 폭', segNet.style.width, '79.83%');
-  check('비율 막대 납부세액 폭', segTax.style.width, '20.17%');
-  check('공제 초과 안내 문구', text('splCallout'), '기본공제 초과분 27,500,000원에 대해 세금이 발생합니다.');
-  check('기본값 칩 3,000만 하나만 활성', activeChips().join(','), '30000000');
+  check('요약 실효세율 11.00%', text('splEffRate'), '11.00%');
+  check('비율 막대 세후 수익 폭', segNet.style.width, '89%');
+  check('비율 막대 납부세액 폭', segTax.style.width, '11%');
+  check('공제 초과 안내 문구', text('splCallout'), '기본공제 초과분 2,500,000원에 대해 세금이 발생합니다.');
+  check('기본값 칩 500만 하나만 활성', activeChips().join(','), '5000000');
 
   /* 슬라이더를 1,000만 원으로 → 입력값·요약·막대·칩 동기화 */
   set(window, 'splRealizedRange', '10000000');

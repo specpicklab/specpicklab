@@ -303,9 +303,9 @@ for (const slug of SLUGS) {
     sw(stDoc, 'splRatioNet') + '/' + sw(stDoc, 'splRatioTax') === sw(p.doc, 'splRatioNet') + '/' + sw(p.doc, 'splRatioTax'),
     { static: sw(stDoc, 'splRatioNet') + '/' + sw(stDoc, 'splRatioTax'), live: sw(p.doc, 'splRatioNet') + '/' + sw(p.doc, 'splRatioTax') });
   check('해외주식 v2 · 슬라이더 초기값 = 기본 실현손익',
-    p.doc.getElementById('splRealizedRange').value, '30000000');
+    p.doc.getElementById('splRealizedRange').value, '5000000');
   check('해외주식 v2 · 안내 박스 초기 = 공제 초과분',
-    q(p.doc, 'splCallout') === '기본공제 초과분 27,500,000원에 대해 세금이 발생합니다.', q(p.doc, 'splCallout'));
+    q(p.doc, 'splCallout') === '기본공제 초과분 2,500,000원에 대해 세금이 발생합니다.', q(p.doc, 'splCallout'));
 
   /* 슬라이더 · 금액 칩 · 직접 입력 → 화면·요약·실효세율·PNG 모두 같이 움직인다 */
   p.set('splRealizedRange', '10000000');
