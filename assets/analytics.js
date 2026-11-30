@@ -224,6 +224,9 @@
 
     function init() {
       if (!doc || !doc.addEventListener) { return; }
+      /* 태그를 먼저 띄운다. GA4 가 page_view 를 자동으로 1회 보내므로,
+         이벤트가 없는 페이지(홈·가이드·약관)에서도 이 호출이 있어야 집계된다. */
+      loadGtag();
       var ctx = pageContext(pathname());
       var base = { page_type: ctx.page_type };
       if (ctx.calculator) { base.calculator = ctx.calculator; }
