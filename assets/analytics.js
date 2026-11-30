@@ -7,14 +7,19 @@
  *  2) 연봉·소득·세금·월세·기기값·지출 같은 민감 입력값은 파라미터 이름과
  *     값 양쪽에서 걸러낸다. 4자리 이상 숫자(금액)는 이름이 허용돼도 버린다.
  *  3) URL 쿼리스트링은 읽지 않는다. 페이지 식별은 경로(pathname)만 쓴다.
+ *     page_view 도 origin+pathname 으로만 보내고, 모든 이벤트의 기본
+ *     page_location 도 같은 값으로 덮어써 쿼리스트링(검색어·utm 등)이
+ *     GA4 로 나가지 않게 한다.
  *  4) GA4 측정 ID가 비어 있으면 네트워크 요청을 전혀 만들지 않는다(안전 비활성).
  *     MEASUREMENT_ID 에 "G-XXXXXXXXXX" 형식을 넣는 순간부터 동작한다.
+ *     현재 값: G-PJ63RD7FCL (더실속, GA4 계정 "실속 패밀리 (더실속·실속플러스)").
  *
  * 배포
  *   - 이 파일 하나만 고치면 전 페이지에 적용된다(<script src="/assets/analytics.js" defer>).
  *   - 페이지별로 다른 ID를 쓰려면 <meta name="ga4-measurement-id" content="G-..."> 를 둔다.
  *
  * 이벤트
+ *   page_view                {page_location, page_title}   ← 페이지당 1회(쿼리 없음)
  *   calculator_view          {page_type, calculator}
  *   calculation_completed    {page_type, calculator, inputs_changed}
  *   preset_selected          {page_type, calculator, preset}
@@ -39,7 +44,7 @@
   'use strict';
 
   /* ── 설정 ─────────────────────────────────────────────── */
-  var MEASUREMENT_ID = ''; /* 예: 'G-AB12CD34EF' — 빈 값이면 전송하지 않음 */
+  var MEASUREMENT_ID = 'G-PJ63RD7FCL'; /* 더실속 GA4 웹 스트림 — 빈 값이면 전송하지 않음 */
   var MAX_PARAM_LEN = 40;
   var MAX_QUEUE = 50;
 
@@ -180,6 +185,18 @@
       return '/';
     }
 
+    /** 쿼리스트링·해시를 뺀 페이지 주소. 예: https://thesilsok.com/tools/salary-2027-calculator */
+    function cleanLocation() {
+      var loc = (win && win.location) || (doc && doc.location) || {};
+      var origin = loc.origin || (loc.protocol && loc.host ? loc.protocol + '//' + loc.host : 'https://thesilsok.com');
+      return origin + String(loc.pathname || '/').split('?')[0].split('#')[0];
+    }
+
+    function pageTitle() {
+      var t = (doc && doc.title) || '';
+      return String(t).trim().slice(0, 100);
+    }
+
     function loadGtag() {
       if (loaded || !validId(id) || !win || !doc) { return; }
       loaded = true;
@@ -188,7 +205,14 @@
         win.gtag = function () { win.dataLayer.push(arguments); };
       }
       win.gtag('js', new Date());
-      win.gtag('config', id, { send_page_view: false, anonymize_ip: true });
+      /* send_page_view:false → 자동 page_view 를 끄고 아래 sendPageView() 한 번만 보낸다.
+         page_location/page_title 을 여기서 고정해, 이후 모든 이벤트의 기본값도 쿼리 없는 주소가 된다. */
+      win.gtag('config', id, {
+        send_page_view: false,
+        anonymize_ip: true,
+        page_location: cleanLocation(),
+        page_title: pageTitle()
+      });
       var s = doc.createElement('script');
       s.async = true;
       s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
@@ -212,6 +236,16 @@
       return clean;
     }
 
+    /** page_view 1회 전송. 측정 ID가 없으면 아무 것도 하지 않는다. */
+    function sendPageView() {
+      if (!validId(id) || !win) { return null; }
+      loadGtag();
+      if (typeof win.gtag !== 'function') { return null; }
+      var payload = { page_location: cleanLocation(), page_title: pageTitle() };
+      win.gtag('event', 'page_view', payload);
+      return payload;
+    }
+
     /** 계산기 입력 변화 수를 20 이하 정수 문자열로 만든다. */
     function countInputs(n) { return String(Math.max(0, Math.min(20, Number(n) || 0))); }
 
@@ -220,6 +254,9 @@
       var ctx = pageContext(pathname());
       var base = { page_type: ctx.page_type };
       if (ctx.calculator) { base.calculator = ctx.calculator; }
+
+      /* 페이지뷰는 페이지당 정확히 1회(자동 page_view 는 config 에서 꺼 둠) */
+      sendPageView();
 
       if (ctx.page_type === 'calculator') {
         track('calculator_view', base);
@@ -307,6 +344,7 @@
       calculators: CALCULATORS.slice(),
       guides: GUIDES.slice(),
       track: track,
+      sendPageView: sendPageView,
       sanitize: sanitize,
       pageContext: pageContext,
       countInputs: countInputs,

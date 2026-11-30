@@ -230,10 +230,10 @@ group('계측');
 const an = read('assets/analytics.js');
 ok('analytics.js 존재·전 페이지 로드', pages.filter((p) => p !== VERIFY_FILE)
   .every((p) => read(p).indexOf('/assets/analytics.js') >= 0));
-ok('측정 ID 기본값 비어 있음', /var MEASUREMENT_ID = '';/.test(an));
+ok('측정 ID가 더실속 GA4 스트림으로 설정됨', /var MEASUREMENT_ID = 'G-PJ63RD7FCL';/.test(an));
 ok('이벤트 6종 정의', ['calculator_view', 'calculation_completed', 'preset_selected',
   'result_shared', 'related_calculator_clicked', 'guide_clicked'].every((e) => an.indexOf(e) >= 0));
-ok('HTML에 하드코딩된 GA ID 없음', pages.every((p) => !/G-[A-Z0-9]{8,}/.test(read(p))));
+ok('HTML에 하드코딩된 GA ID 없음(analytics.js 한 곳에서만)', pages.every((p) => !/G-[A-Z0-9]{8,}/.test(read(p))));
 
 /* ── 8. 해외주식 v2 UI — 슬라이더·2열 요약 접근성·구성 ──── */
 group('해외주식 v2 UI');
