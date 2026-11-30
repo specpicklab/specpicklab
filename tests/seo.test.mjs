@@ -13,7 +13,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
 const BASE = 'https://thesilsok.com';
 const VERIFY_FILE = 'navercf0f7a5ad4dceba4df3a67be17f16923.html';
-const SKIP_DIRS = new Set(['.git', '.github', 'tests', 'node_modules', '.preview-dist', '.wrangler']);
+const SKIP_DIRS = new Set(['.git', '.github', 'tests', 'node_modules', '.preview-dist', '.prod-dist', '.wrangler']);
 
 let pass = 0, fail = 0;
 const failures = [];
