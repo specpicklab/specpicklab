@@ -304,6 +304,23 @@ function findHtml(rel) {
   return read(rel);
 }
 
+/* ── 11. 문서 무결성 — 잘린 HTML·FAQ 동기화 ────────────── */
+group('문서 무결성');
+for (const rel of pages) {
+  if (rel === VERIFY_FILE) { continue; }
+  const h = read(rel);
+  ok(rel + ' </html> 1개로 종료', h.trimEnd().endsWith('</html>') && (h.match(/<\/html>/g) || []).length === 1);
+}
+for (const rel of tools) {
+  const h = read(rel);
+  const faq = jsonld(h).find((o) => o && o['@type'] === 'FAQPage');
+  if (!faq) { continue; }
+  const visible = stripTags(h);
+  ok(rel + ' FAQ 질문이 본문에 그대로 존재(구조화 데이터 일치)', faq.mainEntity.length >= 2
+    && faq.mainEntity.every((q) => visible.indexOf(q.name.replace(/\s+/g, ' ')) >= 0),
+    faq.mainEntity.filter((q) => visible.indexOf(q.name.replace(/\s+/g, ' ')) < 0).map((q) => q.name).join(' | '));
+}
+
 /* ── 결과 ─────────────────────────────────────────────── */
 console.log('\n# --------------------------------------------------');
 if (fail) {
