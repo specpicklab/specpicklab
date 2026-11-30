@@ -2,3 +2,4 @@
 .preview-dist/
 .wrangler/
 node_modules/
+.prod-dist/

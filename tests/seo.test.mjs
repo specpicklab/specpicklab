@@ -202,7 +202,7 @@ ok('sitemap 누락 0', indexable.every((u) => locs.indexOf(u) >= 0), indexable.f
 ok('sitemap 초과 0', locs.every((u) => indexable.indexOf(u) >= 0), locs.filter((u) => indexable.indexOf(u) < 0).join(','));
 ok('sitemap 404·인증파일 제외', locs.every((u) => u.indexOf('/404') < 0 && u.indexOf(VERIFY_FILE.replace('.html', '')) < 0));
 ok('sitemap https만', locs.every((u) => u.startsWith('https://thesilsok.com/')));
-ok('sitemap lastmod 2026-11-29', (sitemap.match(/<lastmod>/g) || []).length === locs.length && /<lastmod>2026-11-29<\/lastmod>/.test(sitemap));
+ok('sitemap lastmod 2026-11-30', (sitemap.match(/<lastmod>/g) || []).length === locs.length && /<lastmod>2026-11-30<\/lastmod>/.test(sitemap));
 
 const rss = read('rss.xml');
 const items = [...rss.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => m[1]);
@@ -266,6 +266,59 @@ for (const rel of tools) {
   const h = read(rel);
   ok(rel + ' 적용 기준일 표기', /var BASIS = "적용 기준 2026\.11\.29"/.test(h));
   ok(rel + ' 카드에 브랜드', /thesilsok\.com/.test(h));
+}
+
+/* ── 10. 검색 의도 분리 — 계산기(tool) vs 가이드(info) ──── */
+group('검색 의도 분리');
+const INFO_MARK = /총정리|체크리스트|방법|가이드|정리법|절차|사례/;
+for (const rel of tools) {
+  const t = read(rel).match(/<title>([\s\S]*?)<\/title>/)[1];
+  ok(rel + ' 계산기 제목에 도구 의도(계산)', /계산/.test(t), t);
+  ok(rel + ' 계산기 제목에 정보형 마커 없음', !INFO_MARK.test(t), t);
+}
+for (const rel of guides) {
+  const t = read(rel).match(/<title>([\s\S]*?)<\/title>/)[1];
+  ok(rel + ' 가이드 제목에 계산기 없음(카니벌라이제이션 방지)', t.indexOf('계산기') < 0, t);
+}
+
+const mapFile = path.join(ROOT, 'docs/seo/keyword-map.json');
+ok('docs/seo/keyword-map.json 존재', fs.existsSync(mapFile));
+if (fs.existsSync(mapFile)) {
+  const km = JSON.parse(fs.readFileSync(mapFile, 'utf8'));
+  const rows = km.pages || [];
+  const targets = pages.filter((p) => p !== VERIFY_FILE);
+  ok('키워드 맵 페이지 수 일치', rows.length === targets.length, rows.length + ' vs ' + targets.length);
+  ok('키워드 맵 페이지 누락 0', targets.every((p) => rows.some((r) => r.path === p)),
+    targets.filter((p) => !rows.some((r) => r.path === p)).join(','));
+  const prims = rows.map((r) => r.primary);
+  ok('주 키워드 중복 0건', new Set(prims).size === prims.length,
+    prims.filter((v, i, a) => a.indexOf(v) !== i).join(','));
+  const notInPage = rows.filter((r) => r.path !== VERIFY_FILE
+    && (findHtml(r.path) || '').indexOf(r.primary) < 0);
+  ok('주 키워드가 제목·본문에 존재', notInPage.length === 0, notInPage.map((r) => r.path).slice(0, 5).join(','));
+  ok('계산기↔가이드 상호 연결', rows.filter((r) => r.linked).every((r) =>
+    (findHtml(r.path) || '').indexOf('/' + r.linked.replace(/\.html$/, '')) >= 0));
+}
+function findHtml(rel) {
+  if (!rel || rel === VERIFY_FILE) { return ''; }
+  return read(rel);
+}
+
+/* ── 11. 문서 무결성 — 잘린 HTML·FAQ 동기화 ────────────── */
+group('문서 무결성');
+for (const rel of pages) {
+  if (rel === VERIFY_FILE) { continue; }
+  const h = read(rel);
+  ok(rel + ' </html> 1개로 종료', h.trimEnd().endsWith('</html>') && (h.match(/<\/html>/g) || []).length === 1);
+}
+for (const rel of tools) {
+  const h = read(rel);
+  const faq = jsonld(h).find((o) => o && o['@type'] === 'FAQPage');
+  if (!faq) { continue; }
+  const visible = stripTags(h);
+  ok(rel + ' FAQ 질문이 본문에 그대로 존재(구조화 데이터 일치)', faq.mainEntity.length >= 2
+    && faq.mainEntity.every((q) => visible.indexOf(q.name.replace(/\s+/g, ' ')) >= 0),
+    faq.mainEntity.filter((q) => visible.indexOf(q.name.replace(/\s+/g, ' ')) < 0).map((q) => q.name).join(' | '));
 }
 
 /* ── 결과 ─────────────────────────────────────────────── */
