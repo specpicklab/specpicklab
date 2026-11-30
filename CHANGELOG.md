@@ -2,6 +2,30 @@
 
 더실속(thesilsok.com) 소스 변경 이력입니다. 배포는 Cloudflare Pages `thesilsok` 프로젝트에 wrangler(Pages:Edit 임시 토큰)로 직접 업로드하는 방식이며, Git 푸시로 자동 배포되지 않습니다.
 
+## V1.5 (Preview 전용) — 2026-11-30 (구글·네이버 SEO 고도화 — 검색 의도 분리·2027 시즌 정합성)
+
+브랜치 `v1.5-seo-2027` · **Preview만** `seo-preview.thesilsok.pages.dev`(전 페이지 `noindex, nofollow` + `X-Robots-Tag`) · Production/`thesilsok.com` 무변경. 상세: `docs/seo/audit-2026-11-30.md`
+
+### P0 기술 SEO
+- **계산기 8종 → 9종** 홈 Title 정정(v1.4 해외주식 계산기 누락).
+- H1 텍스트 붙음 정리(`<br>` 앞 공백) — 해외직구·프리랜서·알뜰폰 계산기 등. 홈 H1·용어사전 H1 포함.
+- 검색 결과 사이트 이름: `WebSite.name` `더실속 (TheSilsok)` → **`더실속`**, 기존 표기는 `alternateName`으로 이동.
+- sitemap `lastmod` 2026-11-30 갱신(URL 증감 없음). 미리보기 빌드에서 `docs/` 제외.
+
+### P1 의도 분리
+- 계산기 9종 Title/H1을 **도구·행동형**(`~계산기`)으로, 가이드 17편 Title을 **정보형**(`~방법·조건·절차·사례·총정리`)으로 분리. 계산기↔가이드 Title 키워드 중복 0.
+- `docs/seo/keyword-map.md`·`keyword-map.json`(33페이지 주·보조 키워드·의도·상호 연결) 신설, `tests/seo.test.mjs` 「검색 의도 분리」 41건으로 강제.
+- GSC·네이버 CSV는 저장소에 없어 순위를 추정하지 않음 → `docs/seo/README.md`에 드롭 경로(`docs/seo/gsc-queries.csv`)와 분석 순서 문서화.
+
+### P2 2027 시즌
+- **월세 세액공제 한도 1,200만 → 1,400만 원**(2026.11.30 국회 조세소위 의결, 본회의 전 = **미확정** 표기) 반영. 2026년 귀속은 현행 1,000만 원 유지.
+- "2026년 귀속 vs 2027년 적용 vs 세제개편안(미확정)" 연도 기준 안내 블록을 계산기 2종·가이드 2편에 삽입, 기준일 `2026년 11월 30일 (확인일 2026-11-30)`.
+- 가이드 13편 '같이 보면 좋은' 카드에 짝 계산기 카드 추가(양방향 링크).
+
+### 테스트
+Golden **288/288** · jsdom **110/110** · UI **196/196** · SEO **738/738**(+41) · GA4 **60/60** = **1,392/1,392**
+미리보기 감사 `docs/seo/audit.mjs --expect-noindex` 23/23, Playwright 모바일 32페이지 콘솔 오류 0·깨진 링크 0.
+
 ## V1.4.1 (Preview 전용) — 2026-11-30 (해외주식 양도세 계산기 v2 UI — 슬라이더·2열 요약·실효세율)
 
 브랜치 `v1.4-overseas-tax` · **Preview 재배포만** `v1-4-preview.thesilsok.pages.dev` · Production/`thesilsok.com` 무변경. 사용자 UI 레퍼런스 `IMG_1448`을 사이트 라이트 테마로 옮겨 반영.
