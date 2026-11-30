@@ -168,26 +168,12 @@ const s10 = JSON.stringify(live.debug().sent);
 lacks('필드 전체 투입 시 금액 미전송', r10, ['54000000', '9600000', '24000000', '12000000', '6000000', '3000000', '1403600', '69000', '450000']);
 lacks('전송 로그 전체에 민감값 없음', s10, ['54000000', '800000', '9600000', '24000000', '1403600', '450000']);
 
-/* ── 10. page_view: 페이지당 1회, 쿼리스트링 없이 ─────── */
-const pvSent = [];
-const pvWin = {
-  gtag: function () { pvSent.push(Array.prototype.slice.call(arguments)); },
-  location: { origin: 'https://thesilsok.com', pathname: '/tools/salary-2027-calculator' }
-};
-const pvInst = analytics.create({ window: pvWin, document: null, measurementId: 'G-AB12CD34EF' });
-const pvPayload = pvInst.sendPageView();
-eq('page_view 는 origin+pathname 만', pvPayload, {
-  page_location: 'https://thesilsok.com/tools/salary-2027-calculator', page_title: ''
-});
-ok('page_view gtag event 1건', pvSent.filter((a) => a[0] === 'event' && a[1] === 'page_view').length === 1);
-lacks('page_view 에 쿼리·검색어 없음', JSON.stringify(pvSent), ['?', 'annual', 'search']);
-ok('ID 없으면 page_view 도 전송 안 함', analytics.create({ window: pvWin, document: null, measurementId: '' }).sendPageView() === null);
-const pvQWin = {
-  gtag: function () {},
-  location: { origin: 'https://thesilsok.com', pathname: '/guides/' + 'x', search: '?q=연봉5,400만' }
-};
-const pvQ = analytics.create({ window: pvQWin, document: null, measurementId: 'G-AB12CD34EF' }).sendPageView();
-lacks('location.search 는 page_location 에 섞이지 않는다', pvQ, ['?', 'q=', '연봉']);
+/* ── 10. page_view 중복 전송 금지 ──────────────────────── */
+const anSrc = nodeRequire('node:fs').readFileSync(new URL('../assets/analytics.js', import.meta.url), 'utf8');
+ok('page_view 를 직접 보내는 함수 없음', anSrc.indexOf('sendPageView') < 0);
+ok('gtag 로 page_view 이벤트를 직접 전송하지 않음', !/gtag\('event',\s*'page_view'/.test(anSrc));
+ok('보내는 이벤트 이름이 화이트리스트 7종뿐', ['calculator_view', 'calculation_completed', 'preset_selected', 'result_shared', 'related_calculator_clicked', 'guide_clicked', 'family_link_click'].every((e) => anSrc.indexOf("'" + e + "'") >= 0));
+ok('page_location·page_title 파라미터를 만들지 않음', anSrc.indexOf('page_location') < 0 && anSrc.indexOf('page_title') < 0);
 
 /* ── 11. 자유 문자열 길이 제한 ──────────────────────────── */
 const long = analytics.sanitize('preset_selected', { page_type: 'calculator', preset: 'a', calculator: 'ai-roi' });
@@ -225,10 +211,7 @@ if (!jsdomPkg) {
   const inst = analytics.create({ window, document: window.document, measurementId: 'G-AB12CD34EF' });
   inst.init();
   const byName = (n) => sent2.filter((a) => a[0] === 'event' && a[1] === n);
-  ok('페이지뷰는 페이지당 1건', byName('page_view').length === 1, 'n=' + byName('page_view').length);
-  eq('페이지뷰 주소에 쿼리 없음', byName('page_view')[0] && byName('page_view')[0][2], {
-    page_location: 'https://thesilsok.com/tools/salary-2027-calculator', page_title: ''
-  });
+  ok('페이지뷰를 직접 중복 전송하지 않음', byName('page_view').length === 0, 'n=' + byName('page_view').length);
   ok('계산기 방문 이벤트 자동 발생', byName('calculator_view').length === 1);
   eq('방문 이벤트 파라미터', byName('calculator_view')[0] && byName('calculator_view')[0][2], { page_type: 'calculator', calculator: 'salary-2027' });
 
