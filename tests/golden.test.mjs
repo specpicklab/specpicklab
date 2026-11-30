@@ -423,7 +423,86 @@ eq('K패스 음수 클램프', engine.kpass({ spend: -100 }).spend, 0);
 truthy('K패스 최대값 유한값', Number.isFinite(engine.kpass({ spend: 2000000, rides: 400 }).refund));
 lte('K패스 환급 ≤ 이용금액', engine.kpass({ spend: 200000, rides: 100 }).refund, 200000);
 
-/* ═══════════════════════════ 10. 정책 데이터 스키마 ═══════════════════════════ */
+/* ═══════════════════════════ 10. 해외주식 양도소득세 ═══════════════════════════ */
+/* 손계산: 3,000만 − 250만 = 2,750만 / 20% = 550만 / 지방세 55만 / 합계 605만 */
+const os1 = engine.overseasStock({ mode: 'simple', realized: 30000000, extraGain: -5000000 });
+eq('해외주식 실현손익', os1.realized, 30000000);
+eq('해외주식 기본공제 250만', os1.deduction, 2500000);
+eq('해외주식 과세표준 27,500,000', os1.taxBase, 27500000);
+eq('해외주식 양도소득세 20% = 5,500,000', os1.incomeTax, 5500000);
+eq('해외주식 지방소득세 10% = 550,000', os1.localTax, 550000);
+eq('해외주식 총세액 6,050,000', os1.totalTax, 6050000);
+eq('해외주식 비과세 아님', os1.noTax, false);
+near('해외주식 실효세율 20.17%', os1.effectiveRate, 6050000 / 30000000, 1e-9);
+eq('해외주식 손실통산 후 과세표준 22,500,000', os1.after.taxBase, 22500000);
+eq('해외주식 손실통산 후 세액 4,950,000', os1.after.totalTax, 4950000);
+eq('해외주식 절세 효과 1,100,000', os1.saving, 1100000);
+eq('해외주식 계산 과정 6단계', os1.lines.length, 6);
+eq('해외주식 계산 과정 마지막이 총액', os1.lines[5].label, '총 예상 납부세액');
+truthy('해외주식 출처 카드 존재', os1.sources.length >= 6, os1.sources.length);
+
+/* 참고 예시: 69,440,439 − 2,500,000 = 66,940,439 (Toss 화면과 같은 입력) */
+const osRef = engine.overseasStock({ realized: 69440439 });
+eq('해외주식 참고 과세표준 66,940,439', osRef.taxBase, 66940439);
+eq('해외주식 참고 소득세 13,388,087', osRef.incomeTax, 13388087);
+eq('해외주식 참고 지방세 1,338,808', osRef.localTax, 1338808);
+eq('해외주식 참고 총세액 14,726,895', osRef.totalTax, 14726895);
+
+/* 경계: 250만 원 */
+eq('해외주식 250만 정확히 → 세액 0', engine.overseasStock({ realized: 2500000 }).totalTax, 0);
+eq('해외주식 250만 정확히 → 비과세', engine.overseasStock({ realized: 2500000 }).noTax, true);
+eq('해외주식 250만 초과 1원 → 과세표준 1', engine.overseasStock({ realized: 2500001 }).taxBase, 1);
+eq('해외주식 250만 초과 1원 → 세액 0(원 미만 절사)', engine.overseasStock({ realized: 2500001 }).totalTax, 0);
+eq('해외주식 260만 → 과세표준 10만', engine.overseasStock({ realized: 2600000 }).taxBase, 100000);
+eq('해외주식 260만 → 세액 22,000', engine.overseasStock({ realized: 2600000 }).totalTax, 22000);
+eq('해외주식 원 미만 절사(과세표준 5원 → 1원)', engine.overseasStock({ realized: 2500005 }).totalTax, 1);
+eq('해외주식 남은 기본공제 500만', engine.overseasStock({ realized: 2000000 }).gapToDeduction, 500000);
+
+/* 손실 */
+const osLoss = engine.overseasStock({ realized: -5000000 });
+eq('해외주식 순손실 과세표준 0', osLoss.taxBase, 0);
+eq('해외주식 순손실 세액 0', osLoss.totalTax, 0);
+eq('해외주식 순손실 남은 공제 750만', osLoss.gapToDeduction, 7500000);
+truthy('해외주식 손실 이월 없음 경고', osLoss.warnings.join(' ').indexOf('이월') >= 0);
+
+/* 상세 입력: 4,000만 − 3,000만 − 15만 = 985만 / 과세표준 735만 / 세액 161.7만 */
+const osDet = engine.overseasStock({ mode: 'detailed', sales: 40000000, cost: 30000000, expenses: 150000 });
+eq('해외주식 상세 실현손익 9,850,000', osDet.realized, 9850000);
+eq('해외주식 상세 과세표준 7,350,000', osDet.taxBase, 7350000);
+eq('해외주식 상세 총세액 1,617,000', osDet.totalTax, 1617000);
+eq('해외주식 상세 필요경비 반영', osDet.lines[2].value, -150000);
+eq('해외주식 상세 매도금액 반영', osDet.lines[0].value, 40000000);
+const osDetLoss = engine.overseasStock({ mode: 'detailed', sales: 10000000, cost: 15000000 });
+eq('해외주식 상세 손실 -5,000,000', osDetLoss.realized, -5000000);
+eq('해외주식 상세 손실 세액 0', osDetLoss.totalTax, 0);
+
+/* 시뮬레이션: 통산으로 과세표준 0까지 */
+const osZero = engine.overseasStock({ realized: 30000000, extraGain: -27500000 });
+eq('해외주식 통산 후 실현손익 250만', osZero.after.profit, 2500000);
+eq('해외주식 통산 후 과세표준 0', osZero.after.taxBase, 0);
+eq('해외주식 통산 절세 전액 6,050,000', osZero.saving, 6050000);
+/* 시뮬레이션: 추가 이익 */
+const osUp = engine.overseasStock({ realized: 30000000, extraGain: 10000000 });
+eq('해외주식 추가 이익 과세표준 37,500,000', osUp.after.taxBase, 37500000);
+eq('해외주식 추가 이익 총세액 8,250,000', osUp.after.totalTax, 8250000);
+eq('해외주식 추가 이익 세액 증가 -2,200,000', osUp.saving, -2200000);
+/* 시뮬레이션: 손실이 남아도 세금은 0 밑으로 내려가지 않는다 */
+eq('해외주식 과도한 손실에도 음수 세액 없음', engine.overseasStock({ realized: 3000000, extraGain: -50000000 }).after.totalTax, 0);
+
+/* 3억 원 초과도 22% 단일 (25%는 국내 대주주) */
+const osBig = engine.overseasStock({ realized: 1000000000 });
+eq('해외주식 10억 소득세 199,500,000', osBig.incomeTax, 199500000);
+eq('해외주식 10억 지방세 19,950,000', osBig.localTax, 19950000);
+eq('해외주식 10억 총세액 219,450,000', osBig.totalTax, 219450000);
+
+/* 빈값·0·음수·최대값 */
+truthy('해외주식 빈 입력 NaN 없음', Number.isFinite(engine.overseasStock({}).totalTax));
+eq('해외주식 0원 세액 0', engine.overseasStock({}).totalTax, 0);
+eq('해외주식 음수 매도 클램프', engine.overseasStock({ sales: -100 }).sales, 0);
+truthy('해외주식 최대값 유한값', Number.isFinite(engine.overseasStock({ realized: 100000000000, extraGain: -100000000000 }).totalTax));
+lte('해외주식 지방세 ≤ 소득세의 10%', os1.localTax, os1.incomeTax * 0.1);
+
+/* ═══════════════════════════ 11. 정책 데이터 스키마 ═══════════════════════════ */
 const schema = ['value', 'unit', 'effectiveFrom', 'effectiveTo', 'verificationStatus', 'policyStatus', 'source', 'lastVerifiedAt'];
 const required = ['value', 'unit', 'verificationStatus', 'policyStatus', 'source', 'lastVerifiedAt'];
 let checked = 0, bad = [];

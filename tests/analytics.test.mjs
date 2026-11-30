@@ -33,7 +33,7 @@ eq('이벤트 7종만 허용', analytics.EVENTS && Object.keys(analytics.EVENTS)
   'calculation_completed', 'calculator_view', 'family_link_click', 'guide_clicked',
   'preset_selected', 'related_calculator_clicked', 'result_shared'
 ]);
-eq('계산기 8종', analytics.CALCULATORS.length, 8);
+eq('계산기 9종', analytics.CALCULATORS.length, 9);
 eq('가이드 17편', analytics.GUIDES.length, 17);
 ok('알 수 없는 이벤트는 차단', analytics.sanitize('user_salary_submitted', { salary: '54000000' }) === null);
 ok('이벤트 이름 오타도 차단', analytics.sanitize('calculator_veiw', { page_type: 'calculator' }) === null);
@@ -128,6 +128,7 @@ eq('홈', analytics.pageContext('/'), { page_type: 'hub' });
 eq('용어사전', analytics.pageContext('/glossary'), { page_type: 'glossary' });
 eq('약관', analytics.pageContext('/terms'), { page_type: 'legal' });
 eq('모르는 계산기', analytics.pageContext('/tools/secret-calculator'), { page_type: 'calculator', calculator: null });
+eq('해외주식 양도세 계산기 경로', analytics.pageContext('/tools/overseas-stock-tax-calculator'), { page_type: 'calculator', calculator: 'overseas-stock-tax' });
 
 /* ── 8. 측정 ID 없으면 네트워크 0 ───────────────────────── */
 const noNet = analytics.create({ window: {}, document: null, measurementId: '' });

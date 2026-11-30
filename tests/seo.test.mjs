@@ -2,7 +2,7 @@
  * 더실속 V1.3 — SEO·콘텐츠 정합성 테스트
  * ------------------------------------------------------------------
  * 실행: node tests/seo.test.mjs
- *   - 31개 페이지의 메타·구조화 데이터·내부 링크·피드·색인 설정을 문서 기준으로 검증한다.
+ *   - 33개 페이지의 메타·구조화 데이터·내부 링크·피드·색인 설정을 문서 기준으로 검증한다.
  *   - 외부 의존성 없음(파일만 읽는다).
  */
 import fs from 'node:fs';
@@ -45,7 +45,7 @@ const htmlPages = pages.filter((p) => !p.startsWith('tools/') && !p.startsWith('
 
 /* ── 1. 문서 구성 ──────────────────────────────────────── */
 group('문서 구성');
-ok('계산기 8종', tools.length === 8, 'tools=' + tools.length);
+ok('계산기 9종', tools.length === 9, 'tools=' + tools.length);
 ok('가이드 17편', guides.length === 17, 'guides=' + guides.length);
 ok('정적 페이지 7종', htmlPages.length === 7, htmlPages.join(','));
 ok('가이드 4편 신규 존재', ['2027-salary-take-home-table', 'pension-irp-tax-credit-2026',

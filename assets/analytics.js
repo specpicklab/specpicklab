@@ -46,7 +46,7 @@
   /* ── 허용 목록 ─────────────────────────────────────────── */
   var CALCULATORS = [
     'mvno-phone-tco', 'ac-electricity', 'ai-roi', 'freelancer-tax',
-    'overseas-tax', 'year-end-tax', 'salary-2027', 'kpass-transit'
+    'overseas-tax', 'year-end-tax', 'salary-2027', 'kpass-transit', 'overseas-stock-tax'
   ];
   var GUIDES = [
     'mvno-switching-checklist', 'mvno-self-activation-penalty', 'selfbuy-mvno-vs-carrier-tco-24',

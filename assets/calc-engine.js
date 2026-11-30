@@ -838,6 +838,102 @@
     };
   }
 
+  /* ═══════════════════ 9. 해외주식 양도소득세 ═══════════════════ */
+  /**
+   * @param {object} inp
+   *  mode('simple'|'detailed'), realized(간편 입력 실현손익), sales, cost, expenses(상세 입력),
+   *  extraGain(연말 추가 매도 손익, 손실은 음수)
+   */
+  function overseasStock(inp) {
+    inp = inp || {};
+    var O = P.overseasStock;
+    var LIMIT = 100000000000;
+    var mode = inp.mode === 'detailed' ? 'detailed' : 'simple';
+    var sales = clamp(inp.sales, 0, LIMIT);
+    var cost = clamp(inp.cost, 0, LIMIT);
+    var expenses = clamp(inp.expenses, 0, LIMIT);
+    var simpleRealized = clamp(inp.realized, -LIMIT, LIMIT);
+    var realized = roundWon(mode === 'detailed' ? sales - cost - expenses : simpleRealized);
+    var deduction = pv(O.basicDeduction);
+    var incomeRate = pv(O.incomeTaxRate);
+    var localRate = pv(O.localIncomeTaxRate);
+    var extra = clamp(inp.extraGain, -LIMIT, LIMIT);
+
+    /* 과세표준 = max(0, 실현손익 − 250만). 양도소득세 20%, 지방소득세는 소득세의 10%.
+       원 미만은 절사하고, 지방소득세를 소득세액의 10%로 따로 계산해 합산합니다. */
+    function calc(pl) {
+      var profit = roundWon(pl);
+      var base = Math.max(0, profit - deduction);
+      var incomeTax = floorTo(base * incomeRate, 1);
+      var localTax = floorTo(incomeTax * localRate, 1);
+      return {
+        profit: profit, taxBase: base, incomeTax: incomeTax, localTax: localTax,
+        totalTax: incomeTax + localTax, noTax: incomeTax + localTax === 0
+      };
+    }
+
+    var before = calc(realized);
+    var after = calc(realized + extra);
+    var saving = before.totalTax - after.totalTax;
+    var usedDeduction = Math.min(deduction, Math.max(0, realized));
+    var gapToDeduction = Math.max(0, deduction - realized);
+    var effectiveRate = realized > 0 ? before.totalTax / realized : 0;
+
+    var warnings = [], notes = [];
+    if (mode === 'detailed' && realized < 0) {
+      warnings.push('총 취득금액과 필요경비가 매도금액보다 커서 실현손실 ' + formatWon(Math.abs(realized)) + '입니다. 같은 해 이익이 난 종목이 있으면 손익통산으로 세금을 줄일 수 있습니다.');
+    }
+    if (before.noTax && realized > 0) {
+      warnings.push('실현손익 ' + formatWon(realized) + '이 기본공제 250만 원 이하라 납부할 세금이 없습니다. 기본공제는 국내 대주주·비상장 주식과 합산해 1년에 한 번만 적용되고, 쓰지 않은 금액은 이월되지 않습니다.');
+    }
+    if (realized < 0) {
+      warnings.push('올해 해외주식은 순손실 ' + formatWon(Math.abs(realized)) + '입니다. 양도소득세 손실은 다음 해로 이월되지 않으니, 같은 해에 이익이 난 종목이 있으면 12월 결제일 전에 함께 통산하세요.');
+    }
+    if (extra < 0 && saving > 0) {
+      warnings.push('추가로 ' + formatWon(Math.abs(extra)) + ' 손실을 실현하면 예상 세액이 ' + formatWon(saving) + ' 줄어 ' + formatWon(after.totalTax) + '이 됩니다.');
+    } else if (extra < 0 && saving === 0) {
+      warnings.push('추가 손실 ' + formatWon(Math.abs(extra)) + '을 반영해도 이미 과세표준이 0원이라 줄어들 세금이 없습니다. 남은 기본공제는 이월되지 않습니다.');
+    } else if (extra > 0) {
+      warnings.push('추가 이익 ' + formatWon(extra) + '을 실현하면 예상 세액이 ' + formatWon(Math.abs(saving)) + ' 늘어납니다.');
+    }
+    notes.push('해외주식 양도소득은 금액과 관계없이 20% 단일 세율입니다. 과세표준 3억 원 초과 25%는 국내 대주주 주식에만 적용됩니다.');
+    notes.push('양도차익은 결제일의 기준환율로 원화 환산하고, 매매수수료·제세금은 필요경비로 뺍니다. 증권사별 취득가 산정 방식(이동평균법·선입선출법)에 따라 금액이 달라질 수 있습니다.');
+    notes.push('신고는 판 다음 해 5월 1일~31일 확정신고 한 번입니다(예정신고 없음). 증권사 무료 대행 또는 홈택스·손택스에서 신고합니다.');
+    notes.push('손실은 같은 해 이익과만 통산되고 다음 해로 이월되지 않습니다. 국내 대주주·비상장 주식 손익이 있으면 합산해 기본공제 250만 원을 한 번만 적용합니다.');
+    if (extra !== 0) {
+      notes.push('시뮬레이션은 같은 해 해외주식 손익만 반영합니다. 실제 신고에서는 다른 증권사·국내 과세대상 주식 손익을 모두 합쳐야 합니다.');
+    }
+
+    var lines = [];
+    if (mode === 'detailed') {
+      lines.push({ label: '총 매도금액(원화 환산)', value: sales, kind: 'base' });
+      lines.push({ label: '총 취득금액', value: -cost, kind: 'deduct' });
+      lines.push({ label: '필요경비(수수료·제세금)', value: -expenses, kind: 'deduct' });
+    }
+    lines.push({ label: '올해 해외주식 실현손익', value: realized, kind: mode === 'detailed' ? 'subtotal' : 'base' });
+    lines.push({ label: '기본공제 (연 250만 원)', value: -usedDeduction, kind: 'deduct' });
+    lines.push({ label: '과세표준', value: before.taxBase, kind: 'subtotal' });
+    lines.push({ label: '양도소득세 (20%)', value: before.incomeTax, kind: 'base' });
+    lines.push({ label: '개인지방소득세 (소득세의 10%)', value: before.localTax, kind: 'base' });
+    lines.push({ label: '총 예상 납부세액', value: before.totalTax, kind: 'total' });
+
+    return {
+      mode: mode,
+      inputs: { mode: mode, realized: simpleRealized, sales: sales, cost: cost, expenses: expenses, extraGain: extra },
+      realized: realized, sales: sales, cost: cost, expenses: expenses,
+      deduction: deduction, usedDeduction: usedDeduction, gapToDeduction: gapToDeduction,
+      taxBase: before.taxBase, incomeRate: incomeRate, localRate: localRate,
+      incomeTax: before.incomeTax, localTax: before.localTax, totalTax: before.totalTax,
+      noTax: before.noTax, effectiveRate: effectiveRate,
+      extra: extra, after: after, saving: saving,
+      warnings: warnings, notes: notes, lines: lines,
+      sources: sourceList([
+        O.basicDeduction, O.incomeTaxRate, O.localIncomeTaxRate, O.filingPeriod,
+        O.lossCarryforward, O.giftSpouseDeduction, O.giftCarryoverYears, O.costMethod
+      ])
+    };
+  }
+
   return {
     version: P.meta.version,
     policy: P,
@@ -855,6 +951,7 @@
     aiRoi: aiRoi,
     freelancer: freelancer,
     overseas: overseas,
-    kpass: kpass
+    kpass: kpass,
+    overseasStock: overseasStock
   };
 });

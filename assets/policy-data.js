@@ -65,12 +65,22 @@
     customsFx: '관세청 주간 고시환율(2026-11-22~11-28, USD 1,333.88원)',
     ntsExpense: '국세청 기장의무·경비율 판단기준 · 2025년 귀속 기준(단순)경비율(국세청고시 제2026-14호)',
     ntsExpenseLaw: '소득세법 시행령 제143조(추계신고)·제208조(간편장부대상자)',
-    ntsHealth: '보건복지부 건강보험정책심의위원회 2026.9.8 의결 · 장기요양위원회 2026.10.30 의결'
+    ntsHealth: '보건복지부 건강보험정책심의위원회 2026.9.8 의결 · 장기요양위원회 2026.10.30 의결',
+    lawOverseasStock: '소득세법 제94조 제1항 제3호 다목(국외주식 양도소득) · 같은 법 시행령 제157조의3',
+    lawStockRate: '소득세법 제104조 제1항 제12호(국외주식 20%, 중소기업 주식 10%)',
+    lawStockDeduction: '소득세법 제103조(양도소득 기본공제 연 250만 원)',
+    lawStockLoss: '소득세법 제102조(양도소득금액 — 같은 과세기간 손익통산, 이월공제 없음)',
+    lawLocalTax: '지방소득세법 제103조의3(소득세액의 10%)',
+    ntsOverseasStock: '국세청 「2026년 신고안내 해외주식과 세금(개인투자자용)」(2026.5) · 세액계산요령(주식등 양도소득세)',
+    lawStockFiling: '소득세법 제105조·제110조(다음 해 5월 1일~31일 확정신고, 예정신고 없음)',
+    lawStockCarryover: '소득세법 제97조의2(증여받은 주식 1년 내 양도 시 이월과세) · 부칙(법률 제20615호) 제8조',
+    lawGiftDeduction: '상속세 및 증여세법 제53조(배우자 증여재산공제 10년 합산 6억 원)',
+    ntsCostMethod: '소득세법 시행령 제162조 제5항(선입선출 원칙) · 소득세법 제39조 제5항(이동평균법) · 국세청 서면-2022-국제세원-0764(2022.4.15)'
   };
 
   var data = {
     meta: {
-      version: '1.2.0',
+      version: '1.4.0',
       lastVerifiedAt: VERIFIED_AT,
       schemaFields: ['value', 'unit', 'effectiveFrom', 'effectiveTo', 'verificationStatus', 'policyStatus', 'source', 'lastVerifiedAt'],
       disclaimer: '정책 수치는 시행일·고시에 따라 달라집니다. 확인되지 않은 값은 verificationStatus="unverified"로 표시합니다.'
@@ -300,6 +310,19 @@
         health: { rate: v(0.08, '관세율', { verify: 'unverified', status: 'effective', source: '관세율표 HS별 상이', note: '건강기능식품은 목록통관 배제 → 150달러 기준' }), listEligible: false },
         custom: { rate: null, listEligible: true }
       }
+    },
+
+    /* ─────────────────────── 해외주식 양도소득세 ─────────────────────── */
+    overseasStock: {
+      basicDeduction: v(2500000, '원/연', { verify: 'verified', status: 'effective', source: SRC.lawStockDeduction, at: '2026-11-30', note: '국내 대주주·비상장 주식과 합산해 1인당 1년에 한 번. 쓰지 않은 공제는 이월되지 않음' }),
+      incomeTaxRate: v(0.20, '과세표준 대비', { verify: 'verified', status: 'effective', source: SRC.lawStockRate, at: '2026-11-30', note: '국외주식(중소기업 외) 단일 20%. 과세표준 3억 원 초과 25%는 국내 대주주 주식에만 적용' }),
+      smeTaxRate: v(0.10, '과세표준 대비', { verify: 'verified', status: 'effective', source: SRC.lawStockRate, at: '2026-11-30', note: '외국법인이 발행한 중소기업 주식. 일반 해외상장주식에는 적용되지 않아 계산기에서 제외' }),
+      localIncomeTaxRate: v(0.10, '소득세액 대비', { verify: 'verified', status: 'effective', source: SRC.lawLocalTax, at: '2026-11-30', note: '양도소득세의 10% = 과세표준의 2%' }),
+      filingPeriod: v('5월 1일~31일', '다음 해 확정신고', { verify: 'verified', status: 'effective', source: SRC.lawStockFiling, at: '2026-11-30', note: '예정신고 없음. 신고와 납부 기한이 같음' }),
+      lossCarryforward: v(false, 'bool', { verify: 'verified', status: 'effective', source: SRC.lawStockLoss, at: '2026-11-30', note: '같은 해 손익만 통산. 손실·남은 기본공제 모두 다음 해로 이월되지 않음' }),
+      giftSpouseDeduction: v(600000000, '10년 합산', { verify: 'verified', status: 'effective', source: SRC.lawGiftDeduction, at: '2026-11-30', note: '배우자 증여재산공제. 증여세 신고기한은 증여받은 달의 말일부터 3개월' }),
+      giftCarryoverYears: v(1, '년', { from: '2025-01-01', verify: 'verified', status: 'effective', source: SRC.lawStockCarryover, at: '2026-11-30', note: '2025.1.1 이후 증여받은 주식을 1년 내 양도하면 증여자 취득가액으로 계산(이월과세). 이월과세 세액이 더 적으면 적용 배제' }),
+      costMethod: v('broker', '증권사 계산 기준', { verify: 'verified', status: 'effective', source: SRC.ntsCostMethod, at: '2026-11-30', note: '원칙은 선입선출. 증권사가 기업회계기준에 따라 과세연도별로 계속 적용하는 이동평균법도 인정' })
     },
 
     /* ─────────────────────────── K-패스·모두의카드 ─────────────────────────── */

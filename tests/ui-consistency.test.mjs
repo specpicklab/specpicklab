@@ -52,7 +52,8 @@ const SLUGS = [
   'mvno-phone-tco-calculator',
   'ai-roi-calculator',
   'overseas-tax-calculator',
-  'kpass-transit-calculator'
+  'kpass-transit-calculator',
+  'overseas-stock-tax-calculator'
 ];
 const read = (slug) => fs.readFileSync(path.join(ROOT, 'tools', slug + '.html'), 'utf8');
 const clean = (s) => String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
@@ -203,7 +204,8 @@ const scenario = {
   'mvno-phone-tco-calculator': ['splMonths', '36'],
   'ai-roi-calculator': ['splHours', '8'],
   'overseas-tax-calculator': ['splGoods', '500'],
-  'kpass-transit-calculator': ['splSpend', '120,000']
+  'kpass-transit-calculator': ['splSpend', '120,000'],
+  'overseas-stock-tax-calculator': ['splRealized', '60,000,000']
 };
 
 for (const slug of SLUGS) {

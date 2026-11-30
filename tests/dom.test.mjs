@@ -226,6 +226,52 @@ function click(window, id) {
   check('15회부터 환급', text('splBestRefund'), (t) => t !== '0원');
 }
 
+/* ── 해외주식 양도소득세 ── */
+{
+  const { window, text, errors } = load('overseas-stock-tax-calculator');
+  check('해외주식 초기 오류 없음', errors.length, 0);
+  check('해외주식 기본 예상 세액 6,050,000원', text('splWinner'), '예상 양도소득세 6,050,000원');
+  check('해외주식 기본 과세표준', text('splBaseV'), '27,500,000원');
+  check('해외주식 기본 지방소득세', text('splLocalTaxV'), '550,000원');
+  check('해외주식 기본 절세 효과', text('splSimSaving'), '1,100,000원');
+
+  set(window, 'splRealized', '2,500,000');
+  check('250만 원 이하 비과세 표시', text('splWinner'), '납부할 세금이 없습니다');
+  check('250만 원 이하 배지', text('splBadge'), '비과세 · 250만 원 이하');
+
+  set(window, 'splRealized', '69,440,439');
+  check('참고 예시 과세표준', text('splBaseV'), '66,940,439원');
+  check('참고 예시 소득세', text('splIncomeTaxV'), '13,388,087원');
+  check('참고 예시 총세액', text('splWinner'), '예상 양도소득세 14,726,895원');
+
+  set(window, 'splRealized', '30,000,000');
+  set(window, 'splSimGain', '-27,500,000');
+  check('통산으로 과세표준 0', text('splSimAfter'), '0원');
+  check('통산 절세 전액 표시', text('splSimSaving'), '6,050,000원');
+  check('통산 세액 0 안내', text('splSimNote'), (t) => t.indexOf('0원') >= 0);
+
+  set(window, 'splSimGain', '-5,000,000');
+  const detailed = window.document.getElementById('splModeDetailed');
+  detailed.checked = true;
+  detailed.dispatchEvent(new window.Event('change', { bubbles: true }));
+  check('상세 입력 전환 시 실현손익 유지', text('splRealizedV'), '30,000,000원');
+  check('상세 필드 표시', window.document.getElementById('splSalesField').hidden, false);
+  set(window, 'splSales', '40,000,000');
+  set(window, 'splCost', '30,000,000');
+  set(window, 'splExpenses', '150,000');
+  check('상세 실현손익 9,850,000', text('splRealizedV'), '9,850,000원');
+  check('상세 총세액 1,617,000', text('splWinner'), '예상 양도소득세 1,617,000원');
+
+  set(window, 'splCost', '50,000,000');
+  check('상세 손실이면 비과세', text('splWinner'), '납부할 세금이 없습니다');
+  check('상세 손실 배지', text('splBadge'), '비과세 · 순손실');
+
+  const simple = window.document.getElementById('splModeSimple');
+  simple.checked = true;
+  simple.dispatchEvent(new window.Event('change', { bubbles: true }));
+  check('간편 전환 시 상세 손익 이월', text('splRealizedV'), '-10,150,000원');
+}
+
 console.log('-'.repeat(50));
 console.log(`시나리오 통과 ${pass} / ${pass + fail}`);
 if (fail) { process.exit(1); }
