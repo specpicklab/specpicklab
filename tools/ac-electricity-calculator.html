@@ -109,7 +109,6 @@
   .guide .g-table th { background: #f9fafb; color: #4b5563; font-weight: 700; }
   .guide .g-table td:first-child, .guide .g-table th:first-child { text-align: left; }
   .guide .note { font-size: 12.5px; color: #6b7280; background: #F7F8FA; border: 1px solid #E5EAE7; border-radius: 10px; padding: 12px 14px; margin-top: 22px; }
-  .guide .formula { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; background: #142E28; color: #E5EAE7; padding: 12px 14px; border-radius: 10px; overflow-x: auto; margin: 12px 0; white-space: pre; }
   .aff-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 14px; margin: 16px 0 8px; }
   .aff-card { border: 1px solid #E5EAE7; border-radius: 12px; padding: 16px; background: #fff; display: flex; flex-direction: column; justify-content: space-between; }
   .aff-card h4 { margin: 0 0 6px; font-size: 15px; }
@@ -260,6 +259,7 @@
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/calc-ui.css">
 <script src="/assets/analytics.js" defer></script>
+<script src="/assets/to-top.js?v=20261201" defer></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8397450825082861" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -477,10 +477,27 @@
       <li><strong>부가가치세 10%</strong> — 위 항목을 모두 더한 전기요금계에 붙습니다.</li>
       <li><strong>전력산업기반기금 2.7%</strong> — 2024년 7월 3.2%, 2025년 7월 2.7%로 내려갔습니다. 예전 자료의 3.7%로 계산하면 청구액이 조금 크게 나옵니다.</li>
     </ul>
-    <div class="formula">전기요금계 = 기본요금 + 전력량요금 + 기후환경요금 + 연료비조정요금
-부가가치세 = 전기요금계 × 10%
-전력산업기반기금 = 전기요금계 × 2.7%  (10원 미만 절사)
-청구금액 = 위 세 금액의 합  (10원 미만 절사)</div>
+    <div class="formula-card">
+      <div class="fc-kicker">청구서는 이렇게 만들어진다</div>
+      <ol class="fc-list">
+        <li><b>기본요금</b> — 전기를 거의 쓰지 않아도 매달 나오는 고정 금액(계약 전력 기준)</li>
+        <li><b>전력량요금</b> — 실제 사용량 × 구간 단가. 많이 쓰면 다음 구간의 비싼 단가가 붙습니다</li>
+        <li><b>기후환경요금</b> — 사용한 1kWh마다 9원이 붙는 환경 비용</li>
+        <li><b>연료비조정요금</b> — 연료 가격에 따라 오르내리는 조정 금액(2026년 4분기 1kWh당 5원, 최대 ±5원)</li>
+        <li><b>세금·기금</b> — 위 네 가지를 더한 금액의 10%(부가세)와 2.7%(전력산업기반기금)</li>
+        <li><b>청구금액</b> — 다 더한 뒤 10원 미만은 버린 금액</li>
+      </ol>
+      <p class="fc-sum">정리하면 <b>고정 기본요금 + 쓴 만큼의 요금 + 환경·연료비 + 세금·기금 = 청구금액</b>입니다. 기후환경요금과 연료비조정요금은 발전 연료 가격에 따라 오르내리므로, 매 분기 고지서로 확인하는 편이 정확합니다.</p>
+      <details class="fc-detail">
+        <summary>정확한 계산식 보기</summary>
+        <div class="fc-exact">
+<div class="fc-line">전기요금계 = 기본요금 + 전력량요금 + 기후환경요금 + 연료비조정요금</div>
+<div class="fc-line">부가가치세 = 전기요금계 × 10%</div>
+<div class="fc-line">전력산업기반기금 = 전기요금계 × 2.7%  (10원 미만 절사)</div>
+<div class="fc-line">청구금액 = 세 금액의 합  (10원 미만 절사)</div>
+</div>
+      </details>
+    </div>
     <p>예를 들어 기타 계절에 저압으로 300kWh를 썼다면 기본요금 1,600원 + 전력량요금 45,460원(200×120 + 100×214.6) + 기후환경 2,700원 + 연료비조정 1,500원 = 51,260원이고, 여기에 부가세 5,126원과 기금 1,380원이 붙어 최종 57,760원이 됩니다. 계산기가 보여주는 '추가 1kWh당 실제 비용'이 요금표 단가보다 훨씬 큰 이유도 여기에 있습니다. 3단계 구간에서 1kWh를 더 쓰면 307.3원에 기후환경 9원, 연료비 5원이 붙고, 여기에 부가세와 기금이 다시 붙어 실질 360원 안팎이 됩니다.</p>
 
     <h3>4. 구간 경계에서 벌어지는 일 — 400kWh와 401kWh</h3>

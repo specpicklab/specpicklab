@@ -118,7 +118,6 @@
   .guide .g-table th { background: #f9fafb; color: #4b5563; font-weight: 700; }
   .guide .g-table td:first-child, .guide .g-table th:first-child { text-align: left; }
   .guide .note { font-size: 12.5px; color: #6b7280; background: #F7F8FA; border: 1px solid #E5EAE7; border-radius: 10px; padding: 12px 14px; margin-top: 22px; }
-  .guide .formula { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; background: #142E28; color: #E5EAE7; padding: 12px 14px; border-radius: 10px; overflow-x: auto; margin: 12px 0; white-space: pre; }
   .aff-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 14px; margin: 16px 0 8px; }
   .aff-card { border: 1px solid #E5EAE7; border-radius: 12px; padding: 16px; background: #fff; display: flex; flex-direction: column; justify-content: space-between; }
   .aff-card h4 { margin: 0 0 6px; font-size: 15px; }
@@ -269,6 +268,7 @@
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/calc-ui.css">
 <script src="/assets/analytics.js" defer></script>
+<script src="/assets/to-top.js?v=20261201" defer></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8397450825082861" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -530,19 +530,35 @@
     <p>표에서 눈여겨볼 점은 <strong>기기값이 비쌀수록 자급제+알뜰폰이 유리</strong>하다는 것입니다. 요금 차이는 기기값과 무관하게 매달 쌓이는데, 통신사 지원금은 기기값에서 한 번만 깎이기 때문입니다. 135만 원짜리 플래그십은 24개월에 55만 원가량 차이가 나지만, 70만 원짜리 중급기는 38만 원으로 줄어듭니다. 반대로 35만 원짜리 보급기나 자급제 할인이 거의 없는 인기 기종은 통신사 공시지원금이 더 유리할 수 있습니다. 그래서 "무조건 알뜰폰"이 아니라, 아래 공식에 내 조건을 넣어 확인해야 합니다.</p>
 
     <h3 id="spl-choice">2. 공시지원금 vs 선택약정 vs 자급제+알뜰폰, 유불리 공식</h3>
-    <div class="formula">[A] 자급제 + 알뜰폰 총지출 비교
-  = 출고가 × (1 − 자급제 할인율) + 할부이자 + Σ(알뜰폰 월 요금 24개월)
-
-[B] 통신사 공시지원금 TCO
-  = (출고가 − 공시지원금) + 할부이자 + 통신사 월 요금 × 24
-
-[C] 통신사 선택약정 TCO
-  = 출고가 + 할부이자 + (통신사 월 요금 × 0.75) × 24
-
-유리한 쪽 = min(A, B, C)
-손익분기 개월 = A의 누적 지출이 B 또는 C의 누적 지출보다 작아지는 첫 달</div>
-    <p>공시지원금과 선택약정 중 무엇이 유리한지는 <strong>지원금 ÷ (월 요금 × 25% × 24개월)</strong>로 판단합니다. 예를 들어 월 55,000원 요금제라면 선택약정 할인 총액은 55,000 × 25% × 24 = 330,000원입니다. 공시지원금이 33만 원보다 크면 공시지원금이, 작으면 선택약정이 유리합니다. 최근 통신사 공시지원금은 20만~50만 원대가 많아 요금제가 높을수록 선택약정이 유리해지는 구조입니다. 다만 공시지원금은 5G 요금제 6개월 유지 같은 조건이 붙고, 24개월 안에 해지하면 지원금을 반환해야 합니다.</p>
-    <p>자급제+알뜰폰과 비교할 때는 <strong>요금 차이의 총합</strong>이 핵심입니다. 통신사 55,000원과 알뜰폰 25,000원의 차이는 월 30,000원, 24개월이면 720,000원입니다. 여기서 자급제가 지원금을 못 받아 생기는 기기값 차이(예: 30만 원)와 할부이자 차이를 빼면 순이익이 됩니다. 즉 <strong>(통신사 월 요금 − 알뜰폰 평균 월 요금) × 24 − (자급제 실구매가 − 통신사 실구매가) > 0</strong>이면 자급제+알뜰폰이 이깁니다. 알뜰폰 프로모션이 6개월만 1만 원대라면 24개월 평균 요금으로 환산해 넣어야 실제와 맞습니다.</p>
+    <div class="formula-card">
+      <div class="fc-kicker">쉬운 말로 정리하면</div>
+      <ol class="fc-list">
+        <li><b>자급제 + 알뜰폰</b> — 휴대폰 값(자급제 할인을 뺀 금액) + 할부이자 + 24개월 알뜰폰 요금 전부</li>
+        <li><b>통신사 공시지원금</b> — 휴대폰 값에서 지원금을 뺀 금액 + 할부이자 + 24개월 통신사 요금 전부</li>
+        <li><b>통신사 선택약정</b> — 휴대폰 값 전액 + 할부이자 + 24개월 요금의 75%(요금 25%를 깎아 줌)</li>
+        <li><b>유리한 쪽</b> — 세 가지 중 가장 작은 금액. 금액이 같다면 위약금·요금 인상 조건이 가벼운 쪽</li>
+        <li><b>손익분기 개월</b> — 자급제 쪽 누적 지출이 처음으로 통신사 약정보다 작아지는 달</li>
+      </ol>
+      <p class="fc-sum">결국 <b>앞으로 24개월 동안 내 통장에서 나갈 돈을 세 가지로 각각 더해 보고, 가장 작은 것을 고르면</b> 됩니다. 휴대폰 값만 보고 고르면 매달 나가는 요금 차이를 놓칩니다.</p>
+      <details class="fc-detail">
+        <summary>정확한 계산식 보기</summary>
+        <div class="fc-exact">
+<div class="fc-line">[A] 자급제 + 알뜰폰 총지출</div>
+<div class="fc-line">&nbsp;&nbsp;= 출고가 × (1 − 자급제 할인율) + 할부이자 + 24개월 알뜰폰 요금 합계</div>
+<div class="fc-break"></div>
+<div class="fc-line">[B] 통신사 공시지원금 총지출</div>
+<div class="fc-line">&nbsp;&nbsp;= (출고가 − 공시지원금) + 할부이자 + 통신사 월 요금 × 24</div>
+<div class="fc-break"></div>
+<div class="fc-line">[C] 통신사 선택약정 총지출</div>
+<div class="fc-line">&nbsp;&nbsp;= 출고가 + 할부이자 + (통신사 월 요금 × 0.75) × 24</div>
+<div class="fc-break"></div>
+<div class="fc-line">유리한 쪽 = min(A, B, C)</div>
+<div class="fc-line">손익분기 개월 = A의 누적 지출이 B 또는 C의 누적 지출보다 작아지는 첫 달</div>
+</div>
+      </details>
+    </div>
+    <p>공시지원금과 선택약정 중 무엇이 유리한지는 <strong>선택약정으로 24개월 동안 받는 할인 총액</strong>과 지원금을 나란히 놓고 보면 됩니다. 예를 들어 월 55,000원 요금제라면 선택약정 할인 총액은 55,000 × 25% × 24 = 330,000원입니다. 공시지원금이 33만 원보다 크면 공시지원금이, 작으면 선택약정이 유리합니다. 최근 통신사 공시지원금은 20만~50만 원대가 많아 요금제가 높을수록 선택약정이 유리해지는 구조입니다. 다만 공시지원금은 5G 요금제 6개월 유지 같은 조건이 붙고, 24개월 안에 해지하면 지원금을 반환해야 합니다.</p>
+    <p>자급제+알뜰폰과 비교할 때는 <strong>요금 차이의 총합</strong>이 핵심입니다. 통신사 55,000원과 알뜰폰 25,000원의 차이는 월 30,000원, 24개월이면 720,000원입니다. 여기서 자급제가 지원금을 못 받아 생기는 기기값 차이(예: 30만 원)와 할부이자 차이를 빼면 순이익이 됩니다. 즉 <strong>24개월 동안 아낀 요금이 기기값 차이보다 크면</strong> 자급제+알뜰폰이 이깁니다. 알뜰폰 프로모션이 6개월만 1만 원대라면 24개월 평균 요금으로 환산해 넣어야 실제와 맞습니다.</p>
 
     <h3 id="spl-self">3. 자급제폰 구매 체크리스트</h3>
     <ol>

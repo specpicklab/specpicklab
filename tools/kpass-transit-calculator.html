@@ -116,7 +116,6 @@
   .guide .g-table th { background: #f9fafb; color: #4b5563; font-weight: 700; }
   .guide .g-table td:first-child, .guide .g-table th:first-child { text-align: left; }
   .guide .note { font-size: 12.5px; color: #6b7280; background: #F7F8FA; border: 1px solid #E5EAE7; border-radius: 10px; padding: 12px 14px; margin-top: 22px; }
-  .guide .formula { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; background: #142E28; color: #E5EAE7; padding: 12px 14px; border-radius: 10px; overflow-x: auto; margin: 12px 0; white-space: pre; }
   .spl-inline-link { color: #0A6B51; font-weight: 700; text-decoration: none; }
 
   /* ── v2: 결과 공유 · 비교 막대 · 다음 행동 가이드 ── */
@@ -280,6 +279,7 @@
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/calc-ui.css">
 <script src="/assets/analytics.js" defer></script>
+<script src="/assets/to-top.js?v=20261201" defer></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8397450825082861" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -523,13 +523,29 @@
     <p>기준금액은 사는 곳에 따라 달라집니다. 일반 지방권은 수도권보다 7,000원 낮고, 우대지원 지역은 12,000원, 특별지원 지역은 17,000원 낮습니다(일반·일반형 기준 55,000·50,000·45,000원). 같은 교통비를 써도 지방에서 정액형이 더 유리한 이유입니다.</p>
 
     <h3 id="g8-formula">2. 계산 공식</h3>
-    <div class="formula">① 정률형        = 월 이용금액 × 환급률
-                  · 시차출퇴근 시간대 이용분은 환급률 +30%p (일반 20% → 50%)
-② 정액형 일반형 = MAX(0, (월 이용금액 − 1회 3,000원 이상 이용금액) − 일반형 기준금액)
-③ 정액형 플러스형 = MAX(0, 월 이용금액 − 플러스형 기준금액)
-④ 실제 지급      = MAX(①, ②, ③)   ← 월 15회 이상일 때만
-⑤ 연 환급액      = ④ × 12</div>
-    <p>④가 핵심입니다. 정액형은 일반형과 플러스형을 <strong>둘 다 계산해 큰 값</strong>을 씁니다. 광역버스·GTX를 타면 1회 요금이 3,000원을 넘어 일반형 계산에서는 그 금액이 빠지므로, 플러스형(기준금액이 더 높지만 전액 반영)이 이기는 구조입니다. 15회 미만이면 ①②③이 모두 0원이 되니, 한 달에 15번 이상 타는지부터 확인하세요.</p>
+    <div class="formula-card">
+      <div class="fc-kicker">세 가지 중 가장 큰 금액을 받습니다</div>
+      <ol class="fc-list">
+        <li><b>정률형(K-패스)</b> — 한 달 교통비 × 환급률(일반 20%, 청년·어르신·2자녀 30%, 3자녀 이상 50%, 저소득 53.3%). 시차출퇴근 시간대 이용분은 환급률에 30%p를 더합니다</li>
+        <li><b>정액형 일반형</b> — 한 달 교통비에서 1회 3,000원 이상 쓴 금액과 일반형 기준금액을 뺀 나머지(0원보다 작으면 0원)</li>
+        <li><b>정액형 플러스형</b> — 한 달 교통비에서 플러스형 기준금액을 뺀 나머지(0원보다 작으면 0원)</li>
+        <li><b>실제 지급액</b> — 1·2·3번 중 가장 큰 금액. 단, 한 달에 15회 이상 이용해야 합니다</li>
+        <li><b>연 환급액</b> — 월 지급액 × 12</li>
+      </ol>
+      <p class="fc-sum">내 유형의 환급률과 사는 지역의 기준금액만 넣으면 <b>세 방식이 각각 얼마인지 계산해 가장 큰 금액</b>을 돌려받습니다.</p>
+      <details class="fc-detail">
+        <summary>정확한 계산식 보기</summary>
+        <div class="fc-exact">
+<div class="fc-line">① 정률형        = 월 이용금액 × 환급률</div>
+<div class="fc-line">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;· 시차출퇴근 시간대 이용분은 환급률 +30%p (일반 20% → 50%)</div>
+<div class="fc-line">② 정액형 일반형 = MAX(0, (월 이용금액 − 1회 3,000원 이상 이용금액) − 일반형 기준금액)</div>
+<div class="fc-line">③ 정액형 플러스형 = MAX(0, 월 이용금액 − 플러스형 기준금액)</div>
+<div class="fc-line">④ 실제 지급      = MAX(①, ②, ③)   ← 월 15회 이상일 때만</div>
+<div class="fc-line">⑤ 연 환급액      = ④ × 12</div>
+</div>
+      </details>
+    </div>
+    <p>여기서 헷갈리기 쉬운 것이 정액형입니다. 일반형과 플러스형을 <strong>둘 다 계산해 큰 값</strong>을 씁니다. 광역버스·GTX를 타면 1회 요금이 3,000원을 넘어 일반형 계산에서는 그 금액이 빠지므로, 플러스형(기준금액이 더 높지만 전액 반영)이 이기는 구조입니다. 한 달 15회 미만이면 세 방식 모두 0원이 되니, 15번 이상 타는지부터 확인하세요.</p>
 
     <h3>3. 월 교통비별 실제 환급액 (수도권 일반)</h3>
     <div class="cmp">

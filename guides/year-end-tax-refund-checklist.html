@@ -181,6 +181,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/analytics.js" defer></script>
+<script src="/assets/to-top.js?v=20261201" defer></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8397450825082861" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -262,10 +263,25 @@
 
   <h2 id="g11-card">3. 신용카드 25% 황금비율</h2>
   <p>카드 소득공제는 <strong>총급여의 25%를 넘는 사용액</strong>에만 적용됩니다. 즉 25%까지는 어떤 카드로 써도 공제가 0원이고, 그 초과분부터 신용카드 15%, 체크카드·현금영수증 30%가 적용됩니다. 그래서 "무조건 체크카드"도, "무조건 신용카드"도 정답이 아닙니다.</p>
-  <div class="formula">최저사용금액 = 총급여 × 25%
-신용 초과분 = MAX(신용카드 − 최저사용금액, 0)
-체크 초과분 = MAX(신용 + 체크 − 최저사용금액, 0) − 신용 초과분
-소득공제액  = MIN(신용 초과분 × 15% + 체크 초과분 × 30%, 기본한도)</div>
+  <div class="formula-card">
+    <div class="fc-kicker">카드 소득공제, 네 줄로 계산합니다</div>
+    <ol class="fc-list">
+      <li><b>최저사용금액</b> — 총급여의 25%. 여기까지 쓴 금액은 어떤 카드로 써도 공제 0원입니다</li>
+      <li><b>신용카드 초과분</b> — 신용카드 사용액 − 최저사용금액 (0원보다 작으면 0원)</li>
+      <li><b>체크·현금 초과분</b> — (신용 + 체크 + 현금 사용액 − 최저사용금액) − 신용카드 초과분</li>
+      <li><b>소득공제액</b> — 신용 초과분 × 15% + 체크·현금 초과분 × 30%, 기본한도까지</li>
+    </ol>
+    <p class="fc-sum"><b>최저사용금액(총급여의 25%)까지는 신용카드로, 그 위로는 체크카드로</b> 쓰는 것이 공제액을 가장 크게 만듭니다. 신용카드 사용액에서 최저사용금액이 먼저 빠지기 때문입니다.</p>
+    <details class="fc-detail">
+      <summary>정확한 계산식 보기</summary>
+      <div class="fc-exact">
+<div class="fc-line">최저사용금액 = 총급여 × 25%</div>
+<div class="fc-line">신용 초과분 = MAX(신용카드 − 최저사용금액, 0)</div>
+<div class="fc-line">체크 초과분 = MAX(신용 + 체크 − 최저사용금액, 0) − 신용 초과분</div>
+<div class="fc-line">소득공제액  = MIN(신용 초과분 × 15% + 체크 초과분 × 30%, 기본한도)</div>
+</div>
+    </details>
+  </div>
   <p>핵심은 <strong>최저사용금액을 신용카드로 먼저 채운다</strong>는 점입니다. 최저사용금액은 신용카드 사용액에서 먼저 차감되므로, 25%까지 신용카드로 결제하면 그만큼의 금액이 공제 대상에서 빠지고, 이후 지출은 전부 30% 구간으로 넘어갑니다. 총급여 5,400만 원이면 최저사용금액은 1,350만 원입니다. 여기까지 신용카드로 채우고 남은 1,000만 원을 체크카드로 쓰면, 같은 지출로 공제액이 150만 원에서 300만 원으로 두 배가 됩니다.</p>
   <div class="cmp">
     <table class="g-table">

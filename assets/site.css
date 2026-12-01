@@ -291,3 +291,169 @@ footer.site-foot {
   .site-header .nav-links a { padding: 0 6px; font-size: 12.5px; }
   .site-foot .sf-cols { grid-template-columns: 1fr; }
 }
+
+/* ==========================================================================
+   2026-12-01 · 쉬운 말 계산 설명 카드 · 맨 위로(↑) 버튼
+   ========================================================================== */
+
+/* ---- 계산 공식 → 쉬운 말 카드
+   기존 어두운 모노스페이스 박스(.formula)는 390px에서 오른쪽이 잘리고,
+   숫자·기호(Σ, min, MIN/MAX)가 익숙하지 않은 사용자에게 읽히지 않았다.
+   밝은 민트 카드 + 번호 목록 + 한 줄 요약으로 바꾸고, 정확한 식은
+   접었다 펼 수 있게(fc-detail) 남겨 두되 어떤 폭에서도 줄바꿈되게 한다. */
+.formula-card {
+  background: var(--mint-soft);
+  border: 1px solid var(--mint-line);
+  border-radius: 14px;
+  padding: 15px 16px 14px;
+  margin: 14px 0 16px;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.72;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  max-width: 100%;
+}
+.formula-card .fc-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  margin-bottom: 10px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1px solid var(--mint-line);
+  color: var(--brand-700);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.formula-card .fc-list {
+  list-style: none;
+  counter-reset: fc;
+  margin: 0;
+  padding: 0;
+}
+.formula-card .fc-list > li {
+  position: relative;
+  counter-increment: fc;
+  margin: 0 0 9px;
+  padding-left: 27px;
+  font-size: 14px;
+  line-height: 1.72;
+  color: #274039;
+}
+.formula-card .fc-list > li:last-child { margin-bottom: 0; }
+.formula-card .fc-list > li::before {
+  content: counter(fc);
+  position: absolute;
+  left: 0;
+  top: 3px;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: var(--brand);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 19px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.formula-card .fc-list b { color: var(--brand-700); font-weight: 800; }
+.formula-card .fc-sum {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  background: #FFFFFF;
+  border: 1px solid var(--mint-line);
+  border-radius: 10px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: #374151;
+}
+.formula-card .fc-sum b { color: var(--brand-700); }
+.formula-card .fc-detail {
+  margin-top: 8px;
+  border-top: 1px dashed var(--mint-line);
+  padding-top: 4px;
+}
+.formula-card .fc-detail > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 2px;
+  cursor: pointer;
+  list-style: none;
+  color: var(--brand-700);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.formula-card .fc-detail > summary::-webkit-details-marker { display: none; }
+.formula-card .fc-detail > summary::after { content: "▾"; font-size: 11px; }
+.formula-card .fc-detail[open] > summary::after { content: "▴"; }
+.formula-card .fc-exact {
+  margin: 4px 0 2px;
+  padding: 11px 13px;
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.8;
+  color: #3B4A45;
+  max-width: 100%;
+}
+/* 한 줄이 길면 줄바꿈되고, 이어지는 줄은 들여쓰기(hanging indent) — 390px에서도 안 잘린다 */
+.formula-card .fc-exact .fc-line {
+  padding-left: 1.7em;
+  text-indent: -1.7em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.formula-card .fc-exact .fc-break { height: 7px; }
+@media (max-width: 600px) {
+  .formula-card { padding: 13px 14px; border-radius: 12px; font-size: 13.6px; }
+  .formula-card .fc-list > li { font-size: 13.6px; padding-left: 25px; }
+  .formula-card .fc-sum { font-size: 13.2px; }
+  .formula-card .fc-exact { font-size: 11.5px; padding: 10px 11px; }
+}
+
+/* ---- 맨 위로(↑) 플로팅 버튼
+   스크롤을 일정 이상 내리면 오른쪽 아래에 부드럽게 나타나 최상단으로 이동한다(to-top.js).
+   계산기 하단 고정 요약 바(body.spl-sticky-on)가 떠 있을 때는 그 위로 올린다. */
+.to-top {
+  position: fixed;
+  z-index: 58;
+  right: 16px;
+  bottom: 16px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--dark);
+  border: 1px solid var(--line);
+  box-shadow: 0 6px 18px rgba(20, 46, 40, 0.16);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.to-top svg { width: 20px; height: 20px; display: block; }
+.to-top:hover { color: var(--brand); border-color: var(--mint-line); background: var(--mint-soft); }
+.to-top:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.to-top.is-on { opacity: 1; visibility: visible; pointer-events: auto; transform: none; }
+body.spl-sticky-on .to-top { bottom: 86px; }
+@media (min-width: 900px) {
+  .to-top { right: 24px; bottom: 20px; }
+  body.spl-sticky-on .to-top { bottom: 20px; }
+}

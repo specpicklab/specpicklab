@@ -116,7 +116,6 @@
   .guide .g-table th { background: #f9fafb; color: #4b5563; font-weight: 700; }
   .guide .g-table td:first-child, .guide .g-table th:first-child { text-align: left; }
   .guide .note { font-size: 12.5px; color: #6b7280; background: #F7F8FA; border: 1px solid #E5EAE7; border-radius: 10px; padding: 12px 14px; margin-top: 22px; }
-  .guide .formula { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; background: #142E28; color: #E5EAE7; padding: 12px 14px; border-radius: 10px; overflow-x: auto; margin: 12px 0; white-space: pre; }
   .spl-inline-link { color: #0A6B51; font-weight: 700; text-decoration: none; }
 
   /* ── v2: 결과 공유 · 비교 막대 · 다음 행동 가이드 ── */
@@ -275,6 +274,7 @@
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/calc-ui.css">
 <script src="/assets/analytics.js" defer></script>
+<script src="/assets/to-top.js?v=20261201" defer></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8397450825082861" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -521,12 +521,27 @@
 
     <h3 id="g6-formula">2. 계산 공식</h3>
     <p>이 계산기가 쓰는 식은 아래 네 줄입니다. 순서대로 따라가면 손으로도 확인할 수 있습니다.</p>
-    <div class="formula">① 월세 세액공제   = MIN(월세 × 납부 개월, 10,000,000) × 공제율(17% 또는 15%)
-② 카드 소득공제   = MIN( 신용 초과분 × 15% + 체크·현금 초과분 × 30%, 기본한도 )
-   · 신용 초과분   = MAX(신용카드 − 총급여 × 25%, 0)
-   · 체크 초과분   = MAX(신용 + 체크 − 총급여 × 25%, 0) − 신용 초과분
-③ 연금 세액공제   = MIN(연금저축 + IRP, 9,000,000) × 공제율(16.5% 또는 13.2%)
-④ 카드 절세액     = ② × 한계세율(6.6% / 16.5% / 26.4% / 38.5%, 지방소득세 포함)</div>
+    <div class="formula-card">
+      <div class="fc-kicker">공제 네 가지, 이렇게 계산합니다</div>
+      <ol class="fc-list">
+        <li><b>월세 세액공제</b> — (월세 × 낸 개월)과 1,000만 원 중 작은 금액의 17%(총급여 5,500만 원 이하) 또는 15%(5,500만~8,000만 원)</li>
+        <li><b>카드 소득공제</b> — 총급여 25%를 넘긴 사용액부터. 신용카드 초과분의 15% + 체크·현금 초과분의 30%, 기본한도까지</li>
+        <li><b>연금 세액공제</b> — 연금저축·IRP 납입액 중 900만 원까지의 16.5%(총급여 5,500만 원 이하) 또는 13.2%</li>
+        <li><b>카드 절세액</b> — 카드 소득공제액 × 내 한계세율(6.6% / 16.5% / 26.4% / 38.5%, 지방소득세 포함)</li>
+      </ol>
+      <p class="fc-sum">1·3번은 <b>세금에서 바로 빼주는 금액</b>, 4번은 <b>과세표준을 줄여서 아끼는 금액</b>입니다. 세 항목을 더하면 올해 돌려받을 절세액이 됩니다.</p>
+      <details class="fc-detail">
+        <summary>정확한 계산식 보기</summary>
+        <div class="fc-exact">
+<div class="fc-line">① 월세 세액공제   = MIN(월세 × 납부 개월, 10,000,000) × 공제율(17% 또는 15%)</div>
+<div class="fc-line">② 카드 소득공제   = MIN( 신용 초과분 × 15% + 체크·현금 초과분 × 30%, 기본한도 )</div>
+<div class="fc-line">&nbsp;&nbsp;&nbsp;· 신용 초과분   = MAX(신용카드 − 총급여 × 25%, 0)</div>
+<div class="fc-line">&nbsp;&nbsp;&nbsp;· 체크 초과분   = MAX(신용 + 체크 − 총급여 × 25%, 0) − 신용 초과분</div>
+<div class="fc-line">③ 연금 세액공제   = MIN(연금저축 + IRP, 9,000,000) × 공제율(16.5% 또는 13.2%)</div>
+<div class="fc-line">④ 카드 절세액     = ② × 한계세율(6.6% / 16.5% / 26.4% / 38.5%, 지방소득세 포함)</div>
+</div>
+      </details>
+    </div>
     <p>절세 합계는 <strong>① + ③ + ④</strong>이고, 세 항목 모두 지방소득세 10%를 포함한 값입니다. 여기서 ①·③은 '세금에서 빼주는 금액', ④는 '줄어든 과세표준에 한계세율을 곱한 금액'이라는 차이가 있습니다. 총급여 5,500만 원 이하에서 월세 70만 원을 12개월 내면 공제액 1,428,000원에 지방소득세분 142,800원이 더해져 <strong>1,570,800원</strong>이 됩니다.</p>
 
     <h3>3. 총급여 구간별 실제 금액</h3>

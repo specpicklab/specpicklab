@@ -116,7 +116,6 @@
   .guide .g-table th { background: #f9fafb; color: #4b5563; font-weight: 700; }
   .guide .g-table td:first-child, .guide .g-table th:first-child { text-align: left; }
   .guide .note { font-size: 12.5px; color: #6b7280; background: #F7F8FA; border: 1px solid #E5EAE7; border-radius: 10px; padding: 12px 14px; margin-top: 22px; }
-  .guide .formula { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; background: #142E28; color: #E5EAE7; padding: 12px 14px; border-radius: 10px; overflow-x: auto; margin: 12px 0; white-space: pre; }
   .spl-inline-link { color: #0A6B51; font-weight: 700; text-decoration: none; }
 
   /* ── v2: 결과 공유 · 비교 막대 · 다음 행동 가이드 ── */
@@ -281,6 +280,7 @@
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/calc-ui.css">
 <script src="/assets/analytics.js" defer></script>
+<script src="/assets/to-top.js?v=20261201" defer></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8397450825082861" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -488,12 +488,29 @@
 
     <h3 id="g7-formula">2. 계산 공식</h3>
     <p>월 실수령액은 아래 다섯 줄로 나옵니다. 순서대로 따라가면 손으로도 확인할 수 있습니다.</p>
-    <div class="formula">① 과세 대상 월급 = 월 세전급여 − MIN(식대, 200,000)
-② 국민연금       = MIN(MAX(①, 410,000), 6,590,000) × 4.75%(2026) / 5.0%(2027)
-③ 건강보험       = ① × 3.595%   · 장기요양 = ③ × 13.14%(2026) / 13.90%(2027)
-④ 소득세         = (연 과세표준 × 세율 − 누진공제 − 근로소득세액공제 − 표준세액공제 13만) ÷ 12
-                   · 연 과세표준 = 연봉 − 근로소득공제 − 기본공제(150만 × 부양가족) − 국민연금보험료공제
-⑤ 월 실수령액    = 월 세전급여 − (②+③+장기요양+고용보험) − ④ − ④의 지방소득세 10%</div>
+    <div class="formula-card">
+      <div class="fc-kicker">월급에서 빠지는 순서</div>
+      <ol class="fc-list">
+        <li><b>과세 대상 월급</b> — 세전 월급에서 비과세 식대 20만 원까지를 뺀 금액</li>
+        <li><b>국민연금</b> — 과세 대상 월급 × 4.75%(2026년) → 5.0%(2027년). 월급이 41만 원보다 적거나 659만 원보다 많으면 그 경계 금액으로 계산합니다</li>
+        <li><b>건강보험</b> — 과세 대상 월급 × 3.595%(동결). 장기요양보험은 건강보험료의 13.14%(2026년) → 13.90%(2027년)</li>
+        <li><b>소득세</b> — 1년치 과세표준에 세율을 적용하고 근로소득세액공제·표준세액공제 13만 원을 뺀 뒤 12로 나눈 금액. 과세표준은 연봉에서 근로소득공제·기본공제(150만 원 × 부양가족 수)·국민연금 보험료를 뺀 금액입니다</li>
+        <li><b>지방소득세</b> — 소득세의 10%</li>
+        <li><b>월 실수령액</b> — 세전 월급 − (국민연금 + 건강보험 + 장기요양 + 고용보험) − 소득세 − 지방소득세</li>
+      </ol>
+      <p class="fc-sum">결국 <b>세전 월급에서 4대보험료와 세금을 뺀 금액</b>이 통장에 들어옵니다. 2027년에는 국민연금 요율(4.75→5.0%)과 장기요양 요율(13.14→13.90%)이 올라, 같은 연봉이면 실수령액이 지금보다 조금 줄어듭니다.</p>
+      <details class="fc-detail">
+        <summary>정확한 계산식 보기</summary>
+        <div class="fc-exact">
+<div class="fc-line">① 과세 대상 월급 = 월 세전급여 − MIN(식대, 200,000)</div>
+<div class="fc-line">② 국민연금       = MIN(MAX(①, 410,000), 6,590,000) × 4.75%(2026) / 5.0%(2027)</div>
+<div class="fc-line">③ 건강보험       = ① × 3.595%   · 장기요양 = ③ × 13.14%(2026) / 13.90%(2027)</div>
+<div class="fc-line">④ 소득세         = (연 과세표준 × 세율 − 누진공제 − 근로소득세액공제 − 표준세액공제 13만) ÷ 12</div>
+<div class="fc-line">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;· 연 과세표준 = 연봉 − 근로소득공제 − 기본공제(150만 × 부양가족) − 국민연금보험료공제</div>
+<div class="fc-line">⑤ 월 실수령액    = 월 세전급여 − (②+③+장기요양+고용보험) − ④ − ④의 지방소득세 10%</div>
+</div>
+      </details>
+    </div>
     <p>국민연금의 <strong>기준소득월액 상·하한</strong>은 2026년 7월부터 2027년 6월까지 하한 41만 원, 상한 659만 원입니다. 월급이 659만 원을 넘어도 국민연금은 659만 원까지만 부과되므로, 고연봉자는 인상 폭이 월 3만 원대에서 멈춥니다. 반대로 월급이 41만 원보다 적으면 41만 원을 기준으로 계산합니다.</p>
 
     <h3>3. 연봉 구간별 월 실수령액 변화 (확정 요율만 반영)</h3>

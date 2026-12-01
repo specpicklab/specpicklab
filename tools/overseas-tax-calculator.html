@@ -114,7 +114,6 @@
   .guide .g-table th { background: #f9fafb; color: #4b5563; font-weight: 700; }
   .guide .g-table td:first-child, .guide .g-table th:first-child { text-align: left; }
   .guide .note { font-size: 12.5px; color: #6b7280; background: #F7F8FA; border: 1px solid #E5EAE7; border-radius: 10px; padding: 12px 14px; margin-top: 22px; }
-  .guide .formula { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; background: #142E28; color: #E5EAE7; padding: 12px 14px; border-radius: 10px; overflow-x: auto; margin: 12px 0; white-space: pre; }
 
   /* ── v2: 결과 공유 · 비교 막대 · 다음 행동 가이드 ── */
   .spl-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
@@ -257,6 +256,7 @@
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/calc-ui.css">
 <script src="/assets/analytics.js" defer></script>
+<script src="/assets/to-top.js?v=20261201" defer></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8397450825082861" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -506,20 +506,37 @@
     <p>한도를 넘으면 <strong>넘은 부분만이 아니라 전체 금액</strong>에 세금이 붙습니다. $200 한도에서 $201을 쓰면 $1에만 세금이 붙는 것이 아니라 $201 전체가 과세가격이 됩니다. 그래서 한도 근처에서는 $199에 맞추는 것과 $201로 넘기는 것의 차이가 큽니다. 또 같은 날 같은 수취인에게 같은 발송인이 보낸 물품은 <strong>합산과세</strong> 대상입니다. $120짜리를 두 번 나눠 사도 합계 $240이면 한도를 넘어 과세됩니다.</p>
 
     <h3>2. 관부가세 계산 순서와 공식</h3>
-    <div class="formula">① 면세 판정
-   물품가격 = 물품대금 + 현지 배송비·현지 세금
-   (국제운송비·보험료는 구분되면 제외)
-   → 물품가격 ≤ 한도(미국 $200 / 그 외 $150)이면 관세·부가세 0원
-
-② 과세가격
-   과세가격 = (물품대금 + 현지 배송비 + 국제운송비 + 보험료) × 과세환율
-
-③ 관세 = 과세가격 × 관세율 (원 미만 절사)
-④ 부가세 = (과세가격 + 관세) × 10% (원 미만 절사)
-⑤ 관부가세 = 관세 + 부가세
-   → 세액이 10,000원 미만이면 징수하지 않음
-
-⑥ 총 결제액 = 해외 결제액 × (1 + 카드 수수료율) + 관부가세</div>
+    <div class="formula-card">
+      <div class="fc-kicker">관부가세, 이 순서로 계산합니다</div>
+      <ol class="fc-list">
+        <li><b>면세인지 먼저 확인</b> — 물건값 + 현지 배송비·현지 세금이 한도(미국 $200, 그 외 $150) 이하면 세금 0원. 국제배송비·보험료는 이 판정에서 뺍니다</li>
+        <li><b>과세가격 정하기</b> — 물건값 + 현지 배송비 + 국제배송비 + 보험료를 원화로 환산(과세환율)</li>
+        <li><b>관세</b> — 과세가격 × 품목별 관세율(의류·신발 13%, 가방·전자제품 8% 등), 원 미만 버림</li>
+        <li><b>부가세</b> — (과세가격 + 관세) × 10%, 원 미만 버림</li>
+        <li><b>관부가세</b> — 관세 + 부가세. 합계가 1만 원 미만이면 받지 않습니다</li>
+        <li><b>총 결제액</b> — 해외에서 결제한 금액에 카드 수수료를 더하고 관부가세를 합친 금액</li>
+      </ol>
+      <p class="fc-sum">한도를 넘으면 <b>넘은 금액만이 아니라 물건 금액 전체에</b> 세금이 붙습니다. $199와 $201은 2달러 차이지만 세금에서는 큰 차이입니다.</p>
+      <details class="fc-detail">
+        <summary>정확한 계산식 보기</summary>
+        <div class="fc-exact">
+<div class="fc-line">① 면세 판정</div>
+<div class="fc-line">&nbsp;&nbsp;&nbsp;물품가격 = 물품대금 + 현지 배송비·현지 세금</div>
+<div class="fc-line">&nbsp;&nbsp;&nbsp;(국제운송비·보험료는 구분되면 제외)</div>
+<div class="fc-line">&nbsp;&nbsp;&nbsp;→ 물품가격 ≤ 한도(미국 $200 / 그 외 $150)이면 관세·부가세 0원</div>
+<div class="fc-break"></div>
+<div class="fc-line">② 과세가격</div>
+<div class="fc-line">&nbsp;&nbsp;&nbsp;과세가격 = (물품대금 + 현지 배송비 + 국제운송비 + 보험료) × 과세환율</div>
+<div class="fc-break"></div>
+<div class="fc-line">③ 관세 = 과세가격 × 관세율 (원 미만 절사)</div>
+<div class="fc-line">④ 부가세 = (과세가격 + 관세) × 10% (원 미만 절사)</div>
+<div class="fc-line">⑤ 관부가세 = 관세 + 부가세</div>
+<div class="fc-line">&nbsp;&nbsp;&nbsp;→ 세액이 10,000원 미만이면 징수하지 않음</div>
+<div class="fc-break"></div>
+<div class="fc-line">⑥ 총 결제액 = 해외 결제액 × (1 + 카드 수수료율) + 관부가세</div>
+</div>
+      </details>
+    </div>
     <p>예를 들어 미국에서 $250짜리 옷을 사고 국제배송비가 $20, 과세환율이 1,400원이라면 과세가격은 (250+20)×1,400 = 378,000원입니다. 관세는 378,000×13% = 49,140원, 부가세는 (378,000+49,140)×10% = 42,714원으로 관부가세는 91,854원입니다. 여기에 카드 수수료 2%(7,560원)를 더하면 실제 통장에서 빠지는 돈은 477,414원이 됩니다. 물품 가격 $250(35만 원)짜리 옷이 47만 원대가 되는 셈입니다.</p>
     <p>관세율은 품목마다 다릅니다. 의류·신발은 13%로 가장 흔히 걸리고, 가방·전자제품·화장품·건강기능식품·시계·완구는 8%입니다. 스마트폰·노트북처럼 한·미 FTA 협정세율 0%가 적용되는 품목은 원산지 요건을 충족하면 관세가 0원이지만, 부가가치세 10%는 그대로 붙습니다. 도서는 부가세까지 면제되어 세금이 없습니다. 같은 '옷'이라도 가죽 재킷과 면 티셔츠의 HS코드가 달라 세율이 달라질 수 있으므로, 고가 품목은 관세청 예상세액 조회로 확인하는 편이 안전합니다.</p>
 
