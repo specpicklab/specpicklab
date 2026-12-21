@@ -17,7 +17,7 @@
 
 | 서비스 | 무엇을 하는가 | 공개 수치 (기준) |
 | --- | --- | --- |
-| **[첫선](https://cheotseon.com)** | AI 창작·메이커 등단전 — 제1회 2026.12.12–2027.02.05 | 공개 **532편** · 참여 메이커 471명 (2026.12.20) |
+| **[첫선](https://cheotseon.com)** | AI 창작·메이커 등단전 — 제1회 2026.12.12–2027.02.05 | 공개 **625편** · 참여 메이커 546명 · 누적 투표 871표 (2026.12.21 22:53 KST) |
 | **[구매이음 · 릴리스데스크](https://gumaeeum.pages.dev)** | URL 무료 3줄 전환 진단 · 납품 전 P0/P1/P2 실기기 QA 체계 · 이탈 동선·결제 UX·문구 오류 리포트 | 실사용자 평가 **★ 5.0** (2026.12.17) |
 | **[더실속](https://thesilsok.com)** | 생활·세금 계산기 14종 · 실속 가이드 28편 | 계산기 **14종** · 가이드 28편 (2026.12.18) |
 | **[셀러 마진·정산 판독기](https://silsokplus.com/margin)** | 판매가·수수료 입력 → 건당 남는 돈 · 손익분기 판매가 | 무료 · 로그인 없음 |
@@ -33,6 +33,9 @@
 - **프로세스 자동화 어워드 (2024.03)** · Power BI 자동화 대시보드 구축
 - **「창작의 고통을 아십니까」 공모전 2등상 (2017.02)** · 삼성전자 DS상생협력아카데미 ‘데이터로 일하는 방법’ 수료 (2024.05)
 - **퇴근 후 실험 92편** — 《퇴근 후, 나는 나를 고용했다》 집필
+- **공개 데이터셋 — Zenodo DOI 10.5281/zenodo.25469615** · State of Indie AI Makers (Dec 2026, v1 2026-12-21 발행) · 공개 리포트 cheotseon.com/report
+- **국·영문 채널**: 브런치 brunch.co.kr/@baekon · 벨로그 velog.io/@baekon · Dev.to dev.to/baekon · Hashnode baekon.hashnode.dev · Medium medium.com/@baekon · X x.com/baekon_dev
+- **프로필 연락**: contact@cheotseon.com (사이트·Crunchbase·F6S·Wellfound와 동일)
 
 ## 할 수 있는 일
 
@@ -43,7 +46,7 @@
 
 ## 연락
 
-- 이메일: **beyond5913@gmail.com**
+- 이메일: **contact@cheotseon.com**
 - 사이트: [cheotseon.com](https://cheotseon.com) · [gumaeeum.pages.dev](https://gumaeeum.pages.dev) · [thesilsok.com](https://thesilsok.com) · [silsokplus.com/margin](https://silsokplus.com/margin)
 
 <details>
@@ -62,4 +65,4 @@
 
 ---
 
-<sub>수치는 각 기준 시각 기준이며 변동될 수 있습니다. 최종 갱신 2026-12-20 · GA4 공식 인증·백온 원브랜드 반영.</sub>
+<sub>수치는 각 기준 시각 기준이며 변동될 수 있습니다. 최종 갱신 2026-12-21 · Zenodo DOI·국영문 채널 링크·최신 수치 반영.</sub>
