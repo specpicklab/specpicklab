@@ -30,6 +30,7 @@
 - **국가 공식 통계 기초자료 가격조사 협조 및 감사 서한 수령 (2026.11)** — 한국은행법 제86조·통계법 제18조에 따른 생산자·수출입 물가지수 작성용 가격조사 실무 협조
 - **재경관리사 (2019.02)** · 가톨릭대학교 회계학과 졸업 (2021.08)
 - **Google Analytics (GA4) 공식 인증 보유 (2026.12)** — Google Analytics Certification (2026), 2026.12.20 발급 ~ 2027.12.20 만료 · Google Analytics (GA4) Certified — metrics designed and verified by a GA4-certified operator.
+- **HackerRank SQL (Intermediate) Certified (2026.12)** — HackerRank Skills Certification · SQL (Intermediate) Verified Skill (2026.12.22)
 - **프로세스 자동화 어워드 (2024.03)** · Power BI 자동화 대시보드 구축
 - **「창작의 고통을 아십니까」 공모전 2등상 (2017.02)** · 삼성전자 DS상생협력아카데미 ‘데이터로 일하는 방법’ 수료 (2024.05)
 - **퇴근 후 실험 92편** — 《퇴근 후, 나는 나를 고용했다》 집필
@@ -65,4 +66,4 @@
 
 ---
 
-<sub>수치는 각 기준 시각 기준이며 변동될 수 있습니다. 최종 갱신 2026-12-21 · Zenodo DOI·국영문 채널 링크·최신 수치 반영.</sub>
+<sub>수치는 각 기준 시각 기준이며 변동될 수 있습니다. 최종 갱신 2026-12-22 · HackerRank SQL (Intermediate) 인증 반영.</sub>
